@@ -686,3 +686,37 @@ def tokyotower():
         "傍晚的東京鐵塔，腳下是小樓房和樹")
 
 ALL.update({"tokyotower": tokyotower})
+
+def sonmin():
+    # 村民食堂：星野區森林裡的和食食堂，冬夜、暖黃的大窗、木造山屋、暖簾與一碗熱騰騰的飯菜
+    return svg(sky(True) + stars([(30,18,2.6),(96,30,2),(232,14,2.4),(300,34,1.8)])
+        + '<circle class="f-snow" cx="270" cy="40" r="10"></circle><circle class="f-night" cx="275" cy="36" r="9"></circle>'
+        + pine(26, 74, 1.05) + pine(296, 80, 0.95) + pine(62, 92, 0.8)
+        # building
+        + '<path class="f-wood" d="M86 160 V92 H254 V160Z"></path><path class="sh" d="M232 92 H254 V160 H232Z"></path>'
+        + '<path class="f-wood" d="M86 92 L170 54 L254 92Z"></path><path class="sh" d="M170 54 L254 92 H232 L170 64Z"></path>'
+        + '<path class="f-brown" d="M70 96 L170 50 L270 96 L262 100 L170 58 L78 100Z"></path>'
+        + '<path class="f-snow" d="M70 96 L170 50 L270 96 L262 92 L170 54 L78 92Z"></path>'
+        + '<path class="ol" d="M70 96 L170 50 L270 96"></path>'
+        + '<rect class="f-glow" x="100" y="106" width="46" height="34" rx="2"></rect><rect class="f-glow" x="194" y="106" width="46" height="34" rx="2"></rect>'
+        + '<path class="ol thin" d="M123 106 V140 M100 123 H146 M217 106 V140 M194 123 H240"></path>'
+        + '<rect class="ol thin" x="100" y="106" width="46" height="34" rx="2"></rect><rect class="ol thin" x="194" y="106" width="46" height="34" rx="2"></rect>'
+        # entrance + noren
+        + '<rect class="f-glow" x="154" y="112" width="32" height="48"></rect>'
+        + '<path class="f-blue" d="M152 110 H188 V128 H152Z"></path><path class="ol xthin" d="M164 110 V128 M176 110 V128"></path><rect class="ol thin" x="152" y="110" width="36" height="18"></rect>'
+        + '<circle class="f-snow" cx="170" cy="119" r="4"></circle>'
+        + '<rect class="f-cloud" x="148" y="72" width="44" height="14" rx="2"></rect><path class="ol xthin" d="M156 79 H184"></path><rect class="ol thin" x="148" y="72" width="44" height="14" rx="2"></rect>'
+        + '<rect class="ol" x="86" y="92" width="168" height="68"></rect>'
+        # lanterns
+        + '<path class="ol thin" d="M96 96 V102 M244 96 V102"></path>'
+        + '<circle class="f-glow" cx="96" cy="112" r="14" opacity="0.25"></circle><circle class="f-glow" cx="244" cy="112" r="14" opacity="0.25"></circle>'
+        + '<rect class="f-red" x="90" y="102" width="12" height="18" rx="6"></rect><rect class="ol thin" x="90" y="102" width="12" height="18" rx="6"></rect>'
+        + '<rect class="f-red" x="238" y="102" width="12" height="18" rx="6"></rect><rect class="ol thin" x="238" y="102" width="12" height="18" rx="6"></rect>'
+        # snowy ground + path
+        + snowground(160)
+        + '<path class="f-stone" d="M154 160 L186 160 L200 210 L140 210Z" opacity="0.55"></path>'
+        + ''.join(f'<ellipse class="f-leaf" cx="{x}" cy="158" rx="13" ry="8"></ellipse><path class="f-snow" d="M{x-12} 155 Q{x} 146 {x+12} 155 Q{x} 151 {x-12} 155Z"></path><ellipse class="ol thin" cx="{x}" cy="158" rx="13" ry="8"></ellipse>' for x in (110, 230))
+        + '<path class="f-glow" d="M156 160 L184 160 L196 200 L144 200Z" opacity="0.22"></path>',
+        "冬夜森林裡的村民食堂，屋頂積雪、窗戶透出暖光")
+
+ALL.update({"sonmin": sonmin})

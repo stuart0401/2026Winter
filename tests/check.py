@@ -113,21 +113,21 @@ async def main():
             problems.append("記帳新增項目後游標沒有移到金額欄")
         else:
             await pg.keyboard.type("3000")
-        await pg.click('[data-delled][data-lid="d1:銀座 伊東屋 本店"]')
+        await pg.click('[data-delled][data-lid="d1:京成 Access 特急 → 東銀座"]')
         await pg.wait_for_timeout(80)
-        if await pg.locator('[data-delled][data-lid="d1:銀座 伊東屋 本店"]').count() != 1:
+        if await pg.locator('[data-delled][data-lid="d1:京成 Access 特急 → 東銀座"]').count() != 1:
             problems.append("記帳刪除第一次就刪掉了（應先確認）")
-        await pg.click('[data-delled][data-lid="d1:銀座 伊東屋 本店"]')
+        await pg.click('[data-delled][data-lid="d1:京成 Access 特急 → 東銀座"]')
         await pg.wait_for_timeout(120)
         await pg.reload()
         await pg.wait_for_timeout(200)
-        if await pg.locator('.led-in[data-lid="d1:銀座 伊東屋 本店"]').count() != 0 or await pg.locator('[data-ledrestore="1"]').count() != 1:
+        if await pg.locator('.led-in[data-lid="d1:京成 Access 特急 → 東銀座"]').count() != 0 or await pg.locator('[data-ledrestore="1"]').count() != 1:
             problems.append("記帳刪除預設項目後重新整理又出現，或沒有還原按鈕")
         if await pg.locator("#led-twd").inner_text() != "NT$26,000" or await pg.locator("#led-jpy").inner_text() != "¥7,000":
             problems.append("記帳重新整理後合計不對：" + await pg.locator("#led-twd").inner_text() + " " + await pg.locator("#led-jpy").inner_text())
         await pg.click('[data-ledrestore="1"]')
         await pg.wait_for_timeout(100)
-        if await pg.locator('.led-in[data-lid="d1:銀座 伊東屋 本店"]').count() != 1:
+        if await pg.locator('.led-in[data-lid="d1:京成 Access 特急 → 東銀座"]').count() != 1:
             problems.append("記帳還原預設項目失敗")
         async with pg.expect_download() as dl:
             await pg.click('[data-ledexp="xlsx"]')

@@ -218,7 +218,7 @@ div.mv:not(.shx){flex-direction:column;align-items:stretch}
 .nr-tx strong{display:block;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
 .nr-tx span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .nr-k{padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--pinebg);color:var(--onaccent)}
-.nr-k[data-k="超市"],.nr-k[data-k="唐吉訶德"]{background:var(--accentbg)}.nr-k[data-k="MUJI"],.nr-k[data-k="3COINS"]{background:var(--bfill)}
+.nr-k[data-k="超市"],.nr-k[data-k="唐吉訶德"],.nr-k[data-k="居酒屋"]{background:var(--accentbg)}.nr-k[data-k="MUJI"],.nr-k[data-k="3COINS"]{background:var(--bfill)}
 .nr-map{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;min-width:64px;min-height:44px;padding:0 10px;border:2px solid currentColor;border-radius:999px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}
 .nr-map .ico{width:16px;height:16px}
 @media (hover:hover){.nr-map:hover{background:var(--accent);color:var(--card)}}
@@ -512,8 +512,7 @@ const DAYS = [
     ]}
    },
    post:[
-    {t:"18:00", title:"散步、晚餐", led:"銀座晚餐", note:"兩組在飯店會合，一起在銀座一帶散步、吃晚餐。", art:"dinnerwalk"},
-    {t:"晚上", title:"銀座 伊東屋 本店", note:"週日 10:00–20:00（營業時間暫供參考）", art:"stationery", opt:"選配"}
+    {t:"18:00", title:"散步、晚餐", led:"銀座晚餐", eat:"tsukiji13", note:"兩組在飯店會合，一起在銀座一帶散步、吃晚餐。", art:"dinnerwalk"}
    ]},
   {id:"d2", date:"14", wd:"一", title:"輕井澤", sub:"英迪格 check-in、星野區的夜晚", art:"d_hoshino", seal:"pine", stay:"輕井澤英迪格酒店", stayArt:"firepit", stayNote:"check-in 15:00・check-out 11:00・接駁車免預約",
    memo:"<b>行李：</b>12/15 會回同一家飯店，大件行李請寄放 TOSEI，只帶一晚的隨身行李去輕井澤（請先向飯店確認寄放服務）。",
@@ -526,7 +525,7 @@ const DAYS = [
     {t:"15:00", title:"輕井澤英迪格酒店", led:false, note:"check-in、放行李。可以泡大浴場、到焚火庭園烤火。", art:"firepit", spot:true},
     {t:"15:30", title:"計程車 → 榆樹街小鎮", note:"約 10 分鐘（6.6 公里），可請飯店櫃台叫車。", m:"taxi"},
     {t:"15:45", title:"榆樹街小鎮（Harunire Terrace）", led:"榆樹街小鎮 逛街、咖啡", note:"12 月有聖誕燈飾。逛街、喝咖啡。", art:"harunire"},
-    {t:"17:30", title:"榆樹街小鎮晚餐", note:"在榆樹街小鎮一帶吃晚餐。", m:"bowl"},
+    {t:"17:30", title:"村民食堂", led:"村民食堂 晚餐", note:"星野區的和食食堂，就在榆樹街小鎮旁，在這裡吃晚餐。營業 11:30–21:30（最後點餐 20:30），無休（暫供參考，以 Google 地圖為準）。", art:"sonmin", spot:true, href:"https://maps.app.goo.gl/T9gnh6U8ef6rCAm16"},
     {t:"19:30", title:"輕井澤高原教會", note:"榆樹街小鎮步行約 7 分鐘。白天參觀時間 10:00–17:00，晚上教會一帶是燭光夜會場。不參加燭光夜的話，改在晚餐前（17:00 前）先來看教會。", art:"woodchurch", extra:{tag:"晚上選配", title:"聖誕燭光夜", note:"「星降る森のクリスマス」，2026 年 11/29–12/25、19:30–21:30，免費入場。12/14（一）不用抽選，但要事前登錄（11/27 13:00 開放）。", link:{href:"https://candle.karuizawachurch.org/christmas/", label:"燭光夜官網"}}},
     {t:"21:30", title:"計程車回英迪格酒店", note:"約 12 分鐘（6.9 公里）。晚上車少，請先請店家或飯店叫車。", m:"taxi"}
    ]},
@@ -571,31 +570,30 @@ const DAYS = [
    post:[
     {t:"18:00", title:"中目黑晚餐", note:"兩組在中目黑會合吃晚餐。", m:"bowl", shop:"nakameguro"}
    ]},
-  {id:"d5", date:"17", wd:"四", title:"分組＋teamLab＋東京鐵塔", sub:"邱博組 東京大學／悠閒組 銀座散步；下午 teamLab 會合、傍晚東京鐵塔", art:"d_ginkgo", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"回程：神谷町站搭日比谷線可直達築地",
+  {id:"d5", date:"17", wd:"四", title:"分組＋teamLab＋東京鐵塔", sub:"邱博組 東京大學／悠閒組 伊東屋、銀座午餐；15:00 teamLab 會合、傍晚東京鐵塔", art:"d_ginkgo", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"回程：神谷町站搭日比谷線可直達築地",
    gnames:{A:"邱博組", B:"悠閒組"}, gicons:{A:"cap", B:"cup"},
    groups:{
     A:{name:"東京大學 → 麻布台", items:[
       {t:"09:30", title:"東京大學本鄉校區", led:false, note:"搭地鐵到本鄉三丁目或東大前。看赤門、安田講堂、三四郎池。", art:"todai", spot:true},
       {t:"12:00", title:"午餐（自行解決）", note:"本鄉一帶。", m:"bowl"},
-      {t:"13:30", title:"南北線 東大前 → 六本木一丁目", note:"直達不用換車；六本木一丁目站步行約 4 分鐘到麻布台Hills（班次暫供參考，出發前用 Google 地圖查）。", m:"train"}
+      {t:"14:30", title:"南北線 東大前 → 六本木一丁目", note:"直達不用換車；六本木一丁目站步行約 4 分鐘到麻布台Hills（班次暫供參考，出發前用 Google 地圖查）。", m:"train"}
     ]},
-    B:{name:"銀座散步", items:[
-      {t:"10:00", title:"銀座散步", note:"從飯店走過去就到，慢慢逛中央通、銀座四丁目一帶。", art:"ginza"},
+    B:{name:"伊東屋 → 銀座午餐", items:[
+      {t:"10:00", title:"銀座 伊東屋 本店", note:"從飯店走過去就到。平日 10:00–20:00（營業時間暫供參考）。逛完可以順便到附近的 UNIQLO、MUJI。", art:"stationery", spot:true, shop:"ginza"},
       {t:"12:00", title:"銀座午餐", note:"", m:"bowl"},
-      {t:"13:30", title:"日比谷線 銀座 → 神谷町", note:"直達不用換車；神谷町站 5 號出口直通麻布台Hills（班次暫供參考，出發前用 Google 地圖查）。", m:"train"}
+      {t:"14:30", title:"日比谷線 銀座 → 神谷町", note:"直達不用換車；神谷町站 5 號出口直通麻布台Hills（班次暫供參考，出發前用 Google 地圖查）。", m:"train"}
     ]}
    },
    post:[
-    {t:"14:00", title:"teamLab Borderless", led:{n:"teamLab Borderless 門票", d:"成人 3,800 日圓起，指定時段票"}, note:"兩組在這裡會合。麻布台Hills，10:00–21:00，最後入場 20:00；成人 3,800 日圓起。請先上網買指定時段票。", art:"teamlab", spot:true},
+    {t:"15:00", title:"teamLab Borderless", led:{n:"teamLab Borderless 門票", d:"成人 3,800 日圓起，指定時段票"}, note:"兩組在這裡會合。麻布台Hills，10:00–21:00，最後入場 20:00；成人 3,800 日圓起。請先上網買指定時段票。", art:"teamlab", spot:true},
     {t:"傍晚", title:"東京鐵塔", led:{n:"東京鐵塔 展望台"}, note:"從麻布台Hills 步行約 15 分鐘（暫供參考，以 Google 地圖為準）。營業 9:00–23:00（暫供參考），傍晚上展望台看夕陽和夜景。", art:"tokyotower", spot:true},
     {t:"晚上", title:"東京鐵塔一帶晚餐", note:"", m:"bowl"}
    ]},
   {id:"d6", date:"18", wd:"五", title:"彈性及購物日", sub:"行程待定", art:"d_shopping", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"最後一晚，可先整理行李",
    items:[
     {t:"全天", title:"自由活動、購物", led:true, note:"行程待定", m:"walk"},
-    {t:"下午", title:"ASICS Walking 銀座インズ店", note:"ASICS 的健走鞋專門店，在有樂町站旁的銀座インズ 2 一樓，11:00–20:00。從伊東屋步行約 6 分鐘。", art:"walkshoes", spot:true},
-    {t:"下午", title:"noix de beurre 銀座三越店", note:"銀座三越 B2F 的費南雪專賣店，10:00–20:00。從伊東屋步行約 5 分鐘。", art:"financier", spot:true},
-    {t:"晚上", title:"銀座伊東屋本店", note:"全體一起。平日 10:00–20:00。", art:"stationery", spot:true, shop:"ginza"},
+    {t:"下午", title:"ASICS Walking 銀座インズ店", note:"ASICS 的健走鞋專門店，在有樂町站旁的銀座インズ 2 一樓，11:00–20:00（暫供參考）。", art:"walkshoes", spot:true},
+    {t:"下午", title:"noix de beurre 銀座三越店", note:"銀座三越 B2F 的費南雪專賣店，10:00–20:00（暫供參考），銀座站直通。", art:"financier", spot:true},
     {t:"之後", title:"銀座晚餐", note:"", m:"bowl"}
    ]},
   {id:"d7", date:"19", wd:"六", title:"返程", sub:"成田第 2 航廈 → 台中", art:"d_home", seal:"", stay:"", stayArt:"", stayNote:"",
@@ -623,13 +621,14 @@ const SPOTS = [
   {n:"Tower Records 澀谷店", d:"12/16（大邱組）", art:"records", days:["d4"]},
   {n:"東京大學", d:"12/17（邱博組）", art:"todai", days:["d5"]},
   {n:"teamLab Borderless", d:"12/17 下午（兩組會合）", art:"teamlab", days:["d5"]},
-  {n:"銀座 伊東屋 本店", d:"12/18（12/13 選配）", art:"stationery", days:["d6","d1"]},
+  {n:"銀座 伊東屋 本店", d:"12/17 上午（悠閒組）", art:"stationery", days:["d5"], ord:13.5},
   {n:"TOSEI酒店 可可尼築地銀座", d:"12/13、12/15–12/18 住宿", art:"ginza", days:["d1"]},
   {n:"森之教堂", d:"12/15（週二公休，外觀拍照）", art:"forestchapel", days:["d3"], ord:3.5},
   {n:"輕井澤新藝術博物館", d:"12/15", art:"artmuseum", days:["d3"], ord:3.6},
   {n:"noix de beurre 銀座三越店", d:"12/18", art:"financier", days:["d6"], ord:14.5},
   {n:"ASICS Walking 銀座インズ店", d:"12/18", art:"walkshoes", days:["d6"], ord:14.4},
-  {n:"東京鐵塔", d:"12/17 傍晚", art:"tokyotower", days:["d5"], ord:14.2}
+  {n:"東京鐵塔", d:"12/17 傍晚", art:"tokyotower", days:["d5"], ord:14.2},
+  {n:"村民食堂", d:"12/14 晚餐", art:"sonmin", days:["d2"], ord:0.65}
 ];
 const LIVE = SPOTS.map((s,i)=>({s,i})).filter(o=>!o.s.gone).sort((a,b)=>(a.s.ord??a.i)-(b.s.ord??b.i));
 const spotsDone = () => { const st = store.get("spots",{}); return LIVE.filter(o=>st[o.i]).length; };
@@ -640,7 +639,7 @@ const TODO = [
     {id:"ticket", n:"確認電子機票時間", d:"冬季班表：JX314 09:15→13:25、JX315 14:25→17:55"},
     {id:"pickup-nrt", n:"預約 12/13、12/19 成田機場接送", d:"10 人座、中文司機，約 22,000 日圓／趟"},
     {id:"pickup-tw", n:"預約大邱及錦祥街機場接送", d:"兩地分開搭車前往"},
-    {id:"teamlab", n:"買 teamLab Borderless 門票", d:"12/17 下午入場，指定時段票"},
+    {id:"teamlab", n:"買 teamLab Borderless 門票", d:"12/17 15:00 入場，指定時段票"},
     {id:"candle", n:"登錄高原教會燭光夜", d:"12/14 不用抽選，但要事前登錄；11/27（五）13:00 開放", opt:"選配"}]}
 ];
 const TODO_TOTAL = TODO.reduce((n,c)=>n+c.items.length,0);
@@ -794,10 +793,10 @@ const MAPQ = {
   "機場接送（專車）→ 飯店":"TOSEIホテル ココネ築地銀座", "機場接送（專車）→ 成田第 2 航廈":"成田国際空港 第2ターミナル",
   "前往東京車站":"東京駅", "東急東橫線 澀谷 → 中目黑":"中目黒駅", "中目黑晚餐":"中目黒駅", "原宿午餐":"原宿駅", "前往代官山":"代官山駅", "代官山逛街":"代官山駅",
   "午餐（自行解決）":"本郷三丁目駅", "南北線 東大前 → 六本木一丁目":"東大前駅", "銀座散步":"銀座四丁目交差点", "銀座午餐":"銀座",
-  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー"
+  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢"
 };
 const SPOTQ = ["東京駅 丸の内駅舎","APPLE PIE lab 軽井沢","ブランジェ浅野屋 軽井沢旧道本店","旧軽井沢銀座通り","石の教会 内村鑑三記念堂","軽井沢高原教会","ハルニレテラス","ホテルインディゴ軽井沢",
-  "明治神宮","スターバックス リザーブ ロースタリー 東京","東京出入国在留管理局","Coffee & Cake SHU Premium Shibuya-Ekimae","タワーレコード渋谷店","東京大学 本郷キャンパス","チームラボボーダレス 麻布台ヒルズ","銀座 伊東屋 本店","TOSEIホテル ココネ築地銀座","森のチャペル 軽井沢礼拝堂","Karuizawa New Art Museum","ノワ・ドゥ・ブール 銀座三越店","アシックスウォーキング 銀座インズ","東京タワー"];
+  "明治神宮","スターバックス リザーブ ロースタリー 東京","東京出入国在留管理局","Coffee & Cake SHU Premium Shibuya-Ekimae","タワーレコード渋谷店","東京大学 本郷キャンパス","チームラボボーダレス 麻布台ヒルズ","銀座 伊東屋 本店","TOSEIホテル ココネ築地銀座","森のチャペル 軽井沢礼拝堂","Karuizawa New Art Museum","ノワ・ドゥ・ブール 銀座三越店","アシックスウォーキング 銀座インズ","東京タワー","村民食堂 軽井沢"];
 const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const mapLink = (q, name) => `<a class="go-map" href="${mapUrl(q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(name)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`;
 const NEAR = {
@@ -845,13 +844,25 @@ const SHOP = {
     {k:"3COINS", n:"3COINS+plus 西銀座", w:"步行 6 分", h:"11:00–20:00", q:"3COINS+plus 西銀座"},
     {k:"UNIQLO", n:"UNIQLO 銀座旗艦店", w:"步行 8 分", h:"11:00–21:00", q:"ユニクロ 銀座店"},
     {k:"唐吉訶德", n:"唐吉訶德 銀座本店", w:"步行 13 分", h:"24 小時", q:"ドン・キホーテ 銀座本館"}],
-    note:"伊東屋平日 20:00 打烊，建議先逛伊東屋，再到隔壁幾條街的 UNIQLO TOKYO／MUJI；唐吉訶德在銀座 8 丁目，可以留到晚餐後。"}
+    note:"伊東屋 10:00 開門，附近的 UNIQLO TOKYO、MUJI 大多 11:00 才開，可以先逛伊東屋再過去；唐吉訶德在銀座 8 丁目，24 小時營業。"}
 };
+/* 推薦餐廳：w 是從出發點步行分鐘數（暫估），href 用使用者給的 Google 地圖連結 */
+const EAT = {
+  tsukiji13: {sub:"從飯店步行", stores:[
+    {k:"拉麵", n:"麺屋 NOBUNAGA（濃厚雞白湯）", w:1, h:"11:00–22:00", href:"https://maps.app.goo.gl/Nf9sxNFv775VHrVh7"},
+    {k:"拉麵", n:"らぁ麺 牡蠣と貝（Ramen Oyster And Shell）", w:4, h:"晚上營業到深夜", href:"https://maps.app.goo.gl/MmFPvkd3brHJ1mXAA"},
+    {k:"居酒屋", n:"たべろ屋 つきぢ 百八", w:8, h:"16:00–23:30", href:"https://maps.app.goo.gl/jEHY7azJLBvsMSLY9"}],
+    note:"步行時間是從飯店估算；營業時間來自網路資料，暫供參考，出發前以 Google 地圖為準。12/13 是週日，NOBUNAGA 有資料寫週日公休，去之前先確認。牡蠣と貝、NOBUNAGA 都是先在門口券售機買餐券。"}
+};
+function eatHTML(key){
+  const E = EAT[key];
+  return listHTML(E.title || "推薦晚餐", E.sub + "・" + E.stores.length + " 家", E.stores.map(s=>({k:s.k, n:s.n, w:s.wt || "步行約 "+s.w+" 分", h:s.h, href:s.href})), E.note, "bowl");
+}
 let NEAR_UID = 0;
 function listHTML(title, sub, rows, note, iconName){
   const id = "near-" + (++NEAR_UID);
   const li = rows.map(s=>`<li><div class="nr-tx"><strong>${esc(s.n)}</strong><span><b class="nr-k" data-k="${esc(s.k)}">${esc(s.k)}</b>${esc(s.w)}・${esc(s.h)}</span></div>
-    <a class="nr-map" href="${mapUrl(s.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(s.n)}（另開新視窗）">${ico("map")}<span>地圖</span></a></li>`).join("");
+    <a class="nr-map" href="${s.href || mapUrl(s.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(s.n)}（另開新視窗）">${ico("map")}<span>地圖</span></a></li>`).join("");
   return `<div class="near" data-open="false"><button type="button" class="near-hd" aria-expanded="false" aria-controls="${id}">${ico(iconName)}<span>${title}<small>${esc(sub)}</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="near-body" id="${id}"><div><ul>${li}</ul><p class="foot">${esc(note)}</p></div></div></div>`;
 }
@@ -887,11 +898,11 @@ function itemHTML(it, grp){
   const cls = it.m ? "move" : (it.opt ? "opt" : (grp ? "g"+grp.toLowerCase() : ""));
   let inner;
   if(it.m){
-    const lk = it.dir ? `<a class="go-map" href="${it.dir}" target="_blank" rel="noopener" aria-label="Google 地圖車程：${esc(it.ql||it.title)}（另開新視窗）">${ico("map")}Google 地圖車程${ico("ext")}</a>` : (q?mapLink(q,it.title):"");
-    inner = `<div class="mv"><div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${lk}</div></div>${it.shop?shopHTML(it.shop):""}</div>`;
+    const lk = it.href ? `<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>` : it.dir ? `<a class="go-map" href="${it.dir}" target="_blank" rel="noopener" aria-label="Google 地圖車程：${esc(it.ql||it.title)}（另開新視窗）">${ico("map")}Google 地圖車程${ico("ext")}</a>` : (q?mapLink(q,it.title):"");
+    inner = `<div class="mv"><div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${lk}</div></div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}</div>`;
   } else {
     const tags = (it.opt?tagH(it.opt,"opt"):"") + (it.group?tagH(GNAME[it.group], it.group.toLowerCase()):"");
-    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx"><h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${q?mapLink(q,it.title):""}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?shopHTML(it.shop):""}</article>`;
+    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx"><h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}</article>`;
   }
   return `<div class="tl ${cls}"><div class="tm">${esc(it.t)}</div><div class="rail"></div><div>${inner}</div></div>`;
 }
