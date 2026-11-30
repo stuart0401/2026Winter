@@ -548,7 +548,7 @@ const DAYS = [
     {t:"17:15", title:"東京車站", led:"東京車站 伴手禮、晚餐", note:"站內商店街、買伴手禮，晚餐也可以在這裡解決。", art:"tokyostation", spot:true, shop:"tokyo", eat:"tokyo15"},
     {t:"晚上", title:"回 TOSEI", note:"取回寄放行李、重新 check-in", m:"bed"}
    ]},
-  {id:"d4", date:"16", wd:"三", title:"分組日", sub:"大邱組 東京車站・澀谷／三口組 明治神宮・原宿・代官山；晚上中目黑會合", art:"d_split", seal:"b", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"18:00 兩組在中目黑「熊の焼鳥」會合吃晚餐（已訂位）",
+  {id:"d4", date:"16", wd:"三", title:"分組日", sub:"大邱組 東京車站・澀谷／三口組 明治神宮・代官山；晚上中目黑會合", art:"d_split", seal:"b", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"18:00 兩組在中目黑「熊の焼鳥」會合吃晚餐（已訂位）",
    groups:{
     A:{name:"東京車站 → 澀谷", items:[
       {t:"上午", title:"上午自由活動", note:"行程待定。", m:"walk"},
@@ -559,17 +559,17 @@ const DAYS = [
       {t:"接著", title:"Tower Records 澀谷店", note:"澀谷站八公口步行約 5 分鐘。營業約 11:00–22:00。", art:"records", spot:true, shop:"shibuya"},
       {t:"17:30", title:"東急東橫線 澀谷 → 中目黑", note:"一站就到（班次暫供參考，出發前用 Google 地圖查）。", m:"train"}
     ]},
-    B:{name:"明治神宮 → 原宿 → 代官山", items:[
+    B:{name:"明治神宮 → 代官山", items:[
       {t:"08:30", title:"出發 → 原宿", note:"", m:"train"},
       {t:"09:15", title:"明治神宮", note:"12 月開門 6:40、16:00 關門；御朱印、御守 9:00 起。", art:"torii", spot:true},
-      {t:"11:30", title:"原宿午餐", note:"表參道／原宿一帶吃午餐，順便逛逛。", m:"bowl", shop:"harajuku", eat:"harajuku16"},
-      {t:"13:30", title:"前往代官山", note:"原宿站搭 JR 山手線到澀谷，轉東急東橫線到代官山（出發前用 Google 地圖查班次）。", m:"train"},
-      {t:"14:00", title:"代官山逛街", note:"", m:"walk"},
+      {t:"11:00", title:"前往代官山", note:"原宿站搭 JR 山手線到澀谷，轉東急東橫線到代官山（出發前用 Google 地圖查班次）。", m:"train"},
+      {t:"11:30", title:"代官山午餐", note:"直接在代官山吃午餐。", m:"bowl", eat:"daikanyama16"},
+      {t:"13:00", title:"代官山逛街、下午茶", note:"午後在代官山一帶逛街，走累了找間咖啡店喝下午茶。", m:"walk"},
       {t:"16:30", title:"星巴克臻選® 東京烘焙工坊", note:"在中目黑，營業 7:00–22:00；中目黑站步行約 14 分鐘。逛完代官山過來，喝杯咖啡再去吃晚餐。", art:"roastery", spot:true}
     ]}
    },
    post:[
-    {t:"18:00", title:"熊の焼鳥 中目黒", led:"熊の焼鳥 晚餐", tags:[["18:00 已訂位","booked"],["居酒屋",""]], note:"兩組在這裡會合吃晚餐。很難訂位的燒鳥名店「熊の焼鳥106」的姊妹店，招牌是雞蛋拌飯。入口有密碼鎖，店家會在訂位日前告知密碼，出發前記得確認有收到。從中目黑站步行約 5 分鐘（暫估，以 Google 地圖為準）。", art:"yakitori", spot:true, href:"https://maps.app.goo.gl/BzLEB4FgcCeP2WZVA", shop:"nakameguro"}
+    {t:"18:00", title:"熊の焼鳥 中目黒", led:"熊の焼鳥 晚餐", tags:[["18:00 已訂位","booked"],["居酒屋",""]], note:"兩組在這裡會合吃晚餐。從中目黑站步行約 5 分鐘（暫估，以 Google 地圖為準）。", art:"yakitori", spot:true, href:"https://maps.app.goo.gl/BzLEB4FgcCeP2WZVA", shop:"nakameguro"}
    ]},
   {id:"d5", date:"17", wd:"四", title:"分組＋teamLab＋東京鐵塔", sub:"邱博組 東京大學／悠閒組 伊東屋、銀座午餐；15:00 teamLab 會合、傍晚東京鐵塔、晚上芝公園聖誕市集", art:"d_ginkgo", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"回程：大門站搭都營大江戶線可直達築地市場，或回神谷町搭日比谷線到築地（出發前用 Google 地圖查）",
    gnames:{A:"邱博組", B:"悠閒組"}, gicons:{A:"cap", B:"cup"},
@@ -791,7 +791,7 @@ const MAPQ = {
   "東京大學本鄉校區":"東京大学 本郷キャンパス 赤門", "本鄉一帶午餐":"本郷三丁目駅", "teamLab Borderless":"チームラボボーダレス 麻布台ヒルズ", "晚餐":"麻布台ヒルズ",
   "補 12/16 沒去的地方":"明治神宮", "銀座伊東屋本店":"銀座 伊東屋 本店", "銀座晚餐":"銀座", "京成 Access 特急 → 成田":"東銀座駅", "抵達成田第 2 航廈、報到":"成田国際空港 第2ターミナル", "午餐":"旧軽井沢銀座通り", "飯店 check-out":"TOSEIホテル ココネ築地銀座", "JX315 成田第 2 航廈起飛":"成田国際空港 第2ターミナル", "抵達台中":"台中國際機場", "JX314 台中起飛":"台中國際機場",
   "機場接送（專車）→ 飯店":"TOSEIホテル ココネ築地銀座", "機場接送（專車）→ 成田第 2 航廈":"成田国際空港 第2ターミナル",
-  "前往東京車站":"東京駅", "東急東橫線 澀谷 → 中目黑":"中目黒駅", "中目黑晚餐":"中目黒駅", "原宿午餐":"原宿駅", "前往代官山":"代官山駅", "代官山逛街":"代官山駅",
+  "前往東京車站":"東京駅", "東急東橫線 澀谷 → 中目黑":"中目黒駅", "中目黑晚餐":"中目黒駅", "原宿午餐":"原宿駅", "前往代官山":"代官山駅", "代官山午餐":"代官山駅", "代官山逛街、下午茶":"代官山駅", "代官山逛街":"代官山駅",
   "午餐（自行解決）":"本郷三丁目駅", "南北線 東大前 → 六本木一丁目":"東大前駅", "銀座散步":"銀座四丁目交差点", "銀座午餐":"銀座",
   "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢", "東京聖誕市集 in 芝公園":"都立芝公園4号地", "熊の焼鳥 中目黒":"熊の焼鳥 中目黒"
 };
@@ -860,11 +860,11 @@ EAT.tokyo15 = {title:"推薦晚餐", sub:"東京車站站內・八重洲口", st
     {k:"居酒屋", n:"個室居酒屋 和菜美 wasabi 東京駅八重洲店", wt:"八重洲北口步行約 1 分", h:"週一～六 16:00–23:30", href:"https://maps.app.goo.gl/DrTmPP9t6pdrbbkg7"},
     {k:"隨緣", n:"或是直接在站內逛，看到喜歡的就吃吧！", wt:"東京車站站內各處", h:"", q:"東京駅 グランスタ"}],
     note:"營業時間暫供參考，以 Google 地圖為準。"};
-EAT.harajuku16 = {title:"推薦午餐", sub:"原宿站周邊", stores:[
-    {k:"天婦羅", n:"天ぷら ひさご 原宿クエスト店", wt:"從原宿站步行約 2 分", h:"1918 年創業的老字號・原宿 Quest 5F", href:"https://maps.app.goo.gl/YYGvJpwjTLMqpG616"},
-    {k:"定食", n:"大衆食堂 BEETLE 原宿", wt:"從原宿站步行約 5 分", h:"Laforet 原宿後面的 2 樓", href:"https://maps.app.goo.gl/AcJWFk4GJSSUG2Z19"},
-    {k:"豬排", n:"PRETTY PORK FACTORY & KATSU プリポー", wt:"從原宿站步行約 6 分", h:"東急 Plaza 原宿 Harakado 5F", href:"https://maps.app.goo.gl/s2hKDu1iMYM3H2As9"}],
-    note:"步行時間是從 JR 原宿站估算，以 Google 地圖為準；營業時間請出發前在 Google 地圖確認。"};
+EAT.daikanyama16 = {title:"推薦午餐", sub:"代官山站周邊", stores:[
+    {k:"釜飯", n:"Enso. 円相 代官山", wt:"從代官山站步行約 3 分", h:"", href:"https://maps.app.goo.gl/bCczFyepkTcbAbPF9"},
+    {k:"火鍋", n:"しゃぶしゃぶ KINTAN 代官山本店", wt:"從代官山站步行約 5 分", h:"平日午餐 11:30–15:00", href:"https://maps.app.goo.gl/dZKS4e8ac8C3GuTX9"},
+    {k:["和食","串炸"], n:"和食と串揚げ 六角亭 代官山", wt:"從代官山站步行約 1 分", h:"", href:"https://maps.app.goo.gl/jAqJoFZchQBZoCvm6"}],
+    note:"營業時間暫供參考，以 Google 地圖為準。"};
 function eatHTML(key){
   const E = EAT[key];
   return listHTML(E.title || "推薦晚餐", E.sub + "・" + E.stores.filter(x=>![].concat(x.k).includes("隨緣")).length + " 家", E.stores.map(s=>({k:s.k, n:s.n, w:s.wt || "步行約 "+s.w+" 分", h:s.h, href:s.href, q:s.q})), E.note, "bowl");
