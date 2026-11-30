@@ -767,3 +767,37 @@ def xmasmarket():
         "夜裡的聖誕市集：木造小屋掛滿燈泡，中間是聖誕金字塔，背景是亮燈的東京鐵塔")
 
 ALL.update({"xmasmarket": xmasmarket})
+
+def yakitori():
+    # 燒鳥居酒屋：木吧台前的炭火烤台，串燒冒煙，紅燈籠和暖簾，前面一碗雞蛋拌飯
+    skewer = lambda x, cls: (f'<path class="ol thin" d="M{x} 132 L{x+3} 96"></path>'
+                             + ''.join(f'<ellipse class="{cls}" cx="{x+0.3+i*0.85}" cy="{126-i*9}" rx="6.2" ry="4.6"></ellipse><ellipse class="ol xthin" cx="{x+0.3+i*0.85}" cy="{126-i*9}" rx="6.2" ry="4.6"></ellipse>' for i in range(3)))
+    return svg('<rect class="f-wood" x="-10" y="-10" width="340" height="220"></rect><path class="sh" d="M-10 -10 H330 V60 H-10Z" opacity="0.18"></path>'
+        # noren across the top
+        + ''.join(f'<rect class="f-blue" x="{x}" y="-4" width="30" height="34"></rect><rect class="ol xthin" x="{x}" y="-4" width="30" height="34"></rect>' for x in range(64, 260, 32))
+        + '<path class="ol thin" d="M58 -4 H262"></path>'
+        # red lantern
+        + '<circle class="f-glow" cx="34" cy="56" r="28" opacity="0.25"></circle>'
+        + '<path class="ol thin" d="M34 14 V26"></path><rect class="f-red" x="20" y="26" width="28" height="44" rx="14"></rect>'
+        + '<path class="ol xthin" d="M20 38 H48 M20 48 H48 M20 58 H48"></path><rect class="ol thin" x="20" y="26" width="28" height="44" rx="14"></rect>'
+        + '<rect class="f-ink" x="25" y="22" width="18" height="5"></rect><rect class="f-ink" x="25" y="69" width="18" height="5"></rect>'
+        + '<circle class="f-glow" cx="292" cy="62" r="24" opacity="0.2"></circle><path class="ol thin" d="M292 26 V36"></path><rect class="f-red" x="280" y="36" width="24" height="38" rx="12"></rect><path class="ol xthin" d="M280 48 H304 M280 58 H304"></path><rect class="ol thin" x="280" y="36" width="24" height="38" rx="12"></rect>'
+        # grill box with glowing charcoal
+        + '<rect class="f-stone2" x="88" y="132" width="144" height="26" rx="3"></rect><path class="sh" d="M206 132 H232 V158 H206Z"></path>'
+        + ''.join(f'<circle class="f-red" cx="{x}" cy="134" r="5"></circle><circle class="f-glow" cx="{x}" cy="133" r="2.4"></circle>' for x in range(98, 226, 12))
+        + '<rect class="ol" x="88" y="132" width="144" height="26" rx="3"></rect>'
+        + skewer(104, "f-brown") + skewer(126, "f-copper") + skewer(148, "f-brown") + skewer(170, "f-green") + skewer(192, "f-copper") + skewer(214, "f-brown")
+        + steam([116, 160, 204], 92)
+        # counter
+        + '<rect class="f-brown" x="-10" y="158" width="340" height="52"></rect><path class="ol thin" d="M-10 158 H330 M-10 166 H330"></path>'
+        # sake bottle + cup
+        + '<path class="f-cloud" d="M258 128 h12 v8 q8 6 8 16 v12 h-28 v-12 q0 -10 8 -16Z"></path><path class="ol thin" d="M258 128 h12 v8 q8 6 8 16 v12 h-28 v-12 q0 -10 8 -16Z"></path>'
+        + '<rect class="f-blue" x="254" y="146" width="20" height="10" rx="1"></rect>'
+        + '<path class="f-cloud" d="M284 152 h14 l-2 12 h-10Z"></path><path class="ol thin" d="M284 152 h14 l-2 12 h-10Z"></path>'
+        # bowl of egg-on-rice in front
+        + '<path class="f-ink" d="M36 168 Q38 190 62 190 Q86 190 88 168Z"></path><path class="ol thin" d="M36 168 Q38 190 62 190 Q86 190 88 168Z M34 168 H90"></path>'
+        + '<path class="f-snow" d="M40 168 Q62 156 84 168Z"></path><circle class="f-sun" cx="64" cy="163" r="7"></circle><circle class="ol thin" cx="64" cy="163" r="7"></circle><path class="hl" d="M61 160 q2 -2 4 -1"></path>'
+        + '<path class="ol thin" d="M96 160 L126 186 M100 158 L130 184"></path>',
+        "燒鳥居酒屋的吧台：炭火烤台上的串燒、紅燈籠和一碗雞蛋拌飯")
+
+ALL.update({"yakitori": yakitori})
