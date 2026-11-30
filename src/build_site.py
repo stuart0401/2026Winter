@@ -544,7 +544,7 @@ const DAYS = [
     {t:"14:45", title:"還自行車、取行李", led:false, note:"博物館騎回車站約 3 分鐘，17:00 前要還車。", m:"bike"},
     {t:"15:00", title:"車站一帶逛街", led:true, note:"南口旁就是暢貨中心（王子購物廣場），裡面有 MUJI。", m:"walk"},
     {t:"16:00", title:"北陸新幹線回東京", note:"約 1 小時 10 分。出發前查班次、劃位。", m:"train"},
-    {t:"17:15", title:"東京車站", led:"東京車站 伴手禮", note:"站內商店街、買伴手禮。", art:"tokyostation", spot:true, shop:"tokyo"},
+    {t:"17:15", title:"東京車站", led:"東京車站 伴手禮、晚餐", note:"站內商店街、買伴手禮，晚餐也可以在這裡解決。", art:"tokyostation", spot:true, shop:"tokyo", eat:"tokyo15"},
     {t:"晚上", title:"回 TOSEI", note:"取回寄放行李、重新 check-in", m:"bed"}
    ]},
   {id:"d4", date:"16", wd:"三", title:"分組日", sub:"大邱組 東京車站・澀谷／三口組 明治神宮・原宿・代官山；晚上中目黑會合", art:"d_split", seal:"b", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"18:00 兩組在中目黑會合吃晚餐",
@@ -561,7 +561,7 @@ const DAYS = [
     B:{name:"明治神宮 → 原宿 → 代官山", items:[
       {t:"08:30", title:"出發 → 原宿", note:"", m:"train"},
       {t:"09:15", title:"明治神宮", note:"12 月開門 6:40、16:00 關門；御朱印、御守 9:00 起。", art:"torii", spot:true},
-      {t:"11:30", title:"原宿午餐", note:"表參道／原宿一帶吃午餐，順便逛逛。", m:"bowl", shop:"harajuku"},
+      {t:"11:30", title:"原宿午餐", note:"表參道／原宿一帶吃午餐，順便逛逛。", m:"bowl", shop:"harajuku", eat:"harajuku16"},
       {t:"13:30", title:"前往代官山", note:"原宿站搭 JR 山手線到澀谷，轉東急東橫線到代官山（出發前用 Google 地圖查班次）。", m:"train"},
       {t:"14:00", title:"代官山逛街", note:"", m:"walk"},
       {t:"16:30", title:"星巴克臻選® 東京烘焙工坊", note:"在中目黑，營業 7:00–22:00；中目黑站步行約 14 分鐘。逛完代官山過來，喝杯咖啡再去吃晚餐。", art:"roastery", spot:true}
@@ -570,7 +570,7 @@ const DAYS = [
    post:[
     {t:"18:00", title:"中目黑晚餐", note:"兩組在中目黑會合吃晚餐。", m:"bowl", shop:"nakameguro"}
    ]},
-  {id:"d5", date:"17", wd:"四", title:"分組＋teamLab＋東京鐵塔", sub:"邱博組 東京大學／悠閒組 伊東屋、銀座午餐；15:00 teamLab 會合、傍晚東京鐵塔", art:"d_ginkgo", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"回程：神谷町站搭日比谷線可直達築地",
+  {id:"d5", date:"17", wd:"四", title:"分組＋teamLab＋東京鐵塔", sub:"邱博組 東京大學／悠閒組 伊東屋、銀座午餐；15:00 teamLab 會合、傍晚東京鐵塔、晚上芝公園聖誕市集", art:"d_ginkgo", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"回程：大門站搭都營大江戶線可直達築地市場，或回神谷町搭日比谷線到築地（出發前用 Google 地圖查）",
    gnames:{A:"邱博組", B:"悠閒組"}, gicons:{A:"cap", B:"cup"},
    groups:{
     A:{name:"東京大學 → 麻布台", items:[
@@ -587,7 +587,7 @@ const DAYS = [
    post:[
     {t:"15:00", title:"teamLab Borderless", led:{n:"teamLab Borderless 門票", d:"成人 3,800 日圓起，指定時段票"}, note:"兩組在這裡會合。麻布台Hills，10:00–21:00，最後入場 20:00；成人 3,800 日圓起。請先上網買指定時段票。", art:"teamlab", spot:true},
     {t:"傍晚", title:"東京鐵塔", led:{n:"東京鐵塔 展望台"}, note:"從麻布台Hills 步行約 15 分鐘（暫供參考，以 Google 地圖為準）。營業 9:00–23:00（暫供參考），傍晚上展望台看夕陽和夜景。", art:"tokyotower", spot:true},
-    {t:"晚上", title:"東京鐵塔一帶晚餐", note:"", m:"bowl"}
+    {t:"晚上", title:"東京聖誕市集 in 芝公園", led:{n:"芝公園聖誕市集 入場＋晚餐", d:"12/17 平日大人 1,000 日圓、小學生 500 日圓"}, note:"晚餐就在聖誕市集吃：熱紅酒、德國香腸、大顆椒鹽卷餅。以東京鐵塔為背景，中間是約 14 公尺高的聖誕金字塔。2026 年 12/4–12/25，11:00–22:00（最後入場 21:00、最後點餐 21:30）；12/17 是平日，大人入場 1,000 日圓、小學生 500 日圓，未上學的小孩免費。會場在都立芝公園 4 號地（御成門站前廣場），從東京鐵塔步行約 10 分鐘（步行時間暫供參考）。", art:"xmasmarket", spot:true, link:{href:"https://tokyochristmas.net/", label:"聖誕市集官網"}}
    ]},
   {id:"d6", date:"18", wd:"五", title:"彈性及購物日", sub:"行程待定", art:"d_shopping", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"最後一晚，可先整理行李",
    items:[
@@ -628,7 +628,8 @@ const SPOTS = [
   {n:"noix de beurre 銀座三越店", d:"12/18", art:"financier", days:["d6"], ord:14.5},
   {n:"ASICS Walking 銀座インズ店", d:"12/18", art:"walkshoes", days:["d6"], ord:14.4},
   {n:"東京鐵塔", d:"12/17 傍晚", art:"tokyotower", days:["d5"], ord:14.2},
-  {n:"村民食堂", d:"12/14 晚餐", art:"sonmin", days:["d2"], ord:0.65}
+  {n:"村民食堂", d:"12/14 晚餐", art:"sonmin", days:["d2"], ord:0.65},
+  {n:"東京聖誕市集（芝公園）", d:"12/17 晚上", art:"xmasmarket", days:["d5"], ord:14.3}
 ];
 const LIVE = SPOTS.map((s,i)=>({s,i})).filter(o=>!o.s.gone).sort((a,b)=>(a.s.ord??a.i)-(b.s.ord??b.i));
 const spotsDone = () => { const st = store.get("spots",{}); return LIVE.filter(o=>st[o.i]).length; };
@@ -793,10 +794,10 @@ const MAPQ = {
   "機場接送（專車）→ 飯店":"TOSEIホテル ココネ築地銀座", "機場接送（專車）→ 成田第 2 航廈":"成田国際空港 第2ターミナル",
   "前往東京車站":"東京駅", "東急東橫線 澀谷 → 中目黑":"中目黒駅", "中目黑晚餐":"中目黒駅", "原宿午餐":"原宿駅", "前往代官山":"代官山駅", "代官山逛街":"代官山駅",
   "午餐（自行解決）":"本郷三丁目駅", "南北線 東大前 → 六本木一丁目":"東大前駅", "銀座散步":"銀座四丁目交差点", "銀座午餐":"銀座",
-  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢"
+  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢", "東京聖誕市集 in 芝公園":"都立芝公園4号地"
 };
 const SPOTQ = ["東京駅 丸の内駅舎","APPLE PIE lab 軽井沢","ブランジェ浅野屋 軽井沢旧道本店","旧軽井沢銀座通り","石の教会 内村鑑三記念堂","軽井沢高原教会","ハルニレテラス","ホテルインディゴ軽井沢",
-  "明治神宮","スターバックス リザーブ ロースタリー 東京","東京出入国在留管理局","Coffee & Cake SHU Premium Shibuya-Ekimae","タワーレコード渋谷店","東京大学 本郷キャンパス","チームラボボーダレス 麻布台ヒルズ","銀座 伊東屋 本店","TOSEIホテル ココネ築地銀座","森のチャペル 軽井沢礼拝堂","Karuizawa New Art Museum","ノワ・ドゥ・ブール 銀座三越店","アシックスウォーキング 銀座インズ","東京タワー","村民食堂 軽井沢"];
+  "明治神宮","スターバックス リザーブ ロースタリー 東京","東京出入国在留管理局","Coffee & Cake SHU Premium Shibuya-Ekimae","タワーレコード渋谷店","東京大学 本郷キャンパス","チームラボボーダレス 麻布台ヒルズ","銀座 伊東屋 本店","TOSEIホテル ココネ築地銀座","森のチャペル 軽井沢礼拝堂","Karuizawa New Art Museum","ノワ・ドゥ・ブール 銀座三越店","アシックスウォーキング 銀座インズ","東京タワー","村民食堂 軽井沢","都立芝公園4号地"];
 const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const mapLink = (q, name) => `<a class="go-map" href="${mapUrl(q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(name)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`;
 const NEAR = {
@@ -854,14 +855,25 @@ const EAT = {
     {k:"居酒屋", n:"たべろ屋 つきぢ 百八", w:8, h:"16:00–23:30", href:"https://maps.app.goo.gl/jEHY7azJLBvsMSLY9"}],
     note:"步行時間是從飯店估算；營業時間來自網路資料，暫供參考，出發前以 Google 地圖為準。12/13 是週日，NOBUNAGA 有資料寫週日公休，去之前先確認。牡蠣と貝、NOBUNAGA 都是先在門口券售機買餐券。"}
 };
+EAT.tokyo15 = {title:"推薦晚餐", sub:"東京車站站內・八重洲口", stores:[
+    {k:"燒肉", n:"和牛一頭買燒肉 房家 東京駅店", wt:"站內 グランスタ八重北 B1（黒塀横丁）", h:"11:00–23:00", href:"https://maps.app.goo.gl/NUNBv7ET1t16X3uX9"},
+    {k:["居酒屋","親子丼"], n:"本家あべや 東京駅 北町酒場店", wt:"站內 グランスタ八重北 2F（北町酒場）", h:"", href:"https://maps.app.goo.gl/JUPaQtqS2ScoFNxx8"},
+    {k:"居酒屋", n:"個室居酒屋 和菜美 wasabi 東京駅八重洲店", wt:"八重洲北口步行約 1 分", h:"週一～六 16:00–23:30", href:"https://maps.app.goo.gl/DrTmPP9t6pdrbbkg7"},
+    {k:"隨緣", n:"或是直接在站內逛，看到喜歡的就吃吧！", wt:"東京車站站內各處", h:"", q:"東京駅 グランスタ"}],
+    note:"營業時間暫供參考，以 Google 地圖為準。"};
+EAT.harajuku16 = {title:"推薦午餐", sub:"原宿站周邊", stores:[
+    {k:"天婦羅", n:"天ぷら ひさご 原宿クエスト店", wt:"從原宿站步行約 2 分", h:"1918 年創業的老字號・原宿 Quest 5F", href:"https://maps.app.goo.gl/YYGvJpwjTLMqpG616"},
+    {k:"定食", n:"大衆食堂 BEETLE 原宿", wt:"從原宿站步行約 5 分", h:"Laforet 原宿後面的 2 樓", href:"https://maps.app.goo.gl/AcJWFk4GJSSUG2Z19"},
+    {k:"豬排", n:"PRETTY PORK FACTORY & KATSU プリポー", wt:"從原宿站步行約 6 分", h:"東急 Plaza 原宿 Harakado 5F", href:"https://maps.app.goo.gl/s2hKDu1iMYM3H2As9"}],
+    note:"步行時間是從 JR 原宿站估算，以 Google 地圖為準；營業時間請出發前在 Google 地圖確認。"};
 function eatHTML(key){
   const E = EAT[key];
-  return listHTML(E.title || "推薦晚餐", E.sub + "・" + E.stores.length + " 家", E.stores.map(s=>({k:s.k, n:s.n, w:s.wt || "步行約 "+s.w+" 分", h:s.h, href:s.href})), E.note, "bowl");
+  return listHTML(E.title || "推薦晚餐", E.sub + "・" + E.stores.filter(x=>![].concat(x.k).includes("隨緣")).length + " 家", E.stores.map(s=>({k:s.k, n:s.n, w:s.wt || "步行約 "+s.w+" 分", h:s.h, href:s.href, q:s.q})), E.note, "bowl");
 }
 let NEAR_UID = 0;
 function listHTML(title, sub, rows, note, iconName){
   const id = "near-" + (++NEAR_UID);
-  const li = rows.map(s=>`<li><div class="nr-tx"><strong>${esc(s.n)}</strong><span><b class="nr-k" data-k="${esc(s.k)}">${esc(s.k)}</b>${esc(s.w)}・${esc(s.h)}</span></div>
+  const li = rows.map(s=>`<li><div class="nr-tx"><strong>${esc(s.n)}</strong><span>${[].concat(s.k).map(k=>`<b class="nr-k" data-k="${esc(k)}">${esc(k)}</b>`).join("")}${esc(s.w)}${s.h?"・"+esc(s.h):""}</span></div>
     <a class="nr-map" href="${s.href || mapUrl(s.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(s.n)}（另開新視窗）">${ico("map")}<span>地圖</span></a></li>`).join("");
   return `<div class="near" data-open="false"><button type="button" class="near-hd" aria-expanded="false" aria-controls="${id}">${ico(iconName)}<span>${title}<small>${esc(sub)}</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="near-body" id="${id}"><div><ul>${li}</ul><p class="foot">${esc(note)}</p></div></div></div>`;

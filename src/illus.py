@@ -720,3 +720,50 @@ def sonmin():
         "冬夜森林裡的村民食堂，屋頂積雪、窗戶透出暖光")
 
 ALL.update({"sonmin": sonmin})
+
+def xmasmarket():
+    # 芝公園聖誕市集：夜空下東京鐵塔亮燈，木造小屋（Hütte）掛滿燈泡，中間是層層旋轉的聖誕金字塔
+    import math
+    def hut(x, w, roof, cls):
+        y = 166; h = 40
+        return (f'<path class="{cls}" d="M{x} {y} V{y-h} H{x+w} V{y}Z"></path><path class="sh" d="M{x+w-8} {y-h} H{x+w} V{y} H{x+w-8}Z"></path>'
+                f'<rect class="f-glow" x="{x+7}" y="{y-h+10}" width="{w-14}" height="16" rx="2"></rect>'
+                f'<path class="ol thin" d="M{x+5} {y-h+26} H{x+w-5}"></path>'
+                f'<path class="{roof}" d="M{x-6} {y-h+2} L{x+w/2} {y-h-20} L{x+w+6} {y-h+2}Z"></path>'
+                f'<path class="f-snow" d="M{x-6} {y-h+2} L{x+w/2} {y-h-20} L{x+w+6} {y-h+2} L{x+w} {y-h-1} L{x+w/2} {y-h-14} L{x} {y-h-1}Z"></path>'
+                f'<path class="ol" d="M{x-6} {y-h+2} L{x+w/2} {y-h-20} L{x+w+6} {y-h+2} M{x} {y-h+1} V{y} M{x+w} {y-h+1} V{y}"></path>')
+    def bulbs(x0, x1, y, sag, n):
+        pts = [(x0 + (x1 - x0) * i / (n - 1), y + sag * math.sin(math.pi * i / (n - 1))) for i in range(n)]
+        path = 'M' + ' L'.join(f'{px:.1f} {py:.1f}' for px, py in pts)
+        return (f'<path class="ol xthin" d="{path}"></path>'
+                + ''.join(f'<circle class="f-glow" cx="{px:.1f}" cy="{py+2:.1f}" r="2.2"></circle><circle class="f-glow" cx="{px:.1f}" cy="{py+2:.1f}" r="5" opacity="0.25"></circle>' for px, py in pts[1:-1]))
+    # small Tokyo Tower in the background
+    cx = 98
+    tw = (f'<circle class="f-glow" cx="{cx}" cy="96" r="34" opacity="0.12"></circle>'
+          f'<path class="f-red" d="M{cx} 24 L{cx-7} 90 L{cx-20} 163 H{cx+20} L{cx+7} 90Z"></path>'
+          f'<path class="f-cloud" d="M{cx-5} 62 H{cx+5} L{cx+5.6} 67 H{cx-5.6}Z M{cx-11} 120 H{cx+11} L{cx+12} 126 H{cx-12}Z"></path>'
+          f'<rect class="f-cloud" x="{cx-11}" y="88" width="22" height="7" rx="1"></rect><rect class="f-glow" x="{cx-8}" y="90" width="16" height="3" rx="1"></rect>'
+          f'<path class="ol thin" d="M{cx} 16 V24 M{cx} 24 L{cx-7} 90 L{cx-20} 163 M{cx} 24 L{cx+7} 90 L{cx+20} 163 M{cx-11} 88 H{cx+11} M{cx-11} 95 H{cx+11}"></path>'
+          f'<path class="f-night2" d="M{cx-12} 163 Q{cx} 140 {cx+12} 163Z"></path><path class="ol thin" d="M{cx-12} 163 Q{cx} 140 {cx+12} 163"></path>')
+    # Christmas pyramid (Weihnachtspyramide)
+    pyr = ''
+    for i, (y, w) in enumerate([(150, 50), (124, 40), (100, 30), (78, 20)]):
+        pyr += (f'<rect class="f-wood" x="{160-w/2}" y="{y}" width="{w}" height="6" rx="1"></rect><rect class="ol thin" x="{160-w/2}" y="{y}" width="{w}" height="6" rx="1"></rect>'
+                + ''.join(f'<path class="ol thin" d="M{160 + dx} {y} V{y-18 if i < 3 else y-14}"></path>' for dx in (-w/2 + 4, w/2 - 4))
+                + ''.join(f'<rect class="f-cloud" x="{160+dx-1.6}" y="{y-7}" width="3.2" height="7"></rect><path class="f-glow" d="M{160+dx} {y-12} q-2 3 0 4 q2 -1 0 -4Z"></path>' for dx in (-w/4, w/4)))
+    pyr += ('<path class="ol thin" d="M160 156 V58"></path>'
+            '<path class="f-wood" d="M160 58 L136 52 L160 56 L184 52Z"></path><path class="ol thin" d="M160 58 L136 52 M160 58 L184 52 M160 58 L150 46 M160 58 L170 46"></path>'
+            '<path class="f-glow" d="M160 38 L162.4 44 L168.5 44 L163.6 47.6 L165.4 53.5 L160 50 L154.6 53.5 L156.4 47.6 L151.5 44 L157.6 44Z"></path>'
+            '<rect class="f-brown" x="128" y="156" width="64" height="10"></rect><rect class="ol thin" x="128" y="156" width="64" height="10"></rect>'
+            '<circle class="f-glow" cx="160" cy="110" r="44" opacity="0.13"></circle>')
+    return svg(sky(True) + stars([(30,20,2.6),(84,12,2),(190,22,2.2),(300,14,2.4),(130,40,1.6)])
+        + tw
+        + hut(8, 52, "f-red", "f-wood") + hut(222, 50, "f-pine", "f-wood") + hut(276, 48, "f-red", "f-wood")
+        + bulbs(-4, 120, 60, 10, 9) + bulbs(204, 330, 64, 9, 9)
+        + pyr
+        + snowground(164)
+        + ''.join(f'<path class="f-red" d="M{x} 178 h10 v10 q0 4 -5 4 q-5 0 -5 -4Z"></path><path class="ol thin" d="M{x} 178 h10 v10 q0 4 -5 4 q-5 0 -5 -4Z M{x+10} 181 q4 0 4 3 q0 3 -4 3"></path>' for x in (84, 220))
+        + ''.join(f'<path class="ol thin" d="M{x} 175 q-3 -4 0 -7 q3 -3 0 -7" opacity="0.7"></path>' for x in (87, 91, 223, 227)),
+        "夜裡的聖誕市集：木造小屋掛滿燈泡，中間是聖誕金字塔，背景是亮燈的東京鐵塔")
+
+ALL.update({"xmasmarket": xmasmarket})
