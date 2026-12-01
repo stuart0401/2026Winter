@@ -219,7 +219,7 @@ div.mv:not(.shx){flex-direction:column;align-items:stretch}
 .nr-tx strong{display:block;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
 .nr-tx span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .nr-k{padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--pinebg);color:var(--onaccent)}
-.nr-k[data-k="超市"],.nr-k[data-k="唐吉訶德"],.nr-k[data-k="居酒屋"]{background:var(--accentbg)}.nr-k[data-k="MUJI"],.nr-k[data-k="3COINS"]{background:var(--bfill)}
+.nr-k[data-k="超市"],.nr-k[data-k="唐吉訶德"],.nr-k[data-k="零食"],.nr-k[data-k="居酒屋"]{background:var(--accentbg)}.nr-k[data-k="生活雜物"]{background:var(--bfill)}
 .nr-map{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;min-width:64px;min-height:44px;padding:0 10px;border:2px solid currentColor;border-radius:999px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}
 .nr-map .ico{width:16px;height:16px}
 @media (hover:hover){.nr-map:hover{background:var(--accent);color:var(--card)}}
@@ -531,37 +531,43 @@ const DAYS = [
    post:[
     {t:"18:00", title:"散步、晚餐", led:"銀座晚餐", eat:"tsukiji13", note:"兩組在飯店會合，一起在銀座一帶散步、吃晚餐。", art:"dinnerwalk"}
    ]},
-  {id:"d2", date:"14", wd:"一", title:"輕井澤", sub:"英迪格 check-in、星野區的夜晚", art:"d_hoshino", seal:"pine", stay:"輕井澤英迪格酒店", stayArt:"firepit", stayNote:"check-in 15:00・check-out 11:00・接駁車免預約",
+  {id:"d2", date:"14", wd:"一", title:"輕井澤", sub:"舊輕井澤散步、英迪格 check-in、燭光夜", art:"d_hoshino", seal:"pine", stay:"輕井澤英迪格酒店", stayArt:"firepit", stayNote:"check-in 15:00・check-out 11:00・接駁車免預約",
    memo:"<b>行李：</b>12/15 會回同一家飯店，大件行李請寄放 TOSEI，只帶一晚的隨身行李去輕井澤（請先向飯店確認寄放服務）。",
    tips:["星野區晚上計程車少，回程請先請店家或飯店幫忙叫車。","燭光夜在戶外，晚上可能到零度以下，請穿暖。","星野區巴士班次少，來回都建議搭計程車。"], shuttle:true,
    items:[
-    {t:"上午", title:"東京自由活動、整理行李", note:"大件行李寄放 TOSEI，只帶一晚的隨身行李。", m:"bag"},
-    {t:"12:30", title:"東京車站", led:"東京車站 鐵路便當", note:"在丸之內紅磚站舍拍照，買鐵路便當當午餐。", art:"tokyostation", spot:true},
-    {t:"13:20", title:"北陸新幹線 → 輕井澤", note:"約 1 小時 10 分。建議先劃位，出發前查班次。", m:"train", wx:"kz", trains:{from:"東京", to:"輕井澤", list:[["あさま613號","13:04","14:15"],["あさま615號","14:04","15:20"],["あさま617號","15:04","16:15"]]}},
-    {t:"14:50", sh:"to", title:"英迪格酒店接駁車 → 酒店", note:"輕井澤站南口上車（暢貨中心旁、樓梯下計程車站附近），約 5 分鐘，免預約。14:50 是第一班。", m:"bus"},
-    {t:"15:00", title:"輕井澤英迪格酒店", led:false, note:"check-in、放行李。可以泡大浴場、到焚火庭園烤火。", art:"firepit", spot:true},
-    {t:"15:30", title:"計程車 → 榆樹街小鎮", note:"約 10 分鐘（6.6 公里），可請飯店櫃台叫車。", m:"taxi"},
-    {t:"15:45", title:"榆樹街小鎮（Harunire Terrace）", led:"榆樹街小鎮 逛街、咖啡", note:"12 月有聖誕燈飾。逛街、喝咖啡。", art:"harunire"},
-    {t:"17:30", title:"村民食堂", led:"村民食堂 晚餐", note:"星野區的和食食堂，就在榆樹街小鎮旁，在這裡吃晚餐。營業 11:30–21:30（最後點餐 20:30），無休（暫供參考，以 Google 地圖為準）。", art:"sonmin", spot:true, href:"https://maps.app.goo.gl/T9gnh6U8ef6rCAm16"},
-    {t:"19:30", title:"輕井澤高原教會", note:"榆樹街小鎮步行約 7 分鐘。白天參觀時間 10:00–17:00，晚上教會一帶是燭光夜會場。不參加燭光夜的話，改在晚餐前（17:00 前）先來看教會。", art:"woodchurch", extra:{tag:"晚上選配", title:"聖誕燭光夜", note:"「星降る森のクリスマス」，2026 年 11/29–12/25、19:30–21:30，免費入場。12/14（一）不用抽選，已完成事前登錄。", link:{href:"https://candle.karuizawachurch.org/christmas/", label:"燭光夜官網"}}},
-    {t:"21:30", title:"計程車回英迪格酒店", note:"約 12 分鐘（6.9 公里）。晚上車少，請先請店家或飯店叫車。", m:"taxi"}
+    {t:"09:00", title:"早餐後前往東京車站", note:"大件行李寄放 TOSEI，只帶一晚的隨身行李。從飯店過去不遠，出發前用 Google 地圖查路線。", m:"train"},
+    {t:"09:30", title:"東京車站", led:"東京車站 鐵路便當", note:"在丸之內紅磚站舍拍照，買鐵路餐食（鐵路便當），午餐帶上新幹線吃。", art:"tokyostation", spot:true},
+    {t:"10:00", title:"北陸新幹線 → 輕井澤", note:"約 1 小時 10 分。建議先劃位，出發前查班次。午餐在車上吃鐵路便當。", m:"train", wx:"kz", trains:{from:"東京", to:"輕井澤", list:[["はくたか559號","10:33","11:36"],["あさま609號","11:04","12:15"],["あさま611號","12:04","13:20"]]}},
+    {t:"13:00", title:"抵達輕井澤站、行李寄放車站", led:{n:"車站置物櫃", d:"寄放行李"}, note:"行李放車站置物櫃，只帶隨身小包去散步（出發前先確認置物櫃大小和空位）。", m:"bag"},
+    {t:"13:10", alt:true, title:"車站 → 舊輕井澤銀座通", opts:[
+      {tag:"A", m:"bike", title:"自行車（白貓自行車）", note:"北口步行約 3 分鐘的白貓自行車（白ネコサイクル）租車，營業 9:00–17:00，17:00 前要還車。路面結冰或下雪就改搭計程車。", q:"白ネコサイクル 軽井沢", ql:"白貓自行車"},
+      {tag:"B", m:"taxi", title:"計程車", note:"在輕井澤站的計程車站搭乘，車程約 5–10 分鐘（暫供參考，出發前用 Google 地圖查）。", q:"旧軽井沢銀座通り", ql:"舊輕井澤銀座通"}]},
+    {t:"13:30", title:"舊輕井澤銀座通散步", note:"冬季部分店家休息或縮短營業。沿途有下面幾個景點。", art:"street"},
+    {t:"沿途", title:"APPLE PIE lab 軽井沢", led:true, note:"就在舊輕井澤銀座通入口、圓環旁，推薦現填的蘋果卡士達派。", art:"applepie"},
+    {t:"沿途", title:"BOULANGERIE ASANOYA", led:true, note:"淺野屋舊道本店。麵包當點心或伴手禮。", art:"bread"},
+    {t:"沿途", title:"森之教堂（森のチャペル 軽井沢礼拝堂）", note:"回車站的路上。教堂週二、三公休，12/14 是週一，不在公休日；可否入內以 Google 地圖為準。旁邊就是新藝術博物館的「白樺與苔之森」教堂，也可以在路邊拍照。", art:"forestchapel"},
+    {t:"沿途", title:"輕井澤新藝術博物館", led:false, note:"週一休館，12/14 是週一，今天只能在外面看建築、拍照。平常開館 10:00–17:00（暫供參考，以 Google 地圖為準）。", art:"artmuseum"},
+    {t:"16:00", alt:true, title:"回輕井澤站、取行李", opts:[
+      {tag:"A", m:"bike", title:"自行車：騎回車站、還車", note:"從舊輕井澤騎回車站約 10 分鐘，17:00 前要還車，再到置物櫃取行李。", q:"白ネコサイクル 軽井沢", ql:"白貓自行車（還車）"},
+      {tag:"B", m:"taxi", title:"計程車回車站", note:"車程約 5–10 分鐘（暫供參考，出發前用 Google 地圖查），再到置物櫃取行李。", q:"軽井沢駅", ql:"輕井澤站"}]},
+    {t:"16:20", sh:"to", title:"英迪格酒店接駁車 → 酒店", note:"輕井澤站南口上車（暢貨中心旁、樓梯下計程車站附近），約 5 分鐘，免預約。", m:"bus"},
+    {t:"16:50", title:"輕井澤英迪格酒店", led:false, note:"check-in、放行李，休息一下。可以到焚火庭園烤火。", art:"firepit", spot:true},
+    {t:"18:00", title:"計程車 → 榆樹街小鎮", note:"約 10 分鐘（6.6 公里），可請飯店櫃台叫車。村民食堂就在榆樹街小鎮旁。", m:"taxi"},
+    {t:"18:15", title:"村民食堂", led:"村民食堂 晚餐", note:"星野區的和食食堂，就在榆樹街小鎮旁，在這裡吃晚餐。營業 11:30–21:30（最後點餐 20:30），無休（暫供參考，以 Google 地圖為準）。", art:"sonmin", spot:true, href:"https://maps.app.goo.gl/T9gnh6U8ef6rCAm16"},
+    {t:"19:00", title:"榆樹街小鎮（Harunire Terrace）", led:"榆樹街小鎮 逛街、咖啡", note:"晚餐後逛逛小鎮，12 月有聖誕燈飾。逛街、喝咖啡。", art:"harunire"},
+    {t:"19:30", title:"輕井澤高原教會 聖誕燭光夜", note:"「星降る森のクリスマス」，2026 年 11/29–12/25、19:30–21:30，免費入場。12/14（一）不用抽選，已完成事前登錄。榆樹街小鎮步行約 7 分鐘。", art:"candlenight", link:{href:"https://candle.karuizawachurch.org/christmas/", label:"燭光夜官網"}},
+    {t:"21:00", title:"計程車回英迪格酒店", note:"約 12 分鐘（6.9 公里）。晚上車少，請先請店家或飯店叫車。", m:"taxi"}
    ]},
-  {id:"d3", wx:"kz", date:"15", wd:"二", title:"輕井澤 → 東京車站", sub:"單車遊舊輕井澤、回東京", art:"d_return", seal:"pine", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"取回寄放行李、重新 check-in", shuttle:true,
+  {id:"d3", wx:"kz", date:"15", wd:"二", title:"輕井澤 → 東京車站", sub:"飯店泡湯、新幹線回東京、車站購物", art:"d_return", seal:"pine", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"取回寄放行李、重新 check-in", shuttle:true,
    memo:"teamLab Borderless 每月第 1、3 個週二休館，12/15 正好休館，所以排在 12/17。",
    items:[
-    {t:"早上", title:"英迪格早餐", note:"吃完早餐、泡個湯再 check-out。", art:"morning"},
-    {t:"10:00", sh:"from", title:"check-out，搭英迪格接駁車 → 輕井澤站", note:"約 5 分鐘到南口。另有 9:00、11:00、12:00 班", m:"bus"},
-    {t:"10:10", title:"寄放行李、租自行車", led:{d:"車站置物櫃＋白貓自行車"}, note:"行李放車站置物櫃。北口步行約 3 分鐘的白貓自行車（白ネコサイクル）租車，營業 9:00–17:00。路面結冰或下雪就改搭巴士（約 4 分鐘）。", m:"bike"},
-    {t:"10:25", title:"APPLE PIE lab 軽井沢", led:true, note:"沿輕井澤本通騎約 1.7 公里、10 分鐘內。就在舊輕井澤銀座通入口、圓環旁，推薦現填的蘋果卡士達派。", art:"applepie"},
-    {t:"11:00", title:"舊輕井澤銀座通散步", note:"冬季部分店家休息或縮短營業。", art:"street"},
-    {t:"11:40", title:"BOULANGERIE ASANOYA", led:true, note:"淺野屋舊道本店。麵包當點心或伴手禮。", art:"bread"},
-    {t:"12:20", title:"午餐", note:"舊輕銀座一帶", m:"bowl"},
-    {t:"13:20", title:"森之教堂（森のチャペル 軽井沢礼拝堂）", note:"回車站的路上，騎車約 3 分鐘。12/15 是週二，教堂公休（週二、三休），只能在外面拍照。旁邊就是新藝術博物館的「白樺與苔之森」教堂，也可以在路邊拍照。", art:"forestchapel"},
-    {t:"13:35", title:"輕井澤新藝術博物館", led:{d:"2 樓企畫展成人 2,000 日圓；1 樓免費"}, note:"週二 10:00–17:00（週一休館）。1 樓藝廊和書店咖啡免費；2 樓企畫展成人 2,000 日圓，含隈研吾設計的「白樺與苔之森」教堂導覽（每天 2 場、限 10 人）。", art:"artmuseum"},
-    {t:"14:45", title:"還自行車、取行李", led:false, note:"博物館騎回車站約 3 分鐘，17:00 前要還車。", m:"bike"},
-    {t:"15:00", title:"車站一帶逛街", led:true, note:"南口旁就是暢貨中心（王子購物廣場），裡面有 MUJI。", m:"walk"},
-    {t:"16:00", title:"北陸新幹線回東京", note:"約 1 小時 10 分。出發前查班次、劃位。", m:"train", wx:"tk", trains:{from:"輕井澤", to:"東京", list:[["あさま620號","15:00","16:12"],["あさま622號","15:56","17:12"],["あさま624號","16:23","17:28"]]}},
-    {t:"17:15", title:"東京車站", led:"東京車站 伴手禮、晚餐", note:"站內商店街、買伴手禮，晚餐也可以在這裡解決。", art:"tokyostation", spot:true, shop:"tokyo", eat:"tokyo15"},
+    {t:"早上", title:"英迪格早餐", note:"吃完早餐，再去泡湯。", art:"morning"},
+    {t:"早餐後", title:"飯店大浴場泡湯", led:false, note:"英迪格的大浴場，泡完湯、整理好行李，10:50 前 check-out。", art:"onsen"},
+    {t:"10:50", title:"英迪格 check-out", note:"退房，行李帶到大廳等接駁車。", m:"bag"},
+    {t:"11:00", sh:"from", title:"英迪格酒店接駁車 → 輕井澤站", note:"約 5 分鐘到南口。這趟搭 11:00 班，前後還有 10:00、12:00 班。", m:"bus"},
+    {t:"11:15", title:"北陸新幹線回東京", note:"約 1 小時 10 分。11:05 左右到站，下面三班任選；建議先劃位，出發前查班次。可以先在車站買點心、食物，帶上新幹線吃。", m:"train", wx:"tk", trains:{from:"輕井澤", to:"東京", list:[["はくたか558號","11:17","12:20"],["あさま614號","12:00","13:12"],["あさま616號","13:00","14:12"]]}},
+    {t:"下午", title:"東京車站", led:"東京車站 伴手禮、晚餐", note:"站內商店街購物、買伴手禮，晚餐也在這裡解決。", art:"tokyostation", spot:true, shop:"tokyo", eat:"tokyo15"},
+    {t:"接著", title:"KITTE 丸之內", opt:"選配", led:"KITTE 丸之內 購物", note:"東京車站丸之內南口對面，步行約 1 分鐘（暫供參考，以 Google 地圖為準）。商場 11:00–20:00、餐廳咖啡廳 11:00–22:00（部分店家不同）。屋頂庭園可以眺望東京車站丸之內站舍。", art:"kitte", href:"https://maps.app.goo.gl/J2B8EBisZQcD2SfHA", link:{href:"https://marunouchi.jp-kitte.jp/", label:"KITTE 官網"}},
     {t:"晚上", title:"回 TOSEI", note:"取回寄放行李、重新 check-in", m:"bed"}
    ]},
   {id:"d4", date:"16", wd:"三", title:"明治神宮 → 代官山 → 中目黑", sub:"大邱組 東京車站・澀谷／三口組 明治神宮・代官山；晚上中目黑會合", art:"d_split", seal:"b", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"18:00 兩組在中目黑「熊の焼鳥」會合吃晚餐（已訂位）",
@@ -623,13 +629,13 @@ const DAYS = [
    ]}
 ];
 const SPOTS = [
-  {n:"東京車站", d:"12/14 中午、12/15 傍晚", art:"tokyostation", days:["d2","d3"]},
-  {n:"APPLE PIE lab 軽井沢", d:"12/15", art:"applepie", days:["d3"], ord:1},
-  {n:"BOULANGERIE ASANOYA", d:"12/15", art:"bread", days:["d3"], ord:2},
-  {n:"舊輕井澤銀座通", d:"12/15", art:"street", days:["d3"], ord:1.5},
+  {n:"東京車站", d:"12/14 上午、12/15 下午", art:"tokyostation", days:["d2","d3"]},
+  {n:"APPLE PIE lab 軽井沢", d:"12/14", art:"applepie", days:["d2"], ord:0.2},
+  {n:"BOULANGERIE ASANOYA", d:"12/14", art:"bread", days:["d2"], ord:0.3},
+  {n:"舊輕井澤銀座通", d:"12/14", art:"street", days:["d2"], ord:0.1},
   {n:"石之教會 內村鑑三記念堂", d:"12/14", art:"stonechurch", days:["d2"], gone:true},
-  {n:"輕井澤高原教會", d:"12/14 晚上", art:"woodchurch", days:["d2"], ord:0.7},
-  {n:"榆樹街小鎮", d:"12/14", art:"harunire", days:["d2"], ord:0.6},
+  {n:"輕井澤高原教會", d:"12/14 晚上（聖誕燭光夜）", art:"woodchurch", days:["d2"], ord:0.7},
+  {n:"榆樹街小鎮", d:"12/14", art:"harunire", days:["d2"], ord:0.65},
   {n:"輕井澤英迪格酒店", d:"12/14 住宿", art:"firepit", days:["d2","d3"], ord:0.5},
   {n:"明治神宮", d:"12/16（三口組）", art:"torii", days:["d4"]},
   {n:"星巴克臻選® 東京烘焙工坊", d:"12/16（三口組）", art:"roastery", days:["d4"]},
@@ -640,12 +646,12 @@ const SPOTS = [
   {n:"teamLab Borderless", d:"12/17 下午（兩組會合）", art:"teamlab", days:["d5"]},
   {n:"銀座 伊東屋 本店", d:"12/17 上午（悠閒組）", art:"stationery", days:["d5"], ord:13.5},
   {n:"TOSEI酒店 可可尼築地銀座", d:"12/13、12/15–12/18 住宿", art:"ginza", days:["d1"]},
-  {n:"森之教堂", d:"12/15（週二公休，外觀拍照）", art:"forestchapel", days:["d3"], ord:3.5},
-  {n:"輕井澤新藝術博物館", d:"12/15", art:"artmuseum", days:["d3"], ord:3.6},
+  {n:"森之教堂", d:"12/14", art:"forestchapel", days:["d2"], ord:0.4},
+  {n:"輕井澤新藝術博物館", d:"12/14（週一休館，外觀拍照）", art:"artmuseum", days:["d2"], ord:0.45},
   {n:"noix de beurre 銀座三越店", d:"12/18", art:"financier", days:["d6"], ord:14.5},
   {n:"ASICS Walking 銀座インズ店", d:"12/18", art:"walkshoes", days:["d6"], ord:14.4},
   {n:"東京鐵塔", d:"12/17 傍晚", art:"tokyotower", days:["d5"], ord:14.2},
-  {n:"村民食堂", d:"12/14 晚餐", art:"sonmin", days:["d2"], ord:0.65},
+  {n:"村民食堂", d:"12/14 晚餐", art:"sonmin", days:["d2"], ord:0.6},
   {n:"東京聖誕市集（芝公園）", d:"12/17 晚上", art:"xmasmarket", days:["d5"], ord:14.3},
   {n:"熊の焼鳥 中目黒", d:"12/16 晚餐（18:00 已訂位）", art:"yakitori", days:["d4"], ord:12.5}
 ];
@@ -809,7 +815,8 @@ const MAPQ = {
   "機場接送（專車）→ 飯店":"TOSEIホテル ココネ築地銀座", "機場接送（專車）→ 成田第 2 航廈":"成田国際空港 第2ターミナル",
   "前往東京車站":"東京駅", "東急東橫線 澀谷 → 中目黑":"中目黒駅", "中目黑晚餐":"中目黒駅", "原宿午餐":"原宿駅", "前往代官山":"代官山駅", "代官山午餐":"代官山駅", "代官山逛街、下午茶":"代官山駅", "代官山逛街":"代官山駅",
   "午餐（自行解決）":"本郷三丁目駅", "南北線 東大前 → 六本木一丁目":"東大前駅", "銀座散步":"銀座四丁目交差点", "銀座午餐":"銀座",
-  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢", "東京聖誕市集 in 芝公園":"都立芝公園4号地", "熊の焼鳥 中目黒":"熊の焼鳥 中目黒"
+  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢", "東京聖誕市集 in 芝公園":"都立芝公園4号地", "熊の焼鳥 中目黒":"熊の焼鳥 中目黒",
+  "早餐後前往東京車站":"東京駅", "抵達輕井澤站、行李寄放車站":"軽井沢駅", "輕井澤高原教會 聖誕燭光夜":"軽井沢高原教会", "飯店大浴場泡湯":"ホテルインディゴ軽井沢", "英迪格 check-out":"ホテルインディゴ軽井沢"
 };
 const SPOTQ = ["東京駅 丸の内駅舎","APPLE PIE lab 軽井沢","ブランジェ浅野屋 軽井沢旧道本店","旧軽井沢銀座通り","石の教会 内村鑑三記念堂","軽井沢高原教会","ハルニレテラス","ホテルインディゴ軽井沢",
   "明治神宮","スターバックス リザーブ ロースタリー 東京","東京出入国在留管理局","Coffee & Cake SHU Premium Shibuya-Ekimae","タワーレコード渋谷店","東京大学 本郷キャンパス","チームラボボーダレス 麻布台ヒルズ","銀座 伊東屋 本店","TOSEIホテル ココネ築地銀座","森のチャペル 軽井沢礼拝堂","Karuizawa New Art Museum","ノワ・ドゥ・ブール 銀座三越店","アシックスウォーキング 銀座インズ","東京タワー","村民食堂 軽井沢","都立芝公園4号地","熊の焼鳥 中目黒"];
@@ -831,34 +838,35 @@ const NEAR = {
 };
 const SHOP = {
   harajuku: {sub:"表參道・原宿", stores:[
-    {k:"UNIQLO", n:"UNIQLO 原宿店", w:"原宿站步行 1 分", h:"11:00–21:00", q:"ユニクロ 原宿店"},
-    {k:"MUJI", n:"Found MUJI 青山", w:"表參道站步行 3 分", h:"12:00–20:00", q:"無印良品 青山"},
-    {k:"3COINS", n:"3COINS 原宿旗艦店", w:"原宿站步行 7 分", h:"11:00–20:00", q:"3COINS 原宿本店"}],
+    {k:"服飾", n:"UNIQLO 原宿店", w:"原宿站步行 1 分", h:"11:00–21:00", q:"ユニクロ 原宿店"},
+    {k:"生活雜物", n:"Found MUJI 青山", w:"表參道站步行 3 分", h:"12:00–20:00", q:"無印良品 青山"},
+    {k:"生活雜物", n:"3COINS 原宿旗艦店", w:"原宿站步行 7 分", h:"11:00–20:00", q:"3COINS 原宿本店"}],
     note:"這一帶沒有唐吉訶德和 Standard Products；唐吉訶德可以留到傍晚在中目黑逛。"},
   nakameguro: {sub:"中目黑・代官山", stores:[
     {k:"唐吉訶德", n:"唐吉訶德 中目黑本店", w:"星巴克烘焙工坊步行 1 分", h:"24 小時", q:"ドン・キホーテ 中目黒本店"},
-    {k:"MUJI", n:"無印良品 代官山", w:"中目黑站步行 11 分", h:"11:00–19:00", q:"無印良品 代官山"}],
+    {k:"生活雜物", n:"無印良品 代官山", w:"中目黑站步行 11 分", h:"11:00–19:00", q:"無印良品 代官山"}],
     note:"唐吉訶德就在烘焙工坊旁邊，喝完咖啡就能逛。無印良品代官山 19:00 打烊，要去的話先去。"},
   shibuya: {sub:"澀谷站周邊", stores:[
-    {k:"UNIQLO", n:"UNIQLO 澀谷道玄坂店", w:"澀谷站前（澀谷 PRIME）", h:"11:00–21:00", q:"ユニクロ 渋谷道玄坂店"},
+    {k:"服飾", n:"UNIQLO 澀谷道玄坂店", w:"澀谷站前（澀谷 PRIME）", h:"11:00–21:00", q:"ユニクロ 渋谷道玄坂店"},
     {k:"唐吉訶德", n:"MEGA 唐吉訶德 澀谷本店", w:"澀谷站步行 2 分", h:"24 小時", q:"MEGAドン・キホーテ 渋谷本店"},
-    {k:"Standard Products", n:"Standard Products 澀谷 Mark City", w:"澀谷站步行 2 分", h:"9:30–21:00", q:"Standard Products 渋谷マークシティ"},
-    {k:"MUJI", n:"無印良品 澀谷", w:"澀谷站步行 4 分", h:"11:00–21:00", q:"無印良品 渋谷西武"}],
+    {k:"生活雜物", n:"Standard Products 澀谷 Mark City", w:"澀谷站步行 2 分", h:"9:30–21:00", q:"Standard Products 渋谷マークシティ"},
+    {k:"生活雜物", n:"無印良品 澀谷", w:"澀谷站步行 4 分", h:"11:00–21:00", q:"無印良品 渋谷西武"}],
     note:"會合前或晚餐後都能逛；唐吉訶德 24 小時營業，適合放最後。"},
   tokyo: {sub:"東京車站・八重洲地下街", stores:[
     {k:"甜點", n:"BRULEE MERIZE（東京ギフトパレット）", w:"東京車站步行 1 分（八重洲北口）", h:"9:30–20:30", q:"ブリュレメリゼ 東京ギフトパレット店"},
-    {k:"唐吉訶德", n:"お菓子ドンキ・お酒ドンキ（零食、酒類專門）", w:"東京車站步行 2 分", h:"9:00–21:30", q:"お菓子ドンキ お酒ドンキ 八重洲地下街"},
-    {k:"3COINS", n:"3COINS 八重洲地下街店", w:"東京車站步行 1 分", h:"10:00–21:00", q:"3COINS 八重洲地下街"},
-    {k:"UNIQLO", n:"UNIQLO 東京站八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:30", q:"ユニクロ 東京駅八重洲地下街店"},
-    {k:"Standard Products", n:"Standard Products 八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:00", q:"Standard Products 八重洲地下街"},
-    {k:"MUJI", n:"MUJI to GO KITTE 丸之內店", w:"丸之內南口步行 4 分", h:"11:00–20:00", q:"MUJI to GO KITTE丸の内"}],
-    note:"BRULEE MERIZE 在八重洲北口的東京ギフトパレット；唐吉訶德、3COINS、UNIQLO、Standard Products 都在八重洲地下街，下雨也不用出站；MUJI to GO 在丸之內側的 KITTE 3F，是小型店，以旅行用品為主。完整的唐吉訶德最近是銀座本店，可以留到 12/18。"},
+    {k:"零食", n:"お菓子ドンキ・お酒ドンキ（唐吉軻德零食、酒類專門）", w:"東京車站步行 2 分", h:"9:00–21:30", q:"お菓子ドンキ お酒ドンキ 八重洲地下街"},
+    {k:"生活雜物", n:"3COINS 八重洲地下街店", w:"東京車站步行 1 分", h:"10:00–21:00", q:"3COINS 八重洲地下街"},
+    {k:"服飾", n:"UNIQLO 東京站八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:30", q:"ユニクロ 東京駅八重洲地下街店"},
+    {k:"生活雜物", n:"Standard Products 八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:00", q:"Standard Products 八重洲地下街"},
+    {k:"生活雜物", n:"THREEPPY", w:"東京車站八重洲側", h:"", href:"https://maps.app.goo.gl/aQwuedVwVF28Bqr97"},
+    {k:"生活雜物", n:"MUJI to GO KITTE 丸之內店", w:"丸之內南口步行 4 分", h:"11:00–20:00", q:"MUJI to GO KITTE丸の内"}],
+    note:""},
   ginza: {sub:"從伊東屋步行", stores:[
-    {k:"UNIQLO", n:"UNIQLO TOKYO（Marronnier Gate 銀座 2）", w:"步行 4 分", h:"11:00–21:00", q:"UNIQLO TOKYO マロニエゲート銀座2"},
-    {k:"Standard Products", n:"Standard Products 銀座（同棟 6F）", w:"步行 4 分", h:"11:00–21:00", q:"Standard Products マロニエゲート銀座"},
-    {k:"MUJI", n:"無印良品 銀座旗艦店", w:"步行 4 分", h:"11:00–21:00", q:"無印良品 銀座"},
-    {k:"3COINS", n:"3COINS+plus 西銀座", w:"步行 6 分", h:"11:00–20:00", q:"3COINS+plus 西銀座"},
-    {k:"UNIQLO", n:"UNIQLO 銀座旗艦店", w:"步行 8 分", h:"11:00–21:00", q:"ユニクロ 銀座店"},
+    {k:"服飾", n:"UNIQLO TOKYO（Marronnier Gate 銀座 2）", w:"步行 4 分", h:"11:00–21:00", q:"UNIQLO TOKYO マロニエゲート銀座2"},
+    {k:"生活雜物", n:"Standard Products 銀座（同棟 6F）", w:"步行 4 分", h:"11:00–21:00", q:"Standard Products マロニエゲート銀座"},
+    {k:"生活雜物", n:"無印良品 銀座旗艦店", w:"步行 4 分", h:"11:00–21:00", q:"無印良品 銀座"},
+    {k:"生活雜物", n:"3COINS+plus 西銀座", w:"步行 6 分", h:"11:00–20:00", q:"3COINS+plus 西銀座"},
+    {k:"服飾", n:"UNIQLO 銀座旗艦店", w:"步行 8 分", h:"11:00–21:00", q:"ユニクロ 銀座店"},
     {k:"唐吉訶德", n:"唐吉訶德 銀座本店", w:"步行 13 分", h:"24 小時", q:"ドン・キホーテ 銀座本館"}],
     note:"伊東屋 10:00 開門，附近的 UNIQLO TOKYO、MUJI 大多 11:00 才開，可以先逛伊東屋再過去；唐吉訶德在銀座 8 丁目，24 小時營業。"}
 };
@@ -891,7 +899,7 @@ function listHTML(title, sub, rows, note, iconName){
   const li = rows.map(s=>`<li><div class="nr-tx"><strong>${esc(s.n)}</strong><span>${[].concat(s.k).map(k=>`<b class="nr-k" data-k="${esc(k)}">${esc(k)}</b>`).join("")}${esc(s.w)}${s.h?"・"+esc(s.h):""}</span></div>
     <a class="nr-map" href="${s.href || mapUrl(s.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(s.n)}（另開新視窗）">${ico("map")}<span>地圖</span></a></li>`).join("");
   return `<div class="near" data-open="false"><button type="button" class="near-hd" aria-expanded="false" aria-controls="${id}">${ico(iconName)}<span>${title}<small>${esc(sub)}</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="near-body" id="${id}"><div><ul>${li}</ul><p class="foot">${esc(note)}</p></div></div></div>`;
+    <div class="near-body" id="${id}"><div><ul>${li}</ul>${note?`<p class="foot">${esc(note)}</p>`:""}</div></div></div>`;
 }
 function nearHTML(key){
   const N = NEAR[key];
@@ -899,7 +907,7 @@ function nearHTML(key){
 }
 function shopHTML(key){
   const S = SHOP[key];
-  return listHTML(S.title || "順路購物", S.sub + "・" + S.stores.length + " 家", S.stores, S.note + "營業時間以 Google 地圖為準。", "tag");
+  return listHTML(S.title || "順路購物", S.sub + "・" + S.stores.length + " 家", S.stores, S.note ? S.note + "營業時間以 Google 地圖為準。" : "", "tag");
 }
 
 /* ---------- weather (Open-Meteo, browser fetch; link to tenki.jp) ---------- */

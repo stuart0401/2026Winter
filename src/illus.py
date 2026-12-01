@@ -801,3 +801,110 @@ def yakitori():
         "燒鳥居酒屋的吧台：炭火烤台上的串燒、紅燈籠和一碗雞蛋拌飯")
 
 ALL.update({"yakitori": yakitori})
+
+# ---------- 2026-12 新增：燭光夜、飯店泡湯、KITTE ----------
+def candlenight():
+    # 高原教會聖誕燭光夜：星空下的木造教會，兩旁小徑排滿蠟燭，前景兩個人提著燭光
+    def jar(x, y, s=1.0):
+        return (f'<g transform="translate({x} {y}) scale({s})">'
+                '<circle class="f-glow" cx="0" cy="-6" r="13" opacity="0.28"></circle>'
+                '<rect class="f-cloud" x="-5" y="0" width="10" height="11" rx="2.5"></rect>'
+                '<rect class="ol xthin" x="-5" y="0" width="10" height="11" rx="2.5"></rect>'
+                '<path class="f-glow" d="M0 -11 Q-4 -5 0 0 Q4 -5 0 -11Z"></path>'
+                '<path class="f-red" d="M0 -6 Q-1.6 -3 0 -0.5 Q1.6 -3 0 -6Z"></path></g>')
+    def person(x, c, h=1.0):
+        y = 176
+        hy = y - 36 * h
+        return (f'<path class="ol" d="M{x-3} {y-12*h} V{y} M{x+3} {y-12*h} V{y}"></path>'
+                f'<path class="{c}" d="M{x-9*h} {y-10*h} Q{x-10*h} {hy+8} {x} {hy+7} Q{x+10*h} {hy+8} {x+9*h} {y-10*h}Z"></path>'
+                f'<path class="ol thin" d="M{x-9*h} {y-10*h} Q{x-10*h} {hy+8} {x} {hy+7} Q{x+10*h} {hy+8} {x+9*h} {y-10*h}Z"></path>'
+                f'<circle class="f-pink" cx="{x}" cy="{hy}" r="{6.5*h}"></circle><circle class="ol thin" cx="{x}" cy="{hy}" r="{6.5*h}"></circle>'
+                f'<path class="f-ink" d="M{x-6.5*h} {hy-1} Q{x} {hy-10*h} {x+6.5*h} {hy-1} Q{x} {hy-5*h} {x-6.5*h} {hy-1}Z"></path>')
+    # candles lining the path (perspective: smaller toward the church)
+    left = [(66, 176, 1.15), (88, 166, 1.0), (108, 158, 0.88), (124, 152, 0.76), (137, 147, 0.66)]
+    right = [(254, 176, 1.15), (232, 166, 1.0), (212, 158, 0.88), (196, 152, 0.76), (183, 147, 0.66)]
+    jars = ''.join(jar(x, y, s) for x, y, s in left + right)
+    falling = ('<path class="ol thin" d="M52 22 L84 40 M250 14 L276 30 M196 46 L214 56" opacity="0.55"></path>')
+    return svg(sky(True)
+        + stars([(24,22,4),(96,16,3),(150,30,3.4),(206,14,3),(292,40,4),(40,66,2.6),(268,72,2.6),(118,52,2.2),(230,44,2.4)])
+        + falling
+        + pine(22, 66, 0.95) + pine(298, 64, 0.95) + pine(62, 86, 0.6) + pine(260, 84, 0.62)
+        + snowground(142)
+        # path glowing toward the church
+        + '<path class="f-glow" d="M148 142 L172 142 L238 210 L82 210Z" opacity="0.2"></path>'
+        + '<path class="ol xthin" d="M148 142 L82 210 M172 142 L238 210" opacity="0.6"></path>'
+        # church
+        + '<path class="f-wood" d="M134 144 V98 L160 70 L186 98 V144Z"></path><path class="sh" d="M160 70 L186 98 V144 H170 V98Z"></path>'
+        + '<path class="ol xthin" d="M138 108 H182 M138 120 H182 M138 132 H182"></path>'
+        + '<circle class="f-glow" cx="160" cy="96" r="7"></circle><circle class="ol xthin" cx="160" cy="96" r="7"></circle><path class="ol xthin" d="M160 89 V103 M153 96 H167"></path>'
+        + '<path class="f-glow" d="M151 144 V122 Q160 112 169 122 V144Z"></path><path class="ol thin" d="M151 144 V122 Q160 112 169 122 V144"></path>'
+        + '<path class="ol" d="M134 144 V98 L160 70 L186 98 V144"></path>'
+        + '<path class="f-snow" d="M130 99 L160 66 L190 99 L184 100 L160 74 L136 100Z"></path><path class="ol thin" d="M130 99 L160 66 L190 99"></path>'
+        + '<path class="ol thin" d="M160 66 V54 M155 59 H165"></path>'
+        + jars
+        # two visitors holding candles in the foreground
+        + person(118, "f-red", 1.5) + person(206, "f-blue", 1.6)
+        + jar(131, 150, 1.3) + jar(193, 146, 1.4),
+        "星空下的高原教會，小徑兩旁排滿燭光，遊客手捧蠟燭走向教會")
+
+def onsen():
+    # 飯店大浴場（室內）：木造牆面與格子窗、窗外雪景、石砌浴池、蒸氣、木桶和毛巾
+    tiles = ''.join(f'<path class="ol xthin" d="M{x} 118 V210" opacity="0.5"></path>' for x in range(-10, 330, 34))
+    return svg('<rect class="f-wood" x="-10" y="-10" width="340" height="140"></rect>'
+        + ''.join(f'<path class="ol xthin" d="M-10 {y} H330" opacity="0.5"></path>' for y in (14, 38, 62, 86, 110))
+        # window with snowy view
+        + '<rect class="f-sky" x="104" y="26" width="112" height="70" rx="2"></rect>'
+        + '<path class="f-stone2" d="M104 82 L136 52 L158 70 L184 44 L216 74 V96 H104Z"></path>'
+        + '<path class="f-snow" d="M130 58 L136 52 L144 59 L139 61 L136 57 L133 61Z M178 50 L184 44 L192 51 L187 53 L184 49 L181 53Z"></path>'
+        + pine(122, 52, 0.32) + pine(204, 54, 0.3) + '<circle class="f-sun" cx="196" cy="40" r="6"></circle>'
+        + '<path class="f-snow" d="M104 90 H216 V96 H104Z"></path>'
+        + '<path class="ol thin" d="M160 26 V96 M104 61 H216"></path><rect class="ol" x="104" y="26" width="112" height="70" rx="2"></rect>'
+        + '<rect class="f-brown" x="98" y="96" width="124" height="7"></rect><rect class="ol thin" x="98" y="96" width="124" height="7"></rect>'
+        # lanterns on the wall
+        + ''.join(f'<circle class="f-glow" cx="{x}" cy="58" r="18" opacity="0.25"></circle><rect class="f-glow" x="{x-7}" y="46" width="14" height="24" rx="3"></rect><rect class="ol thin" x="{x-7}" y="46" width="14" height="24" rx="3"></rect><path class="ol xthin" d="M{x} 46 V70"></path>' for x in (48, 272))
+        # stone floor
+        + '<rect class="f-stone" x="-10" y="118" width="340" height="92"></rect><path class="ol thin" d="M-10 118 H330"></path>'
+        + tiles + ''.join(f'<path class="ol xthin" d="M-10 {y} H330" opacity="0.4"></path>' for y in (146, 176))
+        # bath: wooden rim + stone, water
+        + '<path class="f-stone2" d="M20 138 H300 Q312 138 312 150 V184 Q312 198 298 198 H22 Q8 198 8 184 V150 Q8 138 20 138Z"></path><path class="ol" d="M20 138 H300 Q312 138 312 150 V184 Q312 198 298 198 H22 Q8 198 8 184 V150 Q8 138 20 138Z"></path>'
+        + '<path class="f-water" d="M24 146 H296 Q304 146 304 154 V180 Q304 190 294 190 H26 Q16 190 16 180 V154 Q16 146 24 146Z"></path>'
+        + '<path class="hl" d="M40 158 Q80 152 120 158 M170 172 Q220 166 270 172"></path>'
+        + '<path class="ol xthin" d="M60 176 q8 -4 16 0 M210 160 q8 -4 16 0" opacity="0.7"></path>'
+        + '<path class="ol thin" d="M24 146 H296 Q304 146 304 154 V180 Q304 190 294 190 H26 Q16 190 16 180 V154 Q16 146 24 146Z"></path>'
+        # steam
+        + '<g opacity="0.85">' + steam([70, 130, 190, 250], 140) + '</g>'
+        # bucket + towel on the rim
+        + '<path class="f-wood" d="M262 122 L265 138 H283 L286 122Z"></path><path class="ol thin" d="M262 122 L265 138 H283 L286 122 M269 125 V136 M274 125 V137 M280 125 V136"></path><ellipse class="f-water" cx="274" cy="122" rx="12" ry="3.6"></ellipse><ellipse class="ol thin" cx="274" cy="122" rx="12" ry="3.6"></ellipse>'
+        + '<path class="f-cloud" d="M34 126 Q52 118 74 125 L71 137 Q51 130 32 139Z"></path><path class="ol thin" d="M34 126 Q52 118 74 125 L71 137 Q51 130 32 139Z"></path>',
+        "飯店室內大浴場，木造牆面與雪景窗、石砌浴池和白色蒸氣")
+
+def kitte():
+    # KITTE 丸之內購物：東京車站紅磚站舍旁的白色商場大樓、屋頂庭園與購物袋（不畫招牌文字）
+    cols = ''.join(f'<rect class="f-cloud" x="{x}" y="70" width="6" height="92"></rect><path class="ol xthin" d="M{x} 70 V162 M{x+6} 70 V162"></path>' for x in range(190, 300, 14))
+    wins = ''.join(win(x, y, 8, 9, "f-sky") for x in range(198, 296, 14) for y in (84, 104, 124))
+    def bag(x, y, w, h, c, rot):
+        return (f'<g transform="rotate({rot} {x+w/2} {y+h})"><path class="ol" d="M{x+w*0.28} {y} Q{x+w*0.28} {y-18} {x+w/2} {y-18} Q{x+w*0.72} {y-18} {x+w*0.72} {y}" fill="none"></path>'
+                f'<rect class="{c}" x="{x}" y="{y}" width="{w}" height="{h}" rx="3"></rect><path class="sh" d="M{x+w-9} {y} H{x+w} V{y+h} H{x+w-9}Z"></path><path class="hl" d="M{x+5} {y+7} V{y+h-8}"></path>'
+                f'<rect class="ol thin" x="{x}" y="{y}" width="{w}" height="{h}" rx="3"></rect></g>')
+    return svg(sky() + cloud(24, 14, 0.8) + cloud(236, 10, 0.7)
+        # brick station wing on the left with a dome
+        + '<rect class="f-brick" x="-10" y="104" width="150" height="58"></rect>'
+        + '<path class="f-cloud" d="M-10 116 H140 V120 H-10Z M-10 136 H140 V140 H-10Z"></path>'
+        + ''.join(win(x - 4, 124, 7, 10, "f-cloud") + win(x - 4, 144, 7, 10, "f-cloud") for x in range(8, 136, 18))
+        + '<path class="f-stone2" d="M34 104 V86 Q64 52 94 86 V104Z"></path><path class="sh" d="M64 52 Q84 64 94 86 V104 H76Z"></path>'
+        + '<path class="ol" d="M34 104 V86 Q64 52 94 86 V104 M64 56 V46"></path><rect class="ol" x="-10" y="104" width="150" height="58"></rect>'
+        # white tower with louvers
+        + '<rect class="f-cloud" x="176" y="56" width="136" height="106"></rect><path class="sh" d="M296 56 H312 V162 H296Z"></path>'
+        + cols + wins
+        + '<rect class="ol" x="176" y="56" width="136" height="106"></rect><path class="ol thin" d="M176 70 H312"></path>'
+        # rooftop garden trees
+        + tree(196, 52, 0.55, "f-leaf") + tree(226, 50, 0.5, "f-green") + tree(256, 52, 0.55, "f-leaf") + tree(288, 50, 0.5, "f-green")
+        # glass atrium entrance
+        + '<path class="f-sky" d="M222 162 V124 L244 104 L266 124 V162Z"></path><path class="f-glow" d="M228 162 V128 L244 112 L260 128 V162Z" opacity="0.5"></path><path class="ol xthin" d="M244 104 V162 M222 144 H266"></path><path class="ol thin" d="M222 162 V124 L244 104 L266 124 V162"></path>'
+        + ground() + tree(150, 142, 0.7, "f-leaf") + tree(168, 146, 0.6, "f-leaf")
+        # shopping bags in the foreground
+        + bag(26, 150, 44, 46, "f-red", -6) + bag(78, 140, 50, 56, "f-cloud", 3) + bag(136, 156, 40, 40, "f-blue", 7)
+        + '<path class="f-yellow" d="M103 150 l2 5 5 1 -4 3.5 1 5 -4.5 -2.5 -4.5 2.5 1 -5 -4 -3.5 5 -1z"></path><path class="ol xthin" d="M103 150 l2 5 5 1 -4 3.5 1 5 -4.5 -2.5 -4.5 2.5 1 -5 -4 -3.5 5 -1z"></path>',
+        "東京車站旁的白色商場大樓、屋頂庭園與購物袋")
+
+ALL.update({"candlenight": candlenight, "onsen": onsen, "kitte": kitte})
