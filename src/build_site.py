@@ -529,7 +529,8 @@ const DAYS = [
     ]}
    },
    post:[
-    {t:"18:00", title:"散步、晚餐", led:"銀座晚餐", eat:"tsukiji13", note:"兩組在飯店會合，一起在銀座一帶散步、吃晚餐。", art:"dinnerwalk"}
+    {t:"18:00", title:"散步、晚餐", led:"銀座晚餐", eat:"tsukiji13", note:"兩組在飯店會合，一起在銀座一帶散步、吃晚餐。", art:"dinnerwalk"},
+    {t:"晚上", title:"TOSEI酒店 住宿", led:false, note:"晚餐後回飯店休息。先買好 12/14 的早餐，明天在飯店內吃完後，再去東京車站。", art:"ginza"}
    ]},
   {id:"d2", date:"14", wd:"一", title:"輕井澤", sub:"舊輕井澤散步、英迪格 check-in、燭光夜", art:"d_hoshino", seal:"pine", stay:"輕井澤英迪格酒店", stayArt:"firepit", stayNote:"check-in 15:00・check-out 11:00・接駁車免預約",
    memo:"<b>行李：</b>12/15 會回同一家飯店，大件行李請寄放 TOSEI，只帶一晚的隨身行李去輕井澤（請先向飯店確認寄放服務）。",
@@ -614,8 +615,10 @@ const DAYS = [
    ]},
   {id:"d6", date:"18", wd:"五", title:"彈性及購物日", sub:"行程待定", art:"d_shopping", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"最後一晚，可先整理行李",
    items:[
+    {t:"早上", title:"築地場外市場早餐", led:"築地場外市場 早餐", note:"離飯店不遠，逛逛市場，早餐吃玉子燒、海鮮丼或壽司（請在店內或店門前吃，市場不鼓勵邊走邊吃）。店家多在 9:00–13:00 最熱鬧；12/18 是週五，不是休市日（週三、週日和國定假日多數店休息）。很多店只收現金。", art:"tsukijimarket", spot:true, link:{href:"https://www.tsukiji.or.jp/", label:"築地場外市場官網"}},
     {t:"全天", title:"自由活動、購物", led:true, note:"行程待定", m:"walk"},
     {t:"下午", title:"ASICS Walking 銀座インズ店", note:"ASICS 的健走鞋專門店，在有樂町站旁的銀座インズ 2 一樓，11:00–20:00（暫供參考）。", art:"walkshoes", spot:true},
+    {t:"下午", title:"HANDS 銀座店", note:"生活雜貨、文具和小工具的大型雜貨店，在銀座 2 丁目的 Marronnier Gate 9 樓，11:00–21:00（暫供參考，以 Google 地圖為準）。", art:"hands", spot:true, href:"https://maps.app.goo.gl/CxW7xMcCzjSqJW3W8"},
     {t:"下午", title:"noix de beurre 銀座三越店", note:"銀座三越 B2F 的費南雪專賣店，10:00–20:00（暫供參考），銀座站直通。", art:"financier", spot:true},
     {t:"下午", title:"銀座三越 銀座露臺", led:false, note:"銀座三越 9 樓的屋頂花園，逛街逛累了來這裡坐一下。有桌椅可以休息，可以吃在樓下買的點心。草坪區 12 月是否開放，以三越官網為準。", art:"ginzaterrace", spot:true, href:"https://maps.app.goo.gl/4qrbUwHSrJz6yEfT9", link:{href:"https://www.mistore.jp/store/ginza/shops/other/terrace.html", label:"銀座露臺官網"}},
     {t:"下午", title:"Ginza Sony Park", led:false, note:"銀座 5 丁目的「公園」，免費入場，開園 11:00–19:00（暫供參考，以官網為準）。有展覽、活動和快閃店，隨時逛逛。", art:"sonypark", spot:true, href:"https://maps.app.goo.gl/iEvfjXMmKAyCuUf19", link:{href:"https://www.ginzasonypark.com/", label:"Ginza Sony Park 官網"}, extra:{tag:"當期活動", title:"12/18 期間的活動", note:"「80. EPISODE 1 Open the Moments」ソニー創業 80 周年展，B1，11/28–12/20，免費、不用預約，最後入場 18:30。「Christmas Tree Art Project 2026」光之聖誕樹，1F，11/25–12/25。活動以官網公告為準。", link:{href:"https://www.ginzasonypark.com/activity/030/", label:"80. EPISODE 1 官網"}}},
@@ -657,7 +660,9 @@ const SPOTS = [
   {n:"東京聖誕市集（芝公園）", d:"12/17 晚上", art:"xmasmarket", days:["d5"], ord:14.3},
   {n:"熊の焼鳥 中目黒", d:"12/16 晚餐（18:00 已訂位）", art:"yakitori", days:["d4"], ord:12.5},
   {n:"Ginza Sony Park", d:"12/18", art:"sonypark", days:["d6"], ord:14.45},
-  {n:"銀座三越 銀座露臺", d:"12/18", art:"ginzaterrace", days:["d6"], ord:14.46}
+  {n:"銀座三越 銀座露臺", d:"12/18", art:"ginzaterrace", days:["d6"], ord:14.46},
+  {n:"築地場外市場", d:"12/18 早餐", art:"tsukijimarket", days:["d6"], ord:14.35},
+  {n:"HANDS 銀座店", d:"12/18", art:"hands", days:["d6"], ord:14.42}
 ];
 const LIVE = SPOTS.map((s,i)=>({s,i})).filter(o=>!o.s.gone).sort((a,b)=>(a.s.ord??a.i)-(b.s.ord??b.i));
 const spotsDone = () => { const st = store.get("spots",{}); return LIVE.filter(o=>st[o.i]).length; };
@@ -819,7 +824,7 @@ const MAPQ = {
   "機場接送（專車）→ 飯店":"TOSEIホテル ココネ築地銀座", "機場接送（專車）→ 成田第 2 航廈":"成田国際空港 第2ターミナル",
   "前往東京車站":"東京駅", "東急東橫線 澀谷 → 中目黑":"中目黒駅", "中目黑晚餐":"中目黒駅", "原宿午餐":"原宿駅", "前往代官山":"代官山駅", "代官山午餐":"代官山駅", "代官山逛街、下午茶":"代官山駅", "代官山逛街":"代官山駅",
   "午餐（自行解決）":"本郷三丁目駅", "南北線 東大前 → 六本木一丁目":"東大前駅", "銀座散步":"銀座四丁目交差点", "銀座午餐":"銀座",
-  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢", "東京聖誕市集 in 芝公園":"都立芝公園4号地", "熊の焼鳥 中目黒":"熊の焼鳥 中目黒",
+  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢", "東京聖誕市集 in 芝公園":"都立芝公園4号地", "熊の焼鳥 中目黒":"熊の焼鳥 中目黒", "TOSEI酒店 住宿":"TOSEIホテル ココネ築地銀座", "築地場外市場早餐":"築地場外市場",
   "早餐後前往東京車站":"東京駅", "抵達輕井澤站、行李寄放車站":"軽井沢駅", "輕井澤高原教會 聖誕燭光夜":"軽井沢高原教会", "飯店大浴場泡湯":"ホテルインディゴ軽井沢", "英迪格 check-out":"ホテルインディゴ軽井沢"
 };
 const SPOTQ = ["東京駅 丸の内駅舎","APPLE PIE lab 軽井沢","ブランジェ浅野屋 軽井沢旧道本店","旧軽井沢銀座通り","石の教会 内村鑑三記念堂","軽井沢高原教会","ハルニレテラス","ホテルインディゴ軽井沢",

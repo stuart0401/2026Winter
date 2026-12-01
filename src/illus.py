@@ -967,3 +967,59 @@ def ginzaterrace():
         "銀座三越 9 樓的屋頂花園：草坪、木長椅和一杯熱飲，背後是銀座的大樓")
 
 ALL.update({"ginzaterrace": ginzaterrace})
+
+def tsukijimarket():
+    # 築地場外市場的早晨：掛著暖簾和燈籠的市場小店、玉子燒與海鮮丼、冒著熱氣的早餐
+    def stall(x, w, c, noren):
+        return (f'<rect class="f-wood" x="{x}" y="92" width="{w}" height="70"></rect><path class="sh" d="M{x+w-8} 92 H{x+w} V162 H{x+w-8}Z"></path>'
+                f'<path class="{c}" d="M{x-6} 92 L{x+4} 72 H{x+w-4} L{x+w+6} 92Z"></path><path class="ol thin" d="M{x-6} 92 L{x+4} 72 H{x+w-4} L{x+w+6} 92Z"></path>'
+                + ''.join(f'<rect class="{noren}" x="{x+6+i*14}" y="92" width="12" height="24"></rect><rect class="ol xthin" x="{x+6+i*14}" y="92" width="12" height="24"></rect>' for i in range((w-8)//14))
+                + f'<rect class="ol" x="{x}" y="92" width="{w}" height="70"></rect>')
+    lanterns = ''.join(f'<path class="ol thin" d="M{x} 40 V50"></path><rect class="f-red" x="{x-7}" y="50" width="14" height="20" rx="7"></rect><rect class="ol thin" x="{x-7}" y="50" width="14" height="20" rx="7"></rect><path class="ol xthin" d="M{x-7} 56 H{x+7} M{x-7} 62 H{x+7}"></path>' for x in (40, 110, 180, 250, 300))
+    return svg(sky() + cloud(20, 12, 0.7) + cloud(230, 8, 0.8)
+        + '<path class="ol thin" d="M0 40 H320"></path>' + lanterns
+        + stall(10, 92, "f-blue", "f-cloud") + stall(112, 96, "f-red", "f-yellow") + stall(218, 98, "f-blue", "f-cloud")
+        + '<rect class="f-ground" x="-10" y="160" width="340" height="50"></rect><path class="ol thin" d="M-10 160 H330"></path>'
+        # tamagoyaki on a plate + donburi bowl in front
+        + '<ellipse class="f-cloud" cx="86" cy="186" rx="44" ry="12"></ellipse><ellipse class="ol thin" cx="86" cy="186" rx="44" ry="12"></ellipse>'
+        + ''.join(f'<rect class="f-yellow" x="{x}" y="168" width="22" height="16" rx="3"></rect><path class="ol xthin" d="M{x+4} 174 H{x+18} M{x+4} 179 H{x+18}"></path><rect class="ol thin" x="{x}" y="168" width="22" height="16" rx="3"></rect>' for x in (60, 84))
+        + '<path class="f-red" d="M200 172 H268 Q266 196 234 198 Q202 196 200 172Z"></path><ellipse class="f-cloud" cx="234" cy="172" rx="34" ry="8"></ellipse>'
+        + '<path class="f-pink" d="M214 170 q8 -6 14 0 q-6 6 -14 0z M232 169 q8 -6 14 0 q-6 6 -14 0z"></path><circle class="f-green" cx="250" cy="170" r="3.5"></circle><circle class="f-yellow" cx="224" cy="172" r="4"></circle>'
+        + '<path class="ol thin" d="M200 172 H268 Q266 196 234 198 Q202 196 200 172Z"></path><ellipse class="ol thin" cx="234" cy="172" rx="34" ry="8"></ellipse>'
+        + steam([220, 240], 164),
+        "築地場外市場的早晨：掛著燈籠與暖簾的小店、玉子燒和海鮮丼")
+
+def hands():
+    # HANDS 逛街：雜貨店的大櫥窗，貨架上有文具、小工具、收納盒和購物籃，門口掛著購物袋
+    def shelf(x, y, w, items):
+        out = f'<rect class="f-brown" x="{x}" y="{y}" width="{w}" height="5"></rect><rect class="ol thin" x="{x}" y="{y}" width="{w}" height="5"></rect>'
+        cx = x + 8
+        for kind, c in items:
+            if kind == "box":
+                out += f'<rect class="{c}" x="{cx}" y="{y-16}" width="16" height="16" rx="2"></rect><rect class="ol xthin" x="{cx}" y="{y-16}" width="16" height="16" rx="2"></rect>'; cx += 22
+            elif kind == "jar":
+                out += f'<rect class="{c}" x="{cx}" y="{y-20}" width="12" height="20" rx="3"></rect><rect class="f-cloud" x="{cx+1}" y="{y-24}" width="10" height="5"></rect><rect class="ol xthin" x="{cx}" y="{y-20}" width="12" height="20" rx="3"></rect>'; cx += 18
+            else:
+                out += f'<path class="{c}" d="M{cx} {y} L{cx+8} {y-22} L{cx+16} {y}Z"></path><path class="ol xthin" d="M{cx} {y} L{cx+8} {y-22} L{cx+16} {y}Z"></path>'; cx += 22
+        return out
+    return svg(sky() + cloud(24, 10, 0.7) + cloud(240, 14, 0.7)
+        + '<rect class="f-cloud" x="14" y="40" width="292" height="122"></rect><path class="sh" d="M286 40 H306 V162 H286Z"></path><rect class="ol" x="14" y="40" width="292" height="122"></rect>'
+        + '<rect class="f-yellow" x="14" y="40" width="292" height="22"></rect><path class="ol thin" d="M14 62 H306"></path>'
+        + ''.join(f'<circle class="f-cloud" cx="{x}" cy="51" r="3"></circle>' for x in range(34, 300, 24))
+        # big showcase window
+        + '<rect class="f-glow" x="28" y="72" width="250" height="78" opacity="0.55"></rect><rect class="f-sky" x="28" y="72" width="250" height="78" opacity="0.35"></rect>'
+        + shelf(36, 100, 106, [("box","f-red"),("jar","f-blue"),("tri","f-green"),("box","f-yellow")])
+        + shelf(36, 134, 106, [("jar","f-pink"),("box","f-blue"),("jar","f-red"),("tri","f-yellow")])
+        + shelf(160, 100, 110, [("tri","f-blue"),("box","f-green"),("jar","f-yellow"),("box","f-red")])
+        + shelf(160, 134, 110, [("box","f-pink"),("jar","f-green"),("tri","f-red"),("jar","f-blue")])
+        + '<path class="ol thin" d="M152 72 V150"></path><rect class="ol" x="28" y="72" width="250" height="78"></rect>'
+        + '<path class="ol thin" d="M60 80 L70 90 M120 78 L132 88" opacity="0.5"></path>'
+        # door
+        + '<rect class="f-glow" x="282" y="102" width="20" height="60"></rect><rect class="ol thin" x="282" y="102" width="20" height="60"></rect>'
+        + '<rect class="f-ground" x="-10" y="162" width="340" height="48"></rect><path class="ol thin" d="M-10 162 H330"></path>'
+        # shopping bags
+        + ''.join(f'<g transform="rotate({r} {x+w/2} 196)"><path class="ol" d="M{x+w*0.28} {y} Q{x+w*0.28} {y-16} {x+w/2} {y-16} Q{x+w*0.72} {y-16} {x+w*0.72} {y}" fill="none"></path><rect class="{c}" x="{x}" y="{y}" width="{w}" height="{196-y}" rx="3"></rect><path class="sh" d="M{x+w-8} {y} H{x+w} V196 H{x+w-8}Z"></path><rect class="ol thin" x="{x}" y="{y}" width="{w}" height="{196-y}" rx="3"></rect></g>' for x, y, w, c, r in [(40,164,40,"f-red",-5),(88,156,46,"f-blue",3),(144,170,36,"f-yellow",6)])
+        + '<path class="f-yellow" d="M108 166 l2 5 5 1 -4 3.5 1 5 -4.5 -2.5 -4.5 2.5 1 -5 -4 -3.5 5 -1z"></path>',
+        "HANDS 雜貨店的大櫥窗與購物袋")
+
+ALL.update({"tsukijimarket": tsukijimarket, "hands": hands})
