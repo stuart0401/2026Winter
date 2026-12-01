@@ -324,6 +324,22 @@ div.mv:not(.shx){flex-direction:column;align-items:stretch}
 .ck-del.confirm{width:auto;padding:0 12px;gap:4px;display:inline-flex;align-items:center;border:2px solid var(--accent);border-radius:999px;color:var(--accent);font-size:13px;font-weight:700;white-space:nowrap}
 @media (hover:hover){.ck-del:hover{background:var(--chip);color:var(--accent)}}
 .restore-row{margin-top:12px}
+.hotel-info{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0;font-size:13px;line-height:1.5}
+.hotel-info dt{color:var(--soft);font-weight:700;white-space:nowrap}.hotel-info dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.hotel-info a{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.wx{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:var(--paper2,rgba(127,127,127,.08));border:1.5px solid var(--line,rgba(127,127,127,.25))}
+.wx-ic{flex:none;width:34px;height:34px;display:grid;place-items:center}.wx-ic svg{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wx-tx{min-width:0;display:flex;flex-direction:column;gap:1px}
+.wx-loc{font-size:12px;font-weight:700;color:var(--soft)}
+.wx-main{display:flex;flex-wrap:wrap;column-gap:10px;font-size:14.5px;font-variant-numeric:tabular-nums}.wx-main b{font-weight:800}
+.wx-msg{font-size:13.5px}
+.wx-src{font-size:11.5px;color:var(--soft)}.wx-src a{color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:2px}.wx-src .ico{width:13px;height:13px}
+.trains{margin-top:8px;border-top:1.5px dotted var(--soft);padding-top:6px}
+.trains-h{margin:0;font-size:12.5px;font-weight:700;color:var(--soft)}
+.trains ul{list-style:none;margin:2px 0 0;padding:0}
+.trains li{display:flex;flex-wrap:wrap;column-gap:10px;font-size:13px;line-height:1.6}
+.trains li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.trains-f{margin:2px 0 0;font-size:11.5px;color:var(--soft)}
 .led-sum{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
 .led-tots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .led-tots div{background:var(--chip);border-radius:14px;padding:10px 14px;min-width:0}
@@ -521,7 +537,7 @@ const DAYS = [
    items:[
     {t:"上午", title:"東京自由活動、整理行李", note:"大件行李寄放 TOSEI，只帶一晚的隨身行李。", m:"bag"},
     {t:"12:30", title:"東京車站", led:"東京車站 鐵路便當", note:"在丸之內紅磚站舍拍照，買鐵路便當當午餐。", art:"tokyostation", spot:true},
-    {t:"13:20", title:"北陸新幹線 → 輕井澤", note:"約 1 小時 10 分，14:30 前後抵達。建議先劃位，出發前查班次。", m:"train"},
+    {t:"13:20", title:"北陸新幹線 → 輕井澤", note:"約 1 小時 10 分。建議先劃位，出發前查班次。", m:"train", wx:"kz", trains:{from:"東京", to:"輕井澤", list:[["あさま613號","13:04","14:15"],["あさま615號","14:04","15:20"],["あさま617號","15:04","16:15"]]}},
     {t:"14:50", sh:"to", title:"英迪格酒店接駁車 → 酒店", note:"輕井澤站南口上車（暢貨中心旁、樓梯下計程車站附近），約 5 分鐘，免預約。14:50 是第一班。", m:"bus"},
     {t:"15:00", title:"輕井澤英迪格酒店", led:false, note:"check-in、放行李。可以泡大浴場、到焚火庭園烤火。", art:"firepit", spot:true},
     {t:"15:30", title:"計程車 → 榆樹街小鎮", note:"約 10 分鐘（6.6 公里），可請飯店櫃台叫車。", m:"taxi"},
@@ -530,7 +546,7 @@ const DAYS = [
     {t:"19:30", title:"輕井澤高原教會", note:"榆樹街小鎮步行約 7 分鐘。白天參觀時間 10:00–17:00，晚上教會一帶是燭光夜會場。不參加燭光夜的話，改在晚餐前（17:00 前）先來看教會。", art:"woodchurch", extra:{tag:"晚上選配", title:"聖誕燭光夜", note:"「星降る森のクリスマス」，2026 年 11/29–12/25、19:30–21:30，免費入場。12/14（一）不用抽選，已完成事前登錄。", link:{href:"https://candle.karuizawachurch.org/christmas/", label:"燭光夜官網"}}},
     {t:"21:30", title:"計程車回英迪格酒店", note:"約 12 分鐘（6.9 公里）。晚上車少，請先請店家或飯店叫車。", m:"taxi"}
    ]},
-  {id:"d3", date:"15", wd:"二", title:"輕井澤 → 東京", sub:"單車遊舊輕井澤、回東京", art:"d_return", seal:"pine", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"取回寄放行李、重新 check-in", shuttle:true,
+  {id:"d3", wx:"kz", date:"15", wd:"二", title:"輕井澤 → 東京車站", sub:"單車遊舊輕井澤、回東京", art:"d_return", seal:"pine", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"取回寄放行李、重新 check-in", shuttle:true,
    memo:"teamLab Borderless 每月第 1、3 個週二休館，12/15 正好休館，所以排在 12/17。",
    items:[
     {t:"早上", title:"英迪格早餐", note:"吃完早餐、泡個湯再 check-out。", art:"morning"},
@@ -544,11 +560,11 @@ const DAYS = [
     {t:"13:35", title:"輕井澤新藝術博物館", led:{d:"2 樓企畫展成人 2,000 日圓；1 樓免費"}, note:"週二 10:00–17:00（週一休館）。1 樓藝廊和書店咖啡免費；2 樓企畫展成人 2,000 日圓，含隈研吾設計的「白樺與苔之森」教堂導覽（每天 2 場、限 10 人）。", art:"artmuseum"},
     {t:"14:45", title:"還自行車、取行李", led:false, note:"博物館騎回車站約 3 分鐘，17:00 前要還車。", m:"bike"},
     {t:"15:00", title:"車站一帶逛街", led:true, note:"南口旁就是暢貨中心（王子購物廣場），裡面有 MUJI。", m:"walk"},
-    {t:"16:00", title:"北陸新幹線回東京", note:"約 1 小時 10 分。出發前查班次、劃位。", m:"train"},
+    {t:"16:00", title:"北陸新幹線回東京", note:"約 1 小時 10 分。出發前查班次、劃位。", m:"train", wx:"tk", trains:{from:"輕井澤", to:"東京", list:[["あさま620號","15:00","16:12"],["あさま622號","15:56","17:12"],["あさま624號","16:23","17:28"]]}},
     {t:"17:15", title:"東京車站", led:"東京車站 伴手禮、晚餐", note:"站內商店街、買伴手禮，晚餐也可以在這裡解決。", art:"tokyostation", spot:true, shop:"tokyo", eat:"tokyo15"},
     {t:"晚上", title:"回 TOSEI", note:"取回寄放行李、重新 check-in", m:"bed"}
    ]},
-  {id:"d4", date:"16", wd:"三", title:"分組日", sub:"大邱組 東京車站・澀谷／三口組 明治神宮・代官山；晚上中目黑會合", art:"d_split", seal:"b", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"18:00 兩組在中目黑「熊の焼鳥」會合吃晚餐（已訂位）",
+  {id:"d4", date:"16", wd:"三", title:"明治神宮 → 代官山 → 中目黑", sub:"大邱組 東京車站・澀谷／三口組 明治神宮・代官山；晚上中目黑會合", art:"d_split", seal:"b", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"18:00 兩組在中目黑「熊の焼鳥」會合吃晚餐（已訂位）",
    groups:{
     A:{name:"東京車站 → 澀谷", items:[
       {t:"上午", title:"上午自由活動", note:"行程待定。", m:"walk"},
@@ -571,7 +587,7 @@ const DAYS = [
    post:[
     {t:"18:00", title:"熊の焼鳥 中目黒", led:"熊の焼鳥 晚餐", tags:[["18:00 已訂位","booked"],["居酒屋",""]], note:"兩組在這裡會合吃晚餐。從中目黑站步行約 5 分鐘（暫估，以 Google 地圖為準）。", art:"yakitori", spot:true, href:"https://maps.app.goo.gl/BzLEB4FgcCeP2WZVA", shop:"nakameguro"}
    ]},
-  {id:"d5", date:"17", wd:"四", title:"分組＋teamLab＋東京鐵塔", sub:"邱博組 東京大學／悠閒組 伊東屋、銀座午餐；15:00 teamLab 會合、傍晚東京鐵塔、晚上芝公園聖誕市集", art:"d_ginkgo", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"回程：大門站搭都營大江戶線可直達築地市場，或回神谷町搭日比谷線到築地（出發前用 Google 地圖查）",
+  {id:"d5", date:"17", wd:"四", title:"teamLab → 東京鐵塔 → 聖誕市集", sub:"邱博組 東京大學／悠閒組 伊東屋、銀座午餐；15:00 teamLab 會合、傍晚東京鐵塔、晚上芝公園聖誕市集", art:"d_ginkgo", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"回程：大門站搭都營大江戶線可直達築地市場，或回神谷町搭日比谷線到築地（出發前用 Google 地圖查）",
    gnames:{A:"邱博組", B:"悠閒組"}, gicons:{A:"cap", B:"cup"},
    groups:{
     A:{name:"東京大學 → 麻布台", items:[
@@ -886,7 +902,71 @@ function shopHTML(key){
   return listHTML(S.title || "順路購物", S.sub + "・" + S.stores.length + " 家", S.stores, S.note + "營業時間以 Google 地圖為準。", "tag");
 }
 
-function itemHTML(it, grp){
+/* ---------- weather (Open-Meteo, browser fetch; link to tenki.jp) ---------- */
+const WX_LOC = {
+  tk:{n:"東京（中央區）", lat:35.666, lon:139.771, tenki:"https://tenki.jp/forecast/3/16/4410/13102/10days.html"},
+  kz:{n:"輕井澤", lat:36.343, lon:138.635, tenki:"https://tenki.jp/forecast/3/23/4820/20321/10days.html"}
+};
+const WX_SVG = {
+  sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  part:'<path d="M8.5 3.5v1.6M3.6 8.4h1.6M5 5l1.1 1.1M13.2 5l-1.1 1.1"/><path d="M6.4 11.3a3.6 3.6 0 0 1 6.3-3.4"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.1 3 3 0 0 0 .3 5.9z"/>',
+  cloud:'<path d="M7 18.5h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 7 18.5z"/>',
+  fog:'<path d="M6.5 13.5a5.3 5.3 0 0 1 10.3-1.2 3.4 3.4 0 0 1 1.6 1.2"/><path d="M4 16.5h16M6 19.5h12"/>',
+  rain:'<path d="M7 14.5h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 7 14.5z"/><path d="M8.5 17.5l-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/>',
+  snow:'<path d="M7 14h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 7 14z"/><path d="M8 17.5h.01M12 19.5h.01M16 17.5h.01M10 21h.01M14 21.5h.01" stroke-width="2.8"/>',
+  storm:'<path d="M7 14h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 7 14z"/><path d="M12.5 15.5l-2 3.2h3l-2 3.3"/>'
+};
+function wxCode(c){
+  if(c===0) return ["晴","sun"];
+  if(c===1) return ["晴時多雲","part"];
+  if(c===2) return ["多雲","part"];
+  if(c===3) return ["陰","cloud"];
+  if(c===45||c===48) return ["霧","fog"];
+  if(c>=51&&c<=57) return ["毛毛雨","rain"];
+  if(c>=61&&c<=67) return ["雨","rain"];
+  if(c>=71&&c<=77) return ["雪","snow"];
+  if(c>=80&&c<=82) return ["陣雨","rain"];
+  if(c===85||c===86) return ["陣雪","snow"];
+  if(c>=95) return ["雷雨","storm"];
+  return ["—","cloud"];
+}
+let WX = store.get("wx", null);
+function wxInner(reg, date){
+  const L = WX_LOC[reg], day = WX && WX[reg] && WX[reg][date];
+  const link = `<a href="${L.tenki}" target="_blank" rel="noopener" aria-label="在 tenki.jp 看${L.n}的 10 天預報（另開新視窗）">tenki.jp${ico("ext")}</a>`;
+  if(!day){
+    const msg = !WX ? "天氣讀取中…" : (WX.err && !WX[reg]) ? "目前讀不到天氣資料，連上網路後重新整理" : "預報尚未發布（約前 16 天開始有資料）";
+    return `<span class="wx-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${WX_SVG.cloud}</svg></span><div class="wx-tx"><span class="wx-loc">${esc(L.n)}天氣</span><span class="wx-msg">${msg}</span><span class="wx-src">${link}</span></div>`;
+  }
+  const [txt, ic] = wxCode(day.c);
+  const t = (day.hi!=null) ? `${Math.round(day.hi)}℃／${Math.round(day.lo)}℃` : "—";
+  const h = (day.h!=null) ? `${Math.round(day.h)}%` : "—";
+  const upd = WX.at ? new Date(WX.at) : null;
+  const ut = upd ? `${upd.getMonth()+1}/${upd.getDate()} ${String(upd.getHours()).padStart(2,"0")}:${String(upd.getMinutes()).padStart(2,"0")} 更新` : "";
+  return `<span class="wx-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${WX_SVG[ic]}</svg></span><div class="wx-tx"><span class="wx-loc">${esc(L.n)}天氣</span><span class="wx-main"><b>${txt}</b><span>${t}</span><span>濕度 ${h}</span>${day.p!=null?`<span>降雨 ${Math.round(day.p)}%</span>`:""}</span><span class="wx-src">${ut?ut+"・":""}資料 Open-Meteo・詳細看 ${link}</span></div>`;
+}
+const wxHTML = (reg, d) => reg ? `<div class="wx" data-wx-reg="${reg}" data-wx-date="2026-12-${d.date}" role="group" aria-label="${WX_LOC[reg].n} 12/${d.date} 天氣預報">${wxInner(reg, "2026-12-"+d.date)}</div>` : "";
+function wxRefresh(){
+  document.querySelectorAll(".wx[data-wx-reg]").forEach(el=>{ el.innerHTML = wxInner(el.dataset.wxReg, el.dataset.wxDate); });
+}
+async function wxFetch(){
+  if(WX && WX.at && Date.now()-WX.at < 60*60*1000) return;
+  const out = {at: Date.now()};
+  try{
+    for(const reg of Object.keys(WX_LOC)){
+      const L = WX_LOC[reg];
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
+      const r = await fetch(url); if(!r.ok) throw new Error(r.status);
+      const j = await r.json(), D = j.daily || {}, m = {};
+      (D.time||[]).forEach((t,i)=>{ m[t] = {c:D.weather_code?.[i], hi:D.temperature_2m_max?.[i], lo:D.temperature_2m_min?.[i], h:D.relative_humidity_2m_mean?.[i], p:D.precipitation_probability_max?.[i]}; });
+      out[reg] = m;
+    }
+    WX = out; store.set("wx", out);
+  }catch(e){ if(!WX || !WX.at) WX = {at:0, err:1}; }
+  wxRefresh();
+}
+function itemHTML(it, grp, wxReg){
+  const wxB = wxHTML(it.wx || wxReg, CUR_DAY_OBJ);
   if(it.sh){
     const ref = refMin(CUR_DAY_OBJ, it), up = SHUTTLE[it.sh].filter(t=>ref==null||toMin(t)>=ref);
     const sum = up.length ? `下一班 ${up[0]}${up[1]?"・之後 "+up.slice(1,3).join("、"):""}` : "今天已無班次";
@@ -910,10 +990,11 @@ function itemHTML(it, grp){
   let inner;
   if(it.m){
     const lk = it.href ? `<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>` : it.dir ? `<a class="go-map" href="${it.dir}" target="_blank" rel="noopener" aria-label="Google 地圖車程：${esc(it.ql||it.title)}（另開新視窗）">${ico("map")}Google 地圖車程${ico("ext")}</a>` : (q?mapLink(q,it.title):"");
-    inner = `<div class="mv"><div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${lk}</div></div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}</div>`;
+    const tr = it.trains ? `<div class="trains"><p class="trains-h">12/${CUR_DAY_OBJ.date} 參考班次・${esc(it.trains.from)} → ${esc(it.trains.to)}</p><ul>${it.trains.list.map(([n,a,b])=>`<li><span lang="ja">${esc(n)}</span><b>${a} → ${b}</b></li>`).join("")}</ul><p class="trains-f">JR 東日本時刻表，暫供參考</p></div>` : "";
+    inner = `<div class="mv">${wxB}<div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${tr}${lk}</div></div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}</div>`;
   } else {
     const tags = (it.tags||[]).map(([t,k])=>tagH(t,k)).join("") + (it.opt?tagH(it.opt,"opt"):"") + (it.group?tagH(GNAME[it.group], it.group.toLowerCase()):"");
-    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx"><h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}</article>`;
+    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx">${wxB}<h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}</article>`;
   }
   return `<div class="tl ${cls}"><div class="tm">${esc(it.t)}</div><div class="rail"></div><div>${inner}</div></div>`;
 }
@@ -927,9 +1008,15 @@ function toFirstItem(){
   first.scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
   const ch = v.querySelector(`.chip[aria-pressed="true"]`); if(ch) ch.focus({preventScroll:true});
 }
+const HOTELS = {
+  tosei: {ja:"トーセイホテル ココネ築地銀座プレミア", addr:"東京都中央区築地6丁目23番8号", tel:"03-3543-5541"},
+  indigo: {ja:"ホテルインディゴ軽井沢", addr:"長野県北佐久郡軽井沢町大字長倉字屋敷添18-39", tel:"0267-42-1100"}
+};
+const hotelInfo = key => { const h = HOTELS[key];
+  return `<dl class="hotel-info"><dt>日文名稱</dt><dd lang="ja">${esc(h.ja)}</dd><dt>地址</dt><dd lang="ja">${esc(h.addr)}</dd><dt>電話</dt><dd><a href="tel:+81${h.tel.replace(/^0/,"").replace(/-/g,"")}" aria-label="打電話給飯店 ${esc(h.tel)}">${esc(h.tel)}</a></dd></dl>`; };
 function stayCard(d){
   const key = d.stay.startsWith("TOSEI") ? "tosei" : "indigo";
-  return `<div class="card stay-card"><h2>${ico("bed")}今晚住宿</h2>${pic(d.stayArt)}<div><strong style="display:block">${esc(d.stay)}</strong><span class="foot">${esc(d.stayNote)}</span></div>${nearHTML(key)}</div>`;
+  return `<div class="card stay-card"><h2>${ico("bed")}今晚住宿</h2>${pic(d.stayArt)}<div><strong style="display:block">${esc(d.stay)}</strong><span class="foot">${esc(d.stayNote)}</span>${hotelInfo(key)}</div>${nearHTML(key)}</div>`;
 }
 function checkHTML(key, i, title, sub, artKey, on){
   return `<label class="ck" for="${key}-${i}"><input type="checkbox" id="${key}-${i}" data-key="${key}" data-i="${i}" ${on?"checked":""}><span class="box">${CHECK}</span>${artKey?pic(artKey,"th"):""}<span class="lb">${esc(title)}${sub?`<small>${esc(sub)}</small>`:""}</span></label>`;
@@ -951,7 +1038,7 @@ function renderHome(){
       <span><strong>${esc(d.title)}</strong><small>${esc(d.sub)}</small></span></button>`).join("");
   const q = (href,ic,t,s,n,tot)=>`<a class="card q" href="#${href}"><span class="hd"><span class="ib">${ico(ic)}</span><span><strong>${t}</strong><small>${s}</small></span></span>
       <span class="progress"><span class="bar"><i style="width:${n/tot*100}%"></i></span><b>${n} / ${tot}</b></span></a>`;
-  const stay = (k,name,when,detail)=>`<div class="card stay">${pic(k)}<div><strong>${name}</strong><span>${when}</span><small>${detail}</small></div></div>`;
+  const stay = (k,name,when,detail,hk)=>`<div class="card stay">${pic(k)}<div><strong>${name}</strong><span>${when}</span><small>${detail}</small>${hotelInfo(hk)}</div></div>`;
   document.getElementById("view-home").innerHTML = `
     <section class="hero">
       <div class="hero-art">${tape("top:-12px;left:36px;width:104px;transform:rotate(-6deg)")}${tape("top:-10px;right:44px;width:92px;transform:rotate(5deg)","pink")}<div class="plate">${pic("hero")}</div></div>
@@ -972,13 +1059,14 @@ function renderHome(){
       ${q("pack","bag","打包清單",PACK.length+" 大類",packDone(),packTotal())}
       ${(()=>{ const a=ledAll(), t=ledSum(a); return q("ledger","wallet","記帳",`日圓 ${fmtAmt(t.JPY,"JPY")}・台幣 ${fmtAmt(t.TWD,"TWD")}`,t.n,a.length); })()}</div></section>
     <section class="sec"><div class="sec-title"><h2>住宿</h2></div><div class="stays">
-      ${stay("ginza","TOSEI酒店 可可尼築地銀座","12/13、12/15–12/18・共 5 晚","近東銀座站，Access 特急直達成田")}
-      ${stay("firepit","輕井澤英迪格酒店","12/14・1 晚","check-in 15:00・check-out 11:00")}</div></section>
+      ${stay("ginza","TOSEI酒店 可可尼築地銀座","12/13、12/15–12/18・共 5 晚","近東銀座站，Access 特急直達成田","tosei")}
+      ${stay("firepit","輕井澤英迪格酒店","12/14・1 晚","check-in 15:00・check-out 11:00","indigo")}</div></section>
     <p class="foot">營業時間與交通皆為行前查詢資料，出發前請再確認一次。</p>`;
 }
 
 function renderTrip(){
   const d = DAYS.find(x=>x.id===curDay), idx = DAYS.indexOf(d); CUR_DAY_OBJ = d;
+  const dReg = d.wx || "tk";
   const chips = `<button type="button" class="chip today" data-today="1">${ico("cal")}今天</button>` +
     DAYS.map(x=>`<button type="button" class="chip" data-day="${x.id}" aria-pressed="${x.id===curDay}">12/${x.date}<small>${x.wd}</small></button>`).join("");
   let main;
@@ -992,11 +1080,11 @@ function renderTrip(){
     </aside>`;
   if(d.groups){
     const col = g => `<div class="gcol" data-g="${g}"><h2>${gBadge(g, d)}<span><span class="gname">${gName(d, g)}</span>${esc(d.groups[g].name)}</span></h2>
-      ${d.groups[g].note?`<p class="gnote">${esc(d.groups[g].note)}</p>`:""}${d.groups[g].items.map(it=>itemHTML(it,g)).join("")}</div>`;
+      ${d.groups[g].note?`<p class="gnote">${esc(d.groups[g].note)}</p>`:""}${d.groups[g].items.map((it,i)=>itemHTML(it,g,(i===0&&!(d.pre&&d.pre.length))?dReg:null)).join("")}</div>`;
     const seg = `<div class="seg" role="group" aria-label="切換組別">${["A","B"].map(g=>`<button type="button" data-g="${g}" aria-pressed="${curGroup===g}">${gIcon(d, g)}<span class="sg-t">${gName(d, g)}<small>${esc(d.groups[g].name)}</small></span></button>`).join("")}</div>`;
     const groups = `<div class="groups" data-show="${curGroup}">${col("A")}${col("B")}</div>`;
     if(d.pre || d.post){
-      main = `<div class="daymain"><div class="timeline flow">${(d.pre||[]).map(it=>itemHTML(it)).join("")}
+      main = `<div class="daymain"><div class="timeline flow">${(d.pre||[]).map((it,i)=>itemHTML(it,null,i===0?dReg:null)).join("")}
         <section class="split" aria-labelledby="split-h"><h2 class="flow-hd" id="split-h">${ico("shuffle")}兩組分開行動</h2>${seg}${groups}</section>
         ${d.post?`<h2 class="flow-hd">${ico("shuffle")}兩組會合</h2>${d.post.map(it=>itemHTML(it)).join("")}`:""}</div>${fullSide}</div>`;
     } else {
@@ -1004,7 +1092,7 @@ function renderTrip(){
       <div class="daymain">${groups}${d.stay?`<aside class="side">${stayCard(d)}</aside>`:""}</div>`;
     }
   } else {
-    main = `<div class="daymain"><div class="timeline">${d.items.map(it=>itemHTML(it)).join("")}</div>${fullSide}</div>`;
+    main = `<div class="daymain"><div class="timeline">${d.items.map((it,i)=>itemHTML(it,null,i===0?dReg:null)).join("")}</div>${fullSide}</div>`;
   }
   document.getElementById("view-trip").innerHTML = `
     <div class="chips" role="group" aria-label="選擇日期">${chips}</div>
@@ -1552,6 +1640,7 @@ document.getElementById("themeBtn").addEventListener("click",()=>{ const nx=isDa
 if(window.matchMedia){ const mq=window.matchMedia("(prefers-color-scheme: dark)"); if(mq.addEventListener) mq.addEventListener("change",paintTheme); }
 paintTheme();
 route();
+wxFetch();
 loadPhotos().then(()=>{ if((location.hash||"")==="#spots") renderSpots(); });
 })();
 </script>

@@ -188,6 +188,28 @@ async def main():
         if await pg.locator('.led-in[data-lid="fly:JX999"]').count() != 1 or await pg.locator('.led-in[data-lid="fly:JX315"]').count() != 0:
             problems.append("記帳機票沒有跟著航班變更")
         await pg.close()
+        # 天氣：模擬 Open-Meteo 回應，檢查首卡與切換區域卡
+        import json as _j
+        wdays = [f"2026-12-{d:02d}" for d in range(1, 17)]
+        def wbody(url):
+            kz = float(url.split("latitude=")[1].split("&")[0]) > 36
+            return _j.dumps({"daily": {"time": wdays, "weather_code": [71 if kz else 0]*16,
+                "temperature_2m_max": [2]*16, "temperature_2m_min": [-6]*16,
+                "relative_humidity_2m_mean": [70]*16, "precipitation_probability_max": [30]*16}})
+        pg = await b.new_page(viewport={"width": 390, "height": 900})
+        await pg.route("https://api.open-meteo.com/**", lambda r: r.fulfill(status=200, headers={"Access-Control-Allow-Origin": "*"}, content_type="application/json", body=wbody(r.request.url)))
+        await pg.goto("file://" + PATH + "#trip")
+        await pg.wait_for_timeout(500)
+        await pg.click('.chip[data-day="d2"]')
+        await pg.wait_for_timeout(200)
+        wx = [await e.inner_text() for e in await pg.locator(".wx:visible").all()]
+        if len(wx) != 2 or "晴" not in wx[0] or "雪" not in wx[1] or "濕度 70%" not in wx[1]:
+            problems.append("12/14 天氣預報（東京＋輕井澤）顯示不正確")
+        await pg.click('.chip[data-day="d6"]')
+        await pg.wait_for_timeout(200)
+        if "預報尚未發布" not in await pg.locator(".wx:visible").first.inner_text():
+            problems.append("超出預報範圍的日子沒有顯示「預報尚未發布」")
+        await pg.close()
         await b.close()
     seen = list(dict.fromkeys(problems))
     print("\n".join(seen) if seen else "全部通過")
