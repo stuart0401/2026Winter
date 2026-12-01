@@ -908,3 +908,36 @@ def kitte():
         "東京車站旁的白色商場大樓、屋頂庭園與購物袋")
 
 ALL.update({"candlenight": candlenight, "onsen": onsen, "kitte": kitte})
+
+def sonypark():
+    # 銀座 Sony Park：冬夜的低矮方形建築，一層層開放的樓板、地面的光之聖誕樹與大小紙箱（不畫招牌文字）
+    slabs = ''.join(f'<rect class="f-stone2" x="62" y="{y}" width="196" height="7"></rect><rect class="ol thin" x="62" y="{y}" width="196" height="7"></rect>' for y in (70, 100, 130))
+    floors = ''.join(
+        f'<rect class="f-glow" x="{x}" y="{y}" width="{w}" height="{h}" opacity="0.85"></rect><rect class="ol xthin" x="{x}" y="{y}" width="{w}" height="{h}"></rect>'
+        for (x, y, w, h) in [(74,78,46,20),(150,78,34,20),(212,78,36,20),(84,108,34,20),(138,108,52,20),(216,108,30,20),(72,138,40,20),(160,138,28,20),(204,138,44,20)])
+    def crate(x, y, w, h, c):
+        return (f'<rect class="{c}" x="{x}" y="{y}" width="{w}" height="{h}"></rect><path class="sh" d="M{x+w-6} {y} H{x+w} V{y+h} H{x+w-6}Z"></path>'
+                f'<path class="ol xthin" d="M{x} {y+4} H{x+w}"></path><rect class="ol thin" x="{x}" y="{y}" width="{w}" height="{h}"></rect>')
+    tree = ('<circle class="f-glow" cx="282" cy="134" r="30" opacity="0.2"></circle>'
+            '<path class="f-glow" d="M282 92 L266 122 H274 L260 148 H304 L290 122 H298Z" opacity="0.9"></path>'
+            '<path class="ol thin" d="M282 92 L266 122 H274 L260 148 H304 L290 122 H298Z"></path>'
+            + ''.join(f'<circle class="f-yellow" cx="{x}" cy="{y}" r="1.8"></circle>' for x, y in [(282,106),(276,126),(290,128),(270,142),(296,142),(283,138)])
+            + '<path class="ol thin" d="M282 148 V160"></path>')
+    return svg(sky(True) + stars([(24,20,3),(96,14,2.4),(150,28,2.8),(222,16,3),(300,36,2.6),(48,52,2)])
+        + '<circle class="f-snow" cx="36" cy="44" r="10"></circle><circle class="f-night" cx="41" cy="40" r="9"></circle>'
+        + '<rect class="f-stone" x="-10" y="44" width="60" height="118"></rect><rect class="ol" x="-10" y="44" width="60" height="118"></rect>' + win(6, 60, 12, 14) + win(28, 60, 12, 14) + win(6, 88, 12, 14, "f-sky") + win(28, 88, 12, 14)
+        + '<rect class="f-stone" x="270" y="56" width="60" height="106"></rect><rect class="ol" x="270" y="56" width="60" height="106"></rect>' + win(284, 70, 12, 14) + win(306, 70, 12, 14, "f-sky") + win(284, 98, 12, 14)
+        + '<rect class="f-cloud" x="62" y="62" width="196" height="100"></rect><path class="sh" d="M240 62 H258 V162 H240Z"></path>'
+        + floors + slabs + '<rect class="ol" x="62" y="62" width="196" height="100"></rect>'
+        + tree_row(76)
+        + ground("f-stone", 160) + '<path class="f-glow" d="M120 162 L200 162 L226 210 L94 210Z" opacity="0.18"></path>'
+        + tree
+        + crate(104, 168, 30, 24, "f-red") + crate(136, 176, 24, 16, "f-cloud") + crate(164, 164, 34, 28, "f-blue") + crate(200, 178, 22, 14, "f-yellow")
+        + '<path class="f-yellow" d="M118 176 l2 4 5 .8 -3.6 3.2 .9 4.8 -4.3 -2.4 -4.3 2.4 .9 -4.8 -3.6 -3.2 5 -.8z" transform="translate(-2 -2) scale(.9)"></path>',
+        "冬夜的 Ginza Sony Park：層層開放的樓板、光之聖誕樹和大小紙箱")
+
+def tree_row(y):
+    # 屋頂小樹
+    return ''.join(f'<g transform="translate({x} {y}) scale(0.4)"><path class="f-green" d="M0 -24 C14 -24 24 -12 22 2 C24 14 12 22 0 20 C-12 22 -24 14 -22 2 C-24 -12 -14 -24 0 -24Z"></path><path class="ol thin" d="M0 -24 C14 -24 24 -12 22 2 C24 14 12 22 0 20 C-12 22 -24 14 -22 2 C-24 -12 -14 -24 0 -24Z"></path></g>' for x in (84, 116, 150, 186, 220, 246))
+
+ALL.update({"sonypark": sonypark})
