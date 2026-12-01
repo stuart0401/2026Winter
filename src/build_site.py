@@ -617,6 +617,7 @@ const DAYS = [
     {t:"全天", title:"自由活動、購物", led:true, note:"行程待定", m:"walk"},
     {t:"下午", title:"ASICS Walking 銀座インズ店", note:"ASICS 的健走鞋專門店，在有樂町站旁的銀座インズ 2 一樓，11:00–20:00（暫供參考）。", art:"walkshoes", spot:true},
     {t:"下午", title:"noix de beurre 銀座三越店", note:"銀座三越 B2F 的費南雪專賣店，10:00–20:00（暫供參考），銀座站直通。", art:"financier", spot:true},
+    {t:"下午", title:"銀座三越 銀座露臺", led:false, note:"銀座三越 9 樓的屋頂花園，逛街逛累了來這裡坐一下。有桌椅可以休息，可以吃在樓下買的點心。草坪區 12 月是否開放，以三越官網為準。", art:"ginzaterrace", spot:true, href:"https://maps.app.goo.gl/4qrbUwHSrJz6yEfT9", link:{href:"https://www.mistore.jp/store/ginza/shops/other/terrace.html", label:"銀座露臺官網"}},
     {t:"下午", title:"Ginza Sony Park", led:false, note:"銀座 5 丁目的「公園」，免費入場，開園 11:00–19:00（暫供參考，以官網為準）。有展覽、活動和快閃店，隨時逛逛。", art:"sonypark", spot:true, href:"https://maps.app.goo.gl/iEvfjXMmKAyCuUf19", link:{href:"https://www.ginzasonypark.com/", label:"Ginza Sony Park 官網"}, extra:{tag:"當期活動", title:"12/18 期間的活動", note:"「80. EPISODE 1 Open the Moments」ソニー創業 80 周年展，B1，11/28–12/20，免費、不用預約，最後入場 18:30。「Christmas Tree Art Project 2026」光之聖誕樹，1F，11/25–12/25。活動以官網公告為準。", link:{href:"https://www.ginzasonypark.com/activity/030/", label:"80. EPISODE 1 官網"}}},
     {t:"之後", title:"銀座晚餐", note:"", m:"bowl"}
    ]},
@@ -655,7 +656,8 @@ const SPOTS = [
   {n:"村民食堂", d:"12/14 晚餐", art:"sonmin", days:["d2"], ord:0.6},
   {n:"東京聖誕市集（芝公園）", d:"12/17 晚上", art:"xmasmarket", days:["d5"], ord:14.3},
   {n:"熊の焼鳥 中目黒", d:"12/16 晚餐（18:00 已訂位）", art:"yakitori", days:["d4"], ord:12.5},
-  {n:"Ginza Sony Park", d:"12/18", art:"sonypark", days:["d6"], ord:14.45}
+  {n:"Ginza Sony Park", d:"12/18", art:"sonypark", days:["d6"], ord:14.45},
+  {n:"銀座三越 銀座露臺", d:"12/18", art:"ginzaterrace", days:["d6"], ord:14.46}
 ];
 const LIVE = SPOTS.map((s,i)=>({s,i})).filter(o=>!o.s.gone).sort((a,b)=>(a.s.ord??a.i)-(b.s.ord??b.i));
 const spotsDone = () => { const st = store.get("spots",{}); return LIVE.filter(o=>st[o.i]).length; };

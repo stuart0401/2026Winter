@@ -941,3 +941,29 @@ def tree_row(y):
     return ''.join(f'<g transform="translate({x} {y}) scale(0.4)"><path class="f-green" d="M0 -24 C14 -24 24 -12 22 2 C24 14 12 22 0 20 C-12 22 -24 14 -22 2 C-24 -12 -14 -24 0 -24Z"></path><path class="ol thin" d="M0 -24 C14 -24 24 -12 22 2 C24 14 12 22 0 20 C-12 22 -24 14 -22 2 C-24 -12 -14 -24 0 -24Z"></path></g>' for x in (84, 116, 150, 186, 220, 246))
 
 ALL.update({"sonypark": sonypark})
+
+def ginzaterrace():
+    # 銀座露臺：百貨 9 樓的屋頂花園，草坪、木桌椅、盆栽，背後是銀座的大樓，桌上一杯熱飲
+    def bldg(x, y, w, h, c):
+        wins = ''.join(win(x + 6 + i * 14, y + 8 + j * 18, 8, 10, "f-sky") for i in range(max(1, (w - 8) // 14)) for j in range(max(1, (h - 8) // 18)))
+        return f'<rect class="{c}" x="{x}" y="{y}" width="{w}" height="{h}"></rect><rect class="ol" x="{x}" y="{y}" width="{w}" height="{h}"></rect>' + wins
+    return svg(sky() + cloud(22, 16, 0.8) + cloud(236, 26, 0.7)
+        + bldg(-6, 62, 62, 90, "f-stone") + bldg(60, 40, 50, 112, "f-stone2") + bldg(114, 70, 44, 82, "f-stone")
+        + bldg(214, 50, 54, 102, "f-stone2") + bldg(272, 72, 60, 80, "f-stone")
+        # parapet and lawn
+        + '<rect class="f-cloud" x="-10" y="148" width="340" height="8"></rect><path class="ol thin" d="M-10 148 H330 M-10 156 H330"></path>'
+        + '<path class="f-leaf" d="M-10 158 Q80 148 160 156 T330 154 V210 H-10Z"></path><path class="ol thin" d="M-10 158 Q80 148 160 156 T330 154"></path>'
+        + '<path class="f-green" d="M-10 184 Q100 172 200 182 T330 178 V210 H-10Z" opacity="0.7"></path>'
+        + '<path class="f-wood" d="M170 168 H300 V176 H170Z"></path><path class="ol thin" d="M170 168 H300 V176 H170Z"></path>'
+        + '<path class="f-stone" d="M118 178 Q160 168 202 178 L214 210 H106Z" opacity="0.5"></path>'
+        # bench
+        + '<path class="f-wood" d="M28 168 H92 V176 H28Z"></path><path class="f-wood" d="M28 152 H92 V160 H28Z"></path><path class="ol thin" d="M28 168 H92 V176 H28Z M28 152 H92 V160 H28Z M34 160 V186 M86 160 V186 M34 176 V186 M86 176 V186"></path>'
+        # table with chairs and a warm drink
+        + '<path class="f-wood" d="M214 176 H282 V184 H214Z"></path><path class="ol thin" d="M214 176 H282 V184 H214Z M222 184 V204 M274 184 V204"></path>'
+        + '<rect class="f-cloud" x="240" y="162" width="14" height="14" rx="3"></rect><path class="ol thin" d="M254 166 q7 0 7 6 q0 5 -7 5 M240 162 V176 H254 V162Z"></path>' + steam([244, 250], 160)
+        + '<rect class="f-yellow" x="262" y="168" width="14" height="8" rx="2"></rect><rect class="ol xthin" x="262" y="168" width="14" height="8" rx="2"></rect>'
+        # potted plants
+        + ''.join(f'<path class="f-brick" d="M{x-9} 190 L{x-7} 206 H{x+7} L{x+9} 190Z"></path><path class="ol thin" d="M{x-9} 190 L{x-7} 206 H{x+7} L{x+9} 190Z"></path><path class="f-green" d="M{x} 164 C{x+14} 168 {x+12} 188 {x} 190 C{x-12} 188 {x-14} 168 {x} 164Z"></path><path class="ol thin" d="M{x} 164 C{x+14} 168 {x+12} 188 {x} 190 C{x-12} 188 {x-14} 168 {x} 164Z"></path>' for x in (116, 304)),
+        "銀座三越 9 樓的屋頂花園：草坪、木長椅和一杯熱飲，背後是銀座的大樓")
+
+ALL.update({"ginzaterrace": ginzaterrace})
