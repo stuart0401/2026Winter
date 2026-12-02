@@ -1023,3 +1023,29 @@ def hands():
         "HANDS 雜貨店的大櫥窗與購物袋")
 
 ALL.update({"tsukijimarket": tsukijimarket, "hands": hands})
+
+def marunouchilight():
+    # 丸之內仲通りの点燈：夜の並木道、シャンパンゴールドに光る街路樹が奥まで続き、両側に高層ビル
+    vx, vy = 160, 96
+    def lit_tree(x, y, s):
+        dots = ''.join(f'<circle class="f-glow" cx="{x+dx*s}" cy="{y+dy*s}" r="{max(0.9,1.5*s)}"></circle>' for dx, dy in ((-12,-14),(2,-20),(12,-8),(-6,-2),(8,6),(-14,4),(0,10)))
+        return (f'<rect class="f-brown" x="{x-1.6*s}" y="{y}" width="{3.2*s}" height="{34*s}"></rect>'
+                f'<ellipse class="f-glow" cx="{x}" cy="{y-2*s}" rx="{26*s}" ry="{26*s}" opacity="0.28"></ellipse>'
+                f'<ellipse class="f-yellow" cx="{x}" cy="{y-2*s}" rx="{17*s}" ry="{19*s}"></ellipse>'
+                f'<ellipse class="ol thin" cx="{x}" cy="{y-2*s}" rx="{17*s}" ry="{19*s}"></ellipse>' + dots)
+    def bldg(x, w, y, side):
+        wins = ''.join(win(x + 5 + i*9, y + 8 + j*12, 5, 7, "f-glow") for i in range(max(1, int((w-8)//9))) for j in range(int((166-y-14)//12)) if (i*3 + j*5) % 4 != 0)
+        return f'<rect class="f-night2" x="{x}" y="{y}" width="{w}" height="{170-y}"></rect><rect class="ol" x="{x}" y="{y}" width="{w}" height="{170-y}"></rect>' + wins
+    road = f'<path class="f-ground" d="M{vx-8} {vy+24} L-10 210 H330 L{vx+8} {vy+24}Z"></path><path class="ol thin" d="M{vx-8} {vy+24} L-10 210 M{vx+8} {vy+24} L330 210"></path>'
+    out = sky(night=True) + stars([(40,16,4),(120,26,3),(210,14,4),(280,30,3),(80,44,2.5)])
+    out += bldg(-6, 62, 30, 0) + bldg(48, 40, 58, 0) + bldg(244, 80, 24, 1) + bldg(206, 40, 56, 1)
+    out += f'<rect class="f-night2" x="{vx-30}" y="{vy-18}" width="60" height="{42}"></rect>' + road
+    # trees: perspective pairs
+    for y, s, lx, rx in ((100, 0.42, 142, 178), (110, 0.55, 128, 192), (122, 0.72, 108, 212), (138, 0.95, 78, 242), (156, 1.25, 34, 286)):
+        out += lit_tree(lx, y, s) + lit_tree(rx, y, s)
+    # strollers
+    for x, c in ((140, "f-red"), (150, "f-blue")):
+        out += f'<circle class="f-skin" cx="{x}" cy="176" r="4"></circle><path class="{c}" d="M{x-5} 192 Q{x} 178 {x+5} 192Z"></path><path class="ol xthin" d="M{x-5} 192 Q{x} 178 {x+5} 192Z"></path>'
+    return svg(out, "夜晚的丸之內仲通り，街路樹被點成香檳金色，一路延伸到遠方")
+
+ALL.update({"marunouchilight": marunouchilight})
