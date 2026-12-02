@@ -206,6 +206,8 @@ div.mv:not(.shx){flex-direction:column;align-items:stretch}
 .near li:last-child{border-bottom:0}
 .nr-tx{flex:1;min-width:0}
 .nr-tx strong{display:block;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.nr-x{display:inline-flex;align-items:center;gap:4px;min-height:32px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:underline}
+.nr-x .ico{width:14px;height:14px}
 .nr-tx span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .nr-k{padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--pinebg);color:var(--onaccent)}
 .nr-k[data-k="超市"],.nr-k[data-k="唐吉訶德"],.nr-k[data-k="零食"],.nr-k[data-k="居酒屋"]{background:var(--accentbg)}.nr-k[data-k="生活雜物"]{background:var(--bfill)}
@@ -523,7 +525,7 @@ const DAYS = [
    },
    post:[
     {t:"18:00", title:"散步、晚餐", led:"銀座晚餐", eat:"tsukiji13", note:"兩組在飯店會合，一起在銀座一帶散步、吃晚餐。", art:"dinnerwalk"},
-    {t:"晚上", title:"TOSEI酒店 住宿", led:false, note:"晚餐後回飯店休息。先買好 12/14 的早餐，明天在飯店內吃完後，再去東京車站。", art:"ginza"}
+    {t:"晚上", title:"TOSEI酒店 住宿", led:false, note:"晚餐後回飯店休息。先買好 12/14 的早餐，明天在飯店內吃完後，再去東京車站。", art:"ginza", near:"tosei"}
    ]},
   {id:"d2", date:"14", wd:"一", title:"輕井澤", sub:"舊輕井澤散步、英迪格 check-in、燭光夜", art:"d_hoshino", seal:"pine", stay:"輕井澤英迪格酒店", stayArt:"firepit", stayNote:"check-in 15:00・check-out 11:00・接駁車免預約",
    memo:"<b>行李：</b>12/15 會回同一家飯店，大件行李請寄放 TOSEI，只帶一晚的隨身行李去輕井澤（請先向飯店確認寄放服務）。",
@@ -569,7 +571,7 @@ const DAYS = [
     A:{name:"東京車站 → 澀谷", items:[
       {t:"上午", title:"上午自由活動", note:"行程待定。", m:"walk"},
       {t:"11:30", title:"前往東京車站", note:"從飯店過去不遠，出發前用 Google 地圖查路線。", m:"train"},
-      {t:"12:00", title:"與日文老師午餐有約", note:"在東京車站一帶。", m:"bowl"},
+      {t:"12:00", title:"與日文老師午餐有約", led:false, note:"在東京車站一帶，下面是推薦的午餐地點。", art:"tokyostation", eat:"lunch16"},
       {t:"13:30", title:"JR 山手線到澀谷", note:"東京車站到澀谷約 25 分鐘", m:"train"},
       {t:"14:00", title:"Coffee & Cake SHU Premium Shibuya-Ekimae", note:"下午茶休息一下。", art:"cake", spot:true},
       {t:"接著", title:"Tower Records 澀谷店", note:"澀谷站八公口步行約 5 分鐘。營業約 11:00–22:00。", art:"records", spot:true, shop:"shibuya"},
@@ -817,7 +819,7 @@ const MAPQ = {
   "機場接送（專車）→ 飯店":"TOSEIホテル ココネ築地銀座", "機場接送（專車）→ 成田第 2 航廈":"成田国際空港 第2ターミナル",
   "前往東京車站":"東京駅", "東急東橫線 澀谷 → 中目黑":"中目黒駅", "中目黑晚餐":"中目黒駅", "原宿午餐":"原宿駅", "前往代官山":"代官山駅", "代官山午餐":"代官山駅", "代官山逛街、下午茶":"代官山駅", "代官山逛街":"代官山駅",
   "午餐（自行解決）":"本郷三丁目駅", "南北線 東大前 → 六本木一丁目":"東大前駅", "銀座散步":"銀座四丁目交差点", "銀座午餐":"銀座",
-  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢", "東京聖誕市集 in 芝公園":"都立芝公園4号地", "熊の焼鳥 中目黒":"熊の焼鳥 中目黒", "TOSEI酒店 住宿":"TOSEIホテル ココネ築地銀座", "築地場外市場早餐":"築地場外市場",
+  "日比谷線 銀座 → 神谷町":"銀座駅", "東京鐵塔":"東京タワー", "東京鐵塔一帶晚餐":"東京タワー", "村民食堂":"村民食堂 軽井沢", "東京聖誕市集 in 芝公園":"都立芝公園4号地", "熊の焼鳥 中目黒":"熊の焼鳥 中目黒", "TOSEI酒店 住宿":"TOSEIホテル ココネ築地銀座", "築地場外市場早餐":"築地場外市場", "與日文老師午餐有約":"東京駅",
   "早餐後前往東京車站":"東京駅", "抵達輕井澤站、行李寄放車站":"軽井沢駅", "輕井澤高原教會 聖誕燭光夜":"軽井沢高原教会", "飯店大浴場泡湯":"ホテルインディゴ軽井沢", "英迪格 check-out":"ホテルインディゴ軽井沢"
 };
 const SPOTQ = ["東京駅 丸の内駅舎","APPLE PIE lab 軽井沢","ブランジェ浅野屋 軽井沢旧道本店","旧軽井沢銀座通り","石の教会 内村鑑三記念堂","軽井沢高原教会","ハルニレテラス","ホテルインディゴ軽井沢",
@@ -830,7 +832,7 @@ const NEAR = {
     {k:"超商", n:"全家 築地六丁目店", w:3, h:"24 小時", q:"ファミリーマート 築地六丁目店"},
     {k:"超市", n:"ニューみ乃り屋", w:4, h:"8:00–21:00", q:"ニューみ乃り屋 築地"},
     {k:"超商", n:"7-Eleven 築地 7 丁目店", w:5, h:"24 小時", q:"セブンイレブン 築地7丁目店"},
-    {k:"超商", n:"LAWSON 築地六丁目店", w:5, h:"24 小時", q:"ローソン 築地六丁目店"},
+    {k:"超商", n:"LAWSON 築地六丁目店", w:5, h:"24 小時", q:"ローソン 築地六丁目店", x:{href:"https://www.threads.com/share/EQ-Z7bEpq", label:"必買！森永烤布丁冰淇淋"}},
     {k:"超市", n:"My Basket 築地二丁目店", w:10, h:"8:00–23:00", q:"マイバスケット 築地二丁目店"}],
     note:"步行時間取自 Google 地圖，營業時間以店家公告為準。"},
   indigo: {stores:[
@@ -874,6 +876,9 @@ const SHOP = {
 };
 /* 推薦餐廳：w 是從出發點步行分鐘數（暫估），href 用使用者給的 Google 地圖連結 */
 const EAT = {
+  lunch16: {title:"推薦午餐", sub:"東京車站・丸之內", stores:[
+    {k:"早午餐", n:"The Front Room Deli Restaurant Marunouchi", w:"丸之內", wt:"東京車站丸之內側", h:"", href:"https://maps.app.goo.gl/vfqJQH9BkJv61jBN9"}],
+    note:"營業時間未確認，出發前以 Google 地圖為準，有需要先訂位。"},
   tsukiji13: {sub:"從飯店步行", stores:[
     {k:"拉麵", n:"麺屋 NOBUNAGA（濃厚雞白湯）", w:1, h:"11:00–22:00", href:"https://maps.app.goo.gl/Nf9sxNFv775VHrVh7"},
     {k:"拉麵", n:"らぁ麺 牡蠣と貝（Ramen Oyster And Shell）", w:4, h:"晚上營業到深夜", href:"https://maps.app.goo.gl/MmFPvkd3brHJ1mXAA"},
@@ -898,14 +903,14 @@ function eatHTML(key){
 let NEAR_UID = 0;
 function listHTML(title, sub, rows, note, iconName){
   const id = "near-" + (++NEAR_UID);
-  const li = rows.map(s=>`<li><div class="nr-tx"><strong>${esc(s.n)}</strong><span>${[].concat(s.k).map(k=>`<b class="nr-k" data-k="${esc(k)}">${esc(k)}</b>`).join("")}${esc(s.w)}${s.h?"・"+esc(s.h):""}</span></div>
+  const li = rows.map(s=>`<li><div class="nr-tx"><strong>${esc(s.n)}</strong>${s.x?`<a class="nr-x" href="${s.x.href}" target="_blank" rel="noopener" aria-label="${esc(s.x.label)}（另開新視窗）">${ico("ext")}${esc(s.x.label)}</a>`:""}<span>${[].concat(s.k).map(k=>`<b class="nr-k" data-k="${esc(k)}">${esc(k)}</b>`).join("")}${esc(s.w)}${s.h?"・"+esc(s.h):""}</span></div>
     <a class="nr-map" href="${s.href || mapUrl(s.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(s.n)}（另開新視窗）">${ico("map")}<span>地圖</span></a></li>`).join("");
   return `<div class="near" data-open="false"><button type="button" class="near-hd" aria-expanded="false" aria-controls="${id}">${ico(iconName)}<span>${title}<small>${esc(sub)}</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="near-body" id="${id}"><div><ul>${li}</ul>${note?`<p class="foot">${esc(note)}</p>`:""}</div></div></div>`;
 }
 function nearHTML(key){
   const N = NEAR[key];
-  return listHTML("附近超商・超市", "步行 10 分鐘內・" + N.stores.length + " 家", N.stores.map(s=>({k:s.k, n:s.n, w:"步行約 "+s.w+" 分", h:s.h, q:s.q})), N.note, "bag");
+  return listHTML("附近超商・超市", "步行 10 分鐘內・" + N.stores.length + " 家", N.stores.map(s=>({k:s.k, n:s.n, w:"步行約 "+s.w+" 分", h:s.h, q:s.q, x:s.x})), N.note, "bag");
 }
 function shopHTML(key){
   const S = SHOP[key];
@@ -1004,7 +1009,7 @@ function itemHTML(it, grp, wxReg){
     inner = `<div class="mv">${wxB}<div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${tr}${lk}</div></div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}</div>`;
   } else {
     const tags = (it.tags||[]).map(([t,k])=>tagH(t,k)).join("") + (it.opt?tagH(it.opt,"opt"):"") + (it.group?tagH(GNAME[it.group], it.group.toLowerCase()):"");
-    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx">${wxB}<h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}</article>`;
+    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx">${wxB}<h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}${it.near?nearHTML(it.near):""}</article>`;
   }
   return `<div class="tl ${cls}"><div class="tm">${esc(it.t)}</div><div class="rail"></div><div>${inner}</div></div>`;
 }
