@@ -1050,28 +1050,44 @@ def marunouchilight():
 
 ALL.update({"marunouchilight": marunouchilight})
 
-def caregoods():
-    # 購買介護用具：店內貨架前的輪椅、助行器與拐杖，前景放著購物籃
-    def cane(x):
-        return (f'<path class="f-brown" d="M{x} 164 V100 Q{x} 86 {x+11} 86 Q{x+22} 86 {x+22} 98 H{x+17} Q{x+17} 92 {x+11} 92 Q{x+6} 92 {x+6} 100 V164Z"></path>'
-                f'<path class="ol thin" d="M{x} 164 V100 Q{x} 86 {x+11} 86 Q{x+22} 86 {x+22} 98 H{x+17} Q{x+17} 92 {x+11} 92 Q{x+6} 92 {x+6} 100 V164Z"></path>')
-    wheel = ('<circle class="f-cloud" cx="104" cy="146" r="22"></circle><circle class="ol" cx="104" cy="146" r="22"></circle><circle class="ol thin" cx="104" cy="146" r="14"></circle>'
-             '<path class="ol xthin" d="M104 124 V168 M82 146 H126 M88 130 L120 162 M120 130 L88 162"></path><circle class="f-stone2" cx="104" cy="146" r="4"></circle>')
-    walker = ('<rect class="f-stone2" x="176" y="100" width="6" height="64"></rect><rect class="f-stone2" x="228" y="100" width="6" height="64"></rect><rect class="f-stone2" x="176" y="124" width="58" height="5"></rect>'
-              '<rect class="ol thin" x="176" y="100" width="6" height="64"></rect><rect class="ol thin" x="228" y="100" width="6" height="64"></rect><rect class="ol thin" x="176" y="124" width="58" height="5"></rect>'
-              '<rect class="f-red" x="170" y="92" width="16" height="10" rx="4"></rect><rect class="f-red" x="224" y="92" width="16" height="10" rx="4"></rect><rect class="ol thin" x="170" y="92" width="16" height="10" rx="4"></rect><rect class="ol thin" x="224" y="92" width="16" height="10" rx="4"></rect>'
-              '<rect class="f-red" x="178" y="96" width="52" height="5" rx="2"></rect><rect class="ol xthin" x="178" y="96" width="52" height="5" rx="2"></rect>'
-              '<circle class="f-night" cx="179" cy="166" r="4"></circle><circle class="f-night" cx="231" cy="166" r="4"></circle>')
+def dailygoods():
+    # 生活用品：雜貨店貨架上的收納盒、毛巾、瓶罐、牙刷杯，前景一個購物籃
+    def shelf(y):
+        return f'<rect class="f-brown" x="26" y="{y}" width="268" height="6"></rect><rect class="ol thin" x="26" y="{y}" width="268" height="6"></rect>'
+    def box(x, y, c):
+        return f'<rect class="{c}" x="{x}" y="{y-22}" width="24" height="22" rx="3"></rect><rect class="ol xthin" x="{x}" y="{y-22}" width="24" height="22" rx="3"></rect><path class="ol xthin" d="M{x+4} {y-14} H{x+20}"></path>'
+    def bottle(x, y, c):
+        return f'<rect class="{c}" x="{x}" y="{y-28}" width="13" height="28" rx="4"></rect><rect class="f-cloud" x="{x+3}" y="{y-34}" width="7" height="7" rx="2"></rect><rect class="ol xthin" x="{x}" y="{y-28}" width="13" height="28" rx="4"></rect><rect class="ol xthin" x="{x+3}" y="{y-34}" width="7" height="7" rx="2"></rect>'
+    def towel(x, y, c):
+        return ''.join(f'<rect class="{c}" x="{x}" y="{y-7*(i+1)}" width="30" height="7" rx="2"></rect><rect class="ol xthin" x="{x}" y="{y-7*(i+1)}" width="30" height="7" rx="2"></rect>' for i in range(3))
+    def cup(x, y, c):
+        return (f'<path class="{c}" d="M{x} {y-18} H{x+18} L{x+16} {y} H{x+2}Z"></path><path class="ol xthin" d="M{x} {y-18} H{x+18} L{x+16} {y} H{x+2}Z"></path>'
+                f'<path class="ol xthin" d="M{x+5} {y-18} L{x+4} {y-34} M{x+10} {y-18} V{y-36}"></path><rect class="f-red" x="{x+3}" y="{y-38}" width="4" height="5"></rect><rect class="f-blue" x="{x+8}" y="{y-40}" width="4" height="5"></rect>')
     return svg(sky() + cloud(24, 10, 0.7) + cloud(236, 12, 0.7)
         + '<rect class="f-cloud" x="14" y="38" width="292" height="126"></rect><path class="sh" d="M286 38 H306 V164 H286Z"></path><rect class="ol" x="14" y="38" width="292" height="126"></rect>'
-        + '<rect class="f-green" x="14" y="38" width="292" height="16"></rect><path class="ol thin" d="M14 54 H306"></path>'
-        + '<rect class="f-blue" x="58" y="88" width="8" height="44" rx="3"></rect><rect class="f-blue" x="58" y="88" width="58" height="8" rx="3"></rect><rect class="f-blue" x="54" y="124" width="66" height="11" rx="4"></rect>'
-        + '<rect class="ol thin" x="58" y="88" width="8" height="44" rx="3"></rect><rect class="ol thin" x="58" y="88" width="58" height="8" rx="3"></rect><rect class="ol thin" x="54" y="124" width="66" height="11" rx="4"></rect>'
-        + '<rect class="f-stone2" x="60" y="135" width="6" height="29"></rect><rect class="f-stone2" x="108" y="135" width="6" height="29"></rect><rect class="ol thin" x="60" y="135" width="6" height="29"></rect><rect class="ol thin" x="108" y="135" width="6" height="29"></rect>'
-        + '<rect class="f-stone2" x="134" y="76" width="6" height="88" rx="2"></rect><rect class="f-stone2" x="134" y="110" width="26" height="6" rx="2"></rect><rect class="ol thin" x="134" y="76" width="6" height="88" rx="2"></rect><rect class="ol thin" x="134" y="110" width="26" height="6" rx="2"></rect>'
-        + walker + cane(258) + cane(282)
+        + '<rect class="f-yellow" x="14" y="38" width="292" height="16"></rect><path class="ol thin" d="M14 54 H306"></path>'
+        + shelf(92) + box(40, 92, "f-blue") + bottle(78, 92, "f-green") + towel(106, 92, "f-pink") + box(146, 92, "f-yellow") + cup(184, 92, "f-cloud") + bottle(216, 92, "f-red") + box(250, 92, "f-green")
+        + shelf(132) + towel(40, 132, "f-blue") + bottle(78, 132, "f-yellow") + box(104, 132, "f-red") + bottle(142, 132, "f-blue") + box(172, 132, "f-pink") + towel(210, 132, "f-green") + cup(252, 132, "f-yellow")
         + '<rect class="f-ground" x="-10" y="164" width="340" height="46"></rect><path class="ol thin" d="M-10 164 H330"></path>'
         + '<path class="f-yellow" d="M110 180 H206 L198 200 H118Z"></path><path class="ol thin" d="M110 180 H206 L198 200 H118Z M122 180 L128 200 M140 180 L142 200 M158 180 V200 M176 180 L174 200 M194 180 L188 200"></path><path class="ol" d="M120 180 Q158 158 196 180" fill="none"></path>',
-        "店內的洗澡椅、扶手、助行器與拐杖")
+        "雜貨店貨架上的收納盒、毛巾、瓶罐和牙刷杯")
 
-ALL.update({"caregoods": caregoods})
+def ginzastroll():
+    # 銀座逛街散步：白天的銀座大道，兩旁百貨與店面，行人提著購物袋，路邊行道樹
+    def person(x, c, bag):
+        return (f'<path class="ol" d="M{x-3} 176 V190 M{x+3} 176 V190"></path><path class="{c}" d="M{x-6} 176 Q{x} 158 {x+6} 176Z"></path><path class="ol xthin" d="M{x-6} 176 Q{x} 158 {x+6} 176Z"></path>'
+                f'<circle class="f-skin" cx="{x}" cy="156" r="5"></circle><circle class="ol xthin" cx="{x}" cy="156" r="5"></circle>'
+                f'<rect class="{bag}" x="{x+6}" y="172" width="10" height="13" rx="2"></rect><rect class="ol xthin" x="{x+6}" y="172" width="10" height="13" rx="2"></rect><path class="ol xthin" d="M{x+8} 172 Q{x+11} 166 {x+14} 172"></path>')
+    def bldg(x, w, y, c):
+        wins = ''.join(win(x + 6 + i*13, y + 10 + j*16, 8, 10, "f-sky") for i in range(int((w-8)//13)) for j in range(int((120-y)//16)))
+        return f'<rect class="{c}" x="{x}" y="{y}" width="{w}" height="{150-y}"></rect><path class="sh" d="M{x+w-8} {y} H{x+w} V150 H{x+w-8}Z"></path><rect class="ol" x="{x}" y="{y}" width="{w}" height="{150-y}"></rect>' + wins
+    awn = ''.join(f'<rect class="{c}" x="{x}" y="128" width="26" height="8"></rect><rect class="ol xthin" x="{x}" y="128" width="26" height="8"></rect>' for x, c in ((-4,"f-red"),(24,"f-cloud"),(52,"f-red"),(224,"f-blue"),(252,"f-cloud"),(280,"f-blue")))
+    return svg(sky() + cloud(110, 8, 0.8) + cloud(246, 16, 0.6)
+        + bldg(-6, 84, 52, "f-brick") + bldg(82, 60, 74, "f-stone2") + bldg(218, 108, 44, "f-cloud") + awn
+        + '<rect class="f-ground" x="-10" y="150" width="340" height="60"></rect><path class="ol thin" d="M-10 150 H330"></path>'
+        + '<path class="f-stone2" d="M-10 196 H330 V210 H-10Z"></path><path class="ol thin" d="M-10 196 H330"></path>'
+        + tree(150, 128, 0.8, "f-leaf") + tree(196, 126, 0.7, "f-green")
+        + person(60, "f-red", "f-yellow") + person(96, "f-blue", "f-cloud") + person(246, "f-green", "f-red"),
+        "銀座街上提著購物袋散步的行人")
+
+ALL.update({"dailygoods": dailygoods, "ginzastroll": ginzastroll})

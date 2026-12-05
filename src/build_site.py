@@ -528,7 +528,8 @@ const DAYS = [
     B:{name:"機場接送 → 飯店", items:[
       {t:"14:40", title:"機場接送（專車）→ 飯店", note:"已預約。10 人座、中文司機。Google 地圖模擬 12/13（日）14:40 出發：車程約 50 分–1 小時 15 分，約 16:00 前後抵達。", m:"car", dir:"https://www.google.com/maps/dir/%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB/35.6639906,139.7716542/data=!4m6!4m5!2m3!6e0!7e2!8j1797172800!3e0", ql:"機場到飯店的車程", led:{d:"10 人座、中文司機，約 22,000 日圓／趟"}},
       {t:"16:00", title:"TOSEI酒店 check-in", note:"可可尼築地銀座，之後 12/15–12/18 也住這裡。", art:"ginza"},
-      {t:"16:30", title:"購買介護用具", led:"介護用具", note:"check-in 後去買需要的介護用具，營業時間出發前先用 Google 地圖確認。", art:"caregoods", spot:true, href:"https://maps.app.goo.gl/BuGRkMWWhfNiatdVA"}
+      {t:"16:20", title:"計程車 → HANDS GINZA", note:"check-in 後搭計程車過去，車程約 10 分鐘（暫估，以 Google 地圖為準）。", m:"car"},
+      {t:"16:30", title:"HANDS GINZA 購買介護用具", led:"HANDS GINZA 介護用具", note:"在銀座 2 丁目的 Marronnier Gate，大型生活雜貨店，11:00–21:00（暫供參考，以 Google 地圖為準）。", art:"dailygoods", spot:true, href:"https://maps.app.goo.gl/BuGRkMWWhfNiatdVA"}
     ]}
    },
    post:[
@@ -570,7 +571,7 @@ const DAYS = [
     {t:"10:50", title:"英迪格 check-out", note:"退房，行李帶到大廳等接駁車。", m:"bag"},
     {t:"11:00", sh:"from", title:"英迪格酒店接駁車 → 輕井澤站", note:"約 5 分鐘到南口。這趟搭 11:00 班，前後還有 10:00、12:00 班。", m:"bus"},
     {t:"11:15", title:"北陸新幹線回東京", note:"約 1 小時 10 分。11:05 左右到站，下面三班任選；建議先劃位，出發前查班次。可以先在車站買點心、食物，帶上新幹線吃。", m:"train", wx:"tk", trains:{from:"輕井澤", to:"東京", list:[["はくたか558號","11:17","12:20"],["あさま614號","12:00","13:12"],["あさま616號","13:00","14:12"]]}},
-    {t:"下午", title:"東京車站", led:"東京車站 伴手禮、晚餐", note:"站內商店街購物、買伴手禮，晚餐也在這裡解決。", art:"tokyostation", spot:true, shop:"tokyo", eat:"tokyo15"},
+    {t:"下午", title:"東京車站", led:"東京車站 伴手禮、晚餐", note:"站內商店街購物、買伴手禮，晚餐也在這裡解決。", art:"tokyostation", spot:true, shop:["tokyoSweets","tokyo"], eat:"tokyo15"},
     {t:"接著", title:"KITTE 丸之內", opt:"選配", led:"KITTE 丸之內 購物", note:"東京車站丸之內南口對面，步行約 1 分鐘（暫供參考，以 Google 地圖為準）。商場 11:00–20:00、餐廳咖啡廳 11:00–22:00（部分店家不同）。屋頂庭園可以眺望東京車站丸之內站舍。", art:"kitte", href:"https://maps.app.goo.gl/J2B8EBisZQcD2SfHA", link:{href:"https://marunouchi.jp-kitte.jp/", label:"KITTE 官網"}},
     {t:"晚上", title:"丸之內點燈", opt:"選配", led:"丸之內點燈（散步）", note:"丸之內仲通り約 1.2 公里的街路樹被點成香檳金色，從 KITTE 走過去散步看夜景。丸之內イルミネーション 2026 期間 2026/11/12–2027/2/14，仲通り 16:00–23:00，12 月延長到 24:00（暫供參考，以官網為準）。免費參觀。", art:"marunouchilight", link:{href:"https://www.marunouchi.com/lp/brightholiday2026/", label:"丸之內點燈 官網"}},
     {t:"晚上", title:"回 TOSEI", note:"取回寄放行李、重新 check-in", m:"bed"}
@@ -620,10 +621,7 @@ const DAYS = [
   {id:"d6", date:"18", wd:"五", title:"彈性及購物日", sub:"行程待定", art:"d_shopping", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"最後一晚，可先整理行李",
    items:[
     {t:"早上", title:"築地場外市場早餐", led:"築地場外市場 早餐", note:"離飯店不遠，逛逛市場，早餐吃玉子燒、海鮮丼或壽司（請在店內或店門前吃，市場不鼓勵邊走邊吃）。店家多在 9:00–13:00 最熱鬧；12/18 是週五，不是休市日（週三、週日和國定假日多數店休息）。很多店只收現金。", art:"tsukijimarket", spot:true, link:{href:"https://www.tsukiji.or.jp/", label:"築地場外市場官網"}},
-    {t:"全天", title:"自由活動、購物", led:true, note:"行程待定", m:"walk"},
-    {t:"下午", title:"ASICS Walking 銀座インズ店", note:"ASICS 的健走鞋專門店，在有樂町站旁的銀座インズ 2 一樓，11:00–20:00（暫供參考）。", art:"walkshoes", spot:true},
-    {t:"下午", title:"HANDS 銀座店", note:"生活雜貨、文具和小工具的大型雜貨店，在銀座 2 丁目的 Marronnier Gate 9 樓，11:00–21:00（暫供參考，以 Google 地圖為準）。", art:"hands", spot:true, href:"https://maps.app.goo.gl/CxW7xMcCzjSqJW3W8"},
-    {t:"下午", title:"noix de beurre 銀座三越店", note:"銀座三越 B2F 的費南雪專賣店，10:00–20:00（暫供參考），銀座站直通。", art:"financier", spot:true},
+    {t:"下午", title:"逛街散步購物", led:"逛街散步購物", note:"在銀座邊散步邊逛，先買點心伴手禮，再順路逛店（營業時間暫供參考，以 Google 地圖為準）。", art:"ginzastroll", shop:["ginzaSweets","ginzaShop"]},
     {t:"下午", title:"銀座三越 銀座露臺", led:false, note:"銀座三越 9 樓的屋頂花園，逛街逛累了來這裡坐一下。有桌椅可以休息，可以吃在樓下買的點心。草坪區 12 月是否開放，以三越官網為準。", art:"ginzaterrace", spot:true, href:"https://maps.app.goo.gl/4qrbUwHSrJz6yEfT9", link:{href:"https://www.mistore.jp/store/ginza/shops/other/terrace.html", label:"銀座露臺官網"}},
     {t:"下午", title:"Ginza Sony Park", led:false, note:"銀座 5 丁目的「公園」，免費入場，開園 11:00–19:00（暫供參考，以官網為準）。有展覽、活動和快閃店，隨時逛逛。", art:"sonypark", spot:true, href:"https://maps.app.goo.gl/iEvfjXMmKAyCuUf19", link:{href:"https://www.ginzasonypark.com/", label:"Ginza Sony Park 官網"}, extra:{tag:"當期活動", title:"12/18 期間的活動", note:"「80. EPISODE 1 Open the Moments」ソニー創業 80 周年展，B1，11/28–12/20，免費、不用預約，最後入場 18:30。「Christmas Tree Art Project 2026」光之聖誕樹，1F，11/25–12/25。活動以官網公告為準。", link:{href:"https://www.ginzasonypark.com/activity/030/", label:"80. EPISODE 1 官網"}}},
     {t:"之後", title:"銀座晚餐", note:"", m:"bowl"}
@@ -667,7 +665,7 @@ const SPOTS = [
   {n:"銀座三越 銀座露臺", d:"12/18", art:"ginzaterrace", days:["d6"], ord:14.46},
   {n:"築地場外市場", d:"12/18 早餐", art:"tsukijimarket", days:["d6"], ord:14.35},
   {n:"HANDS 銀座店", d:"12/18", art:"hands", days:["d6"], ord:14.42},
-  {n:"購買介護用具", d:"12/13（三口組）", art:"caregoods", days:["d1"], ord:1.5}
+  {n:"HANDS GINZA 購買介護用具", d:"12/13（三口組）", art:"dailygoods", days:["d1"], ord:1.5}
 ];
 const LIVE = SPOTS.map((s,i)=>({s,i})).filter(o=>!o.s.gone).sort((a,b)=>(a.s.ord??a.i)-(b.s.ord??b.i));
 const spotsDone = () => { const st = store.get("spots",{}); return LIVE.filter(o=>st[o.i]).length; };
@@ -819,7 +817,7 @@ const MAPQ = {
   "抵達成田第 2 航廈":"成田国際空港 第2ターミナル", "京成 Access 特急 → 東銀座":"東銀座駅", "TOSEI酒店 check-in":"TOSEIホテル ココネ築地銀座", "散步、晚餐":"銀座", "銀座 伊東屋 本店":"銀座 伊東屋 本店",
   "東京車站":"東京駅 丸の内駅舎", "北陸新幹線 → 輕井澤":"軽井沢駅", "巴士到「舊輕井澤」":"旧軽井沢 バス停", "APPLE PIE lab 軽井沢":"APPLE PIE lab 軽井沢",
   "舊輕井澤銀座通散步":"旧軽井沢銀座通り", "BOULANGERIE ASANOYA":"ブランジェ浅野屋 軽井沢旧道本店", "前往星野區":"軽井沢星野エリア", "石之教會 內村鑑三記念堂":"石の教会 内村鑑三記念堂",
-  "輕井澤高原教會":"軽井沢高原教会", "榆樹街小鎮（Harunire Terrace）":"ハルニレテラス", "留下來看高原教會聖誕燭光夜":"軽井沢高原教会", "回輕井澤站":"軽井沢駅", "計程車 → 榆樹街小鎮":"ハルニレテラス", "榆樹街小鎮晚餐":"ハルニレテラス", "計程車回英迪格酒店":"ホテルインディゴ軽井沢", "英迪格早餐":"ホテルインディゴ軽井沢", "寄放行李、租自行車":"白ネコサイクル 軽井沢", "還自行車、取行李":"白ネコサイクル 軽井沢", "車站一帶逛街":"軽井沢・プリンスショッピングプラザ", "回品川站 → JR 到東京車站":"東京駅", "與日文老師午餐有約":"東京駅", "丸之內點燈":"丸の内仲通り", "購買介護用具":"HANDS 銀座店", "noix de beurre 銀座三越店":"ノワ・ドゥ・ブール 銀座三越店", "ASICS Walking 銀座インズ店":"アシックスウォーキング 銀座インズ", "森之教堂（森のチャペル 軽井沢礼拝堂）":"森のチャペル 軽井沢礼拝堂", "回輕井澤站 → 星野區":"軽井沢星野エリア", "行李寄放車站，走到美術館":"軽井沢駅", "輕井澤新藝術博物館":"Karuizawa New Art Museum", "車站一帶午餐、逛街":"軽井沢・プリンスショッピングプラザ",
+  "輕井澤高原教會":"軽井沢高原教会", "榆樹街小鎮（Harunire Terrace）":"ハルニレテラス", "留下來看高原教會聖誕燭光夜":"軽井沢高原教会", "回輕井澤站":"軽井沢駅", "計程車 → 榆樹街小鎮":"ハルニレテラス", "榆樹街小鎮晚餐":"ハルニレテラス", "計程車回英迪格酒店":"ホテルインディゴ軽井沢", "英迪格早餐":"ホテルインディゴ軽井沢", "寄放行李、租自行車":"白ネコサイクル 軽井沢", "還自行車、取行李":"白ネコサイクル 軽井沢", "車站一帶逛街":"軽井沢・プリンスショッピングプラザ", "回品川站 → JR 到東京車站":"東京駅", "與日文老師午餐有約":"東京駅", "丸之內點燈":"丸の内仲通り", "HANDS GINZA 購買介護用具":"HANDS 銀座店", "計程車 → HANDS GINZA":"HANDS 銀座店", "逛街散步購物":"銀座", "noix de beurre 銀座三越店":"ノワ・ドゥ・ブール 銀座三越店", "ASICS Walking 銀座インズ店":"アシックスウォーキング 銀座インズ", "森之教堂（森のチャペル 軽井沢礼拝堂）":"森のチャペル 軽井沢礼拝堂", "回輕井澤站 → 星野區":"軽井沢星野エリア", "行李寄放車站，走到美術館":"軽井沢駅", "輕井澤新藝術博物館":"Karuizawa New Art Museum", "車站一帶午餐、逛街":"軽井沢・プリンスショッピングプラザ",
   "英迪格酒店接駁車 → 酒店":"軽井沢駅南口 バスターミナル", "輕井澤英迪格酒店":"ホテルインディゴ軽井沢", "英迪格悠閒早晨":"ホテルインディゴ軽井沢",
   "check-out，搭英迪格接駁車 → 輕井澤站":"ホテルインディゴ軽井沢", "車站一帶逛街、午餐":"軽井沢・プリンスショッピングプラザ", "北陸新幹線回東京":"軽井沢駅", "回 TOSEI":"TOSEIホテル ココネ築地銀座",
   "出發 → JR 品川站港南口":"品川駅 港南口", "都巴士「品99」":"東京出入国在留管理局前 バス停", "東京出入國在留管理局":"東京出入国在留管理局",
@@ -868,14 +866,25 @@ const SHOP = {
     {k:"生活雜物", n:"Standard Products 澀谷 Mark City", w:"澀谷站步行 2 分", h:"9:30–21:00", q:"Standard Products 渋谷マークシティ"},
     {k:"生活雜物", n:"無印良品 澀谷", w:"澀谷站步行 4 分", h:"11:00–21:00", q:"無印良品 渋谷西武"}],
     note:"會合前或晚餐後都能逛；唐吉訶德 24 小時營業，適合放最後。"},
-  tokyo: {sub:"東京車站・八重洲地下街", stores:[
-    {k:"甜點", n:"BRULEE MERIZE（東京ギフトパレット）", w:"東京車站步行 1 分（八重洲北口）", h:"9:30–20:30", q:"ブリュレメリゼ 東京ギフトパレット店"},
+  tokyoSweets: {title:"點心伴手禮", sub:"東京車站", stores:[
+    {k:"蛋塔", n:"BRULEE MERIZE（東京ギフトパレット）", w:"東京車站步行 1 分（八重洲北口）", h:"9:30–20:30", q:"ブリュレメリゼ 東京ギフトパレット店"},
     {k:"零食", n:"お菓子ドンキ・お酒ドンキ（唐吉軻德零食、酒類專門）", w:"東京車站步行 2 分", h:"9:00–21:30", q:"お菓子ドンキ お酒ドンキ 八重洲地下街"},
+    {k:"蛋塔", n:"喫茶店に恋して。東京駅グランスタ店", w:"東京車站 Gransta", h:"", href:"https://maps.app.goo.gl/wBWyWRJhEDMMoqRc7"}],
+    note:""},
+  tokyo: {sub:"東京車站・八重洲地下街", stores:[
     {k:"生活雜物", n:"3COINS 八重洲地下街店", w:"東京車站步行 1 分", h:"10:00–21:00", q:"3COINS 八重洲地下街"},
     {k:"服飾", n:"UNIQLO 東京站八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:30", q:"ユニクロ 東京駅八重洲地下街店"},
     {k:"生活雜物", n:"Standard Products 八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:00", q:"Standard Products 八重洲地下街"},
     {k:"生活雜物", n:"THREEPPY", w:"東京車站八重洲側", h:"", href:"https://maps.app.goo.gl/aQwuedVwVF28Bqr97"},
     {k:"生活雜物", n:"MUJI to GO KITTE 丸之內店", w:"丸之內南口步行 4 分", h:"11:00–20:00", q:"MUJI to GO KITTE丸の内"}],
+    note:""},
+  ginzaSweets: {title:"點心伴手禮", sub:"銀座", stores:[
+    {k:"費南雪", n:"noix de beurre 銀座三越店", w:"銀座站直通（三越 B2F）", h:"10:00–20:00", q:"ノワ・ドゥ・ブール 銀座三越"},
+    {k:"仙貝", n:"銀座Akebono 銀座本店", w:"銀座", h:"", href:"https://maps.app.goo.gl/5J61NYq5sy8SxcFVA"}],
+    note:""},
+  ginzaShop: {title:"順路購物", sub:"銀座", stores:[
+    {k:"鞋子", n:"ASICS Walking 銀座インズ店", w:"有樂町站旁（銀座インズ 2 一樓）", h:"11:00–20:00", q:"ASICS Walking 銀座インズ店"},
+    {k:"生活雜物", n:"HANDS 銀座店", w:"Marronnier Gate 9 樓", h:"11:00–21:00", href:"https://maps.app.goo.gl/CxW7xMcCzjSqJW3W8"}],
     note:""},
   ginza: {sub:"從伊東屋步行", stores:[
     {k:"服飾", n:"UNIQLO TOKYO（Marronnier Gate 銀座 2）", w:"步行 4 分", h:"11:00–21:00", q:"UNIQLO TOKYO マロニエゲート銀座2"},
@@ -1018,10 +1027,10 @@ function itemHTML(it, grp, wxReg){
   if(it.m){
     const lk = it.href ? `<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>` : it.dir ? `<a class="go-map" href="${it.dir}" target="_blank" rel="noopener" aria-label="Google 地圖車程：${esc(it.ql||it.title)}（另開新視窗）">${ico("map")}Google 地圖車程${ico("ext")}</a>` : (q?mapLink(q,it.title):"");
     const tr = it.trains ? `<div class="trains"><p class="trains-h">12/${CUR_DAY_OBJ.date} 參考班次・${esc(it.trains.from)} → ${esc(it.trains.to)}</p><ul>${it.trains.list.map(([n,a,b])=>`<li><span lang="ja">${esc(n)}</span><b>${a} → ${b}</b></li>`).join("")}</ul><p class="trains-f">JR 東日本時刻表，暫供參考</p></div>` : "";
-    inner = `<div class="mv">${wxB}<div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${tr}${lk}</div></div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}</div>`;
+    inner = `<div class="mv">${wxB}<div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${tr}${lk}</div></div>${it.shop?[].concat(it.shop).map(shopHTML).join(""):""}${it.eat?eatHTML(it.eat):""}</div>`;
   } else {
     const tags = (it.tags||[]).map(([t,k])=>tagH(t,k)).join("") + (it.opt?tagH(it.opt,"opt"):"") + (it.group?tagH(GNAME[it.group], it.group.toLowerCase()):"");
-    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx">${wxB}<h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?shopHTML(it.shop):""}${it.eat?eatHTML(it.eat):""}${it.near?nearHTML(it.near):""}</article>`;
+    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx">${wxB}<h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?[].concat(it.shop).map(shopHTML).join(""):""}${it.eat?eatHTML(it.eat):""}${it.near?nearHTML(it.near):""}</article>`;
   }
   return `<div class="tl ${cls}"><div class="tm">${esc(it.t)}</div><div class="rail"></div><div>${inner}</div></div>`;
 }
