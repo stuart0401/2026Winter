@@ -1049,3 +1049,29 @@ def marunouchilight():
     return svg(out, "夜晚的丸之內仲通り，街路樹被點成香檳金色，一路延伸到遠方")
 
 ALL.update({"marunouchilight": marunouchilight})
+
+def caregoods():
+    # 購買介護用具：店內貨架前的輪椅、助行器與拐杖，前景放著購物籃
+    def cane(x):
+        return (f'<path class="f-brown" d="M{x} 164 V100 Q{x} 86 {x+11} 86 Q{x+22} 86 {x+22} 98 H{x+17} Q{x+17} 92 {x+11} 92 Q{x+6} 92 {x+6} 100 V164Z"></path>'
+                f'<path class="ol thin" d="M{x} 164 V100 Q{x} 86 {x+11} 86 Q{x+22} 86 {x+22} 98 H{x+17} Q{x+17} 92 {x+11} 92 Q{x+6} 92 {x+6} 100 V164Z"></path>')
+    wheel = ('<circle class="f-cloud" cx="104" cy="146" r="22"></circle><circle class="ol" cx="104" cy="146" r="22"></circle><circle class="ol thin" cx="104" cy="146" r="14"></circle>'
+             '<path class="ol xthin" d="M104 124 V168 M82 146 H126 M88 130 L120 162 M120 130 L88 162"></path><circle class="f-stone2" cx="104" cy="146" r="4"></circle>')
+    walker = ('<rect class="f-stone2" x="176" y="100" width="6" height="64"></rect><rect class="f-stone2" x="228" y="100" width="6" height="64"></rect><rect class="f-stone2" x="176" y="124" width="58" height="5"></rect>'
+              '<rect class="ol thin" x="176" y="100" width="6" height="64"></rect><rect class="ol thin" x="228" y="100" width="6" height="64"></rect><rect class="ol thin" x="176" y="124" width="58" height="5"></rect>'
+              '<rect class="f-red" x="170" y="92" width="16" height="10" rx="4"></rect><rect class="f-red" x="224" y="92" width="16" height="10" rx="4"></rect><rect class="ol thin" x="170" y="92" width="16" height="10" rx="4"></rect><rect class="ol thin" x="224" y="92" width="16" height="10" rx="4"></rect>'
+              '<rect class="f-red" x="178" y="96" width="52" height="5" rx="2"></rect><rect class="ol xthin" x="178" y="96" width="52" height="5" rx="2"></rect>'
+              '<circle class="f-night" cx="179" cy="166" r="4"></circle><circle class="f-night" cx="231" cy="166" r="4"></circle>')
+    return svg(sky() + cloud(24, 10, 0.7) + cloud(236, 12, 0.7)
+        + '<rect class="f-cloud" x="14" y="38" width="292" height="126"></rect><path class="sh" d="M286 38 H306 V164 H286Z"></path><rect class="ol" x="14" y="38" width="292" height="126"></rect>'
+        + '<rect class="f-green" x="14" y="38" width="292" height="16"></rect><path class="ol thin" d="M14 54 H306"></path>'
+        + '<rect class="f-blue" x="58" y="88" width="8" height="44" rx="3"></rect><rect class="f-blue" x="58" y="88" width="58" height="8" rx="3"></rect><rect class="f-blue" x="54" y="124" width="66" height="11" rx="4"></rect>'
+        + '<rect class="ol thin" x="58" y="88" width="8" height="44" rx="3"></rect><rect class="ol thin" x="58" y="88" width="58" height="8" rx="3"></rect><rect class="ol thin" x="54" y="124" width="66" height="11" rx="4"></rect>'
+        + '<rect class="f-stone2" x="60" y="135" width="6" height="29"></rect><rect class="f-stone2" x="108" y="135" width="6" height="29"></rect><rect class="ol thin" x="60" y="135" width="6" height="29"></rect><rect class="ol thin" x="108" y="135" width="6" height="29"></rect>'
+        + '<rect class="f-stone2" x="134" y="76" width="6" height="88" rx="2"></rect><rect class="f-stone2" x="134" y="110" width="26" height="6" rx="2"></rect><rect class="ol thin" x="134" y="76" width="6" height="88" rx="2"></rect><rect class="ol thin" x="134" y="110" width="26" height="6" rx="2"></rect>'
+        + walker + cane(258) + cane(282)
+        + '<rect class="f-ground" x="-10" y="164" width="340" height="46"></rect><path class="ol thin" d="M-10 164 H330"></path>'
+        + '<path class="f-yellow" d="M110 180 H206 L198 200 H118Z"></path><path class="ol thin" d="M110 180 H206 L198 200 H118Z M122 180 L128 200 M140 180 L142 200 M158 180 V200 M176 180 L174 200 M194 180 L188 200"></path><path class="ol" d="M120 180 Q158 158 196 180" fill="none"></path>',
+        "店內的洗澡椅、扶手、助行器與拐杖")
+
+ALL.update({"caregoods": caregoods})
