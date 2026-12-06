@@ -580,7 +580,8 @@ const DAYS = [
       {t:"12:00", title:"與日文老師午餐有約", led:false, note:"在東京車站一帶，下面是推薦的午餐地點。", art:"tokyostation", eat:"lunch16"},
       {t:"13:30", title:"JR 山手線到澀谷", note:"東京車站到澀谷約 25 分鐘", m:"train"},
       {t:"14:00", title:"Coffee & Cake SHU Premium Shibuya-Ekimae", note:"下午茶休息一下。", art:"cake", spot:true},
-      {t:"接著", title:"Tower Records 澀谷店", note:"澀谷站八公口步行約 5 分鐘。營業約 11:00–22:00。", art:"records", spot:true, shop:"shibuya"},
+      {t:"接著", title:"Tower Records 澀谷店", note:"澀谷站八公口步行約 5 分鐘。營業約 11:00–22:00。", art:"records", spot:true},
+      {t:"接著", title:"澀谷街頭逛街", led:"澀谷街頭逛街", note:"在澀谷站周邊邊走邊逛，順路逛包包店（營業時間暫供參考，以 Google 地圖為準）。", art:"shibuyastroll", shop:"shibuyaShop"},
       {t:"17:30", title:"東急東橫線 澀谷 → 中目黑", note:"一站就到（班次暫供參考，出發前用 Google 地圖查）。", m:"train"}
     ]},
     B:{name:"明治神宮 → 代官山", items:[
@@ -856,12 +857,10 @@ const SHOP = {
     {k:"唐吉訶德", n:"唐吉訶德 中目黑本店", w:"星巴克烘焙工坊步行 1 分", h:"24 小時", q:"ドン・キホーテ 中目黒本店"},
     {k:"生活雜物", n:"無印良品 代官山", w:"中目黑站步行 11 分", h:"11:00–19:00", q:"無印良品 代官山"}],
     note:"唐吉訶德就在烘焙工坊旁邊，喝完咖啡就能逛。無印良品代官山 19:00 打烊，要去的話先去。"},
-  shibuya: {sub:"澀谷站周邊", stores:[
-    {k:"服飾", n:"UNIQLO 澀谷道玄坂店", w:"澀谷站前（澀谷 PRIME）", h:"11:00–21:00", q:"ユニクロ 渋谷道玄坂店"},
-    {k:"唐吉訶德", n:"MEGA 唐吉訶德 澀谷本店", w:"澀谷站步行 2 分", h:"24 小時", q:"MEGAドン・キホーテ 渋谷本店"},
-    {k:"生活雜物", n:"Standard Products 澀谷 Mark City", w:"澀谷站步行 2 分", h:"9:30–21:00", q:"Standard Products 渋谷マークシティ"},
-    {k:"生活雜物", n:"無印良品 澀谷", w:"澀谷站步行 4 分", h:"11:00–21:00", q:"無印良品 渋谷西武"}],
-    note:"會合前或晚餐後都能逛；唐吉訶德 24 小時營業，適合放最後。"},
+  shibuyaShop: {title:"順路購物", sub:"澀谷", stores:[
+    {k:"包包", n:"KURA CHIKA by PORTER 澀谷店", w:"澀谷 SCRAMBLE SQUARE 8F（澀谷區澀谷 2-24-12）", h:"10:00–21:00", href:"https://maps.app.goo.gl/TkWMJ28tygtPXctf7"},
+    {k:"包包", n:"Mother House Shibuya Hikarie ShinQs", w:"澀谷 Hikarie ShinQs 4F（澀谷區澀谷 2-21-1）", h:"11:00–21:00（日 20:00）", href:"https://maps.app.goo.gl/BqHLT7DpQjvdjuBDA"}],
+    note:""},
   tokyoSweets: {title:"點心伴手禮", sub:"東京車站", stores:[
     {k:"蛋塔", n:"BRULEE MERIZE（東京ギフトパレット）", w:"東京車站步行 1 分（八重洲北口）", h:"9:30–20:30", q:"ブリュレメリゼ 東京ギフトパレット店"},
     {k:"零食", n:"お菓子ドンキ・お酒ドンキ（唐吉軻德零食、酒類專門）", w:"東京車站步行 2 分", h:"9:00–21:30", q:"お菓子ドンキ お酒ドンキ 八重洲地下街"},
@@ -872,19 +871,21 @@ const SHOP = {
     {k:"服飾", n:"UNIQLO 東京站八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:30", q:"ユニクロ 東京駅八重洲地下街店"},
     {k:"生活雜物", n:"Standard Products 八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:00", q:"Standard Products 八重洲地下街"},
     {k:"生活雜物", n:"THREEPPY", w:"東京車站八重洲側", h:"", href:"https://maps.app.goo.gl/aQwuedVwVF28Bqr97"},
-    {k:"生活雜物", n:"MUJI to GO KITTE 丸之內店", w:"丸之內南口步行 4 分", h:"11:00–20:00", q:"MUJI to GO KITTE丸の内"}],
+    {k:"生活雜物", n:"MUJI to GO KITTE 丸之內店", w:"丸之內南口步行 4 分", h:"11:00–20:00", q:"MUJI to GO KITTE丸の内"},
+    {k:"包包", n:"ACE Bags & Luggage Yaechika Store", w:"八重洲地下街 B1（中央區八重洲 2-1-1）", h:"10:00–20:00", href:"https://maps.app.goo.gl/byyY2BxQ28CSwpXa9"}],
     note:""},
   toseiDrug: {title:"順路購物", sub:"飯店附近", stores:[
-    {k:"藥妝", n:"マツモトキヨシ 築地聖ルカ通り店", w:"築地", h:"", href:"https://maps.app.goo.gl/gzkGNwSAxKrYNvMt8"}],
+    {k:"藥妝", n:"マツモトキヨシ 築地聖ルカ通り店", w:"築地（中央區築地 3-6-2）", h:"9:00–22:00", href:"https://maps.app.goo.gl/gzkGNwSAxKrYNvMt8"}],
     note:""},
   ginzaSweets: {title:"點心伴手禮", sub:"銀座", stores:[
     {k:"費南雪", n:"noix de beurre 銀座三越店", w:"銀座站直通（三越 B2F）", h:"10:00–20:00", q:"ノワ・ドゥ・ブール 銀座三越"},
-    {k:"仙貝", n:"銀座Akebono 銀座本店", w:"銀座", h:"", href:"https://maps.app.goo.gl/5J61NYq5sy8SxcFVA"}],
+    {k:"仙貝", n:"銀座Akebono 銀座本店", w:"銀座（中央區銀座 5-7-19）", h:"10:00–21:00（日 20:00）", href:"https://maps.app.goo.gl/5J61NYq5sy8SxcFVA"}],
     note:""},
   ginzaShop: {title:"順路購物", sub:"銀座", stores:[
     {k:"鞋子", n:"ASICS Walking 銀座インズ店", w:"有樂町站旁（銀座インズ 2 一樓）", h:"11:00–20:00", q:"ASICS Walking 銀座インズ店"},
     {k:"生活雜物", n:"HANDS 銀座店", w:"Marronnier Gate 9 樓", h:"11:00–21:00", href:"https://maps.app.goo.gl/CxW7xMcCzjSqJW3W8"},
-    {k:"3C", n:"Apple 銀座", w:"銀座", h:"", href:"https://maps.app.goo.gl/Cnox8Go5FxhBWwCn6"}],
+    {k:"3C", n:"Apple 銀座", w:"銀座（中央區銀座 3-5-12）", h:"10:00–21:00", href:"https://maps.app.goo.gl/Cnox8Go5FxhBWwCn6"},
+    {k:"包包", n:"MSPC PRODUCT SELECTED GINZA SIX", w:"GINZA SIX 5F（中央區銀座 6-10-1）", h:"10:30–20:30", href:"https://maps.app.goo.gl/NT5cZ7vFFv5Z14T76"}],
     note:""},
   ginza: {sub:"從伊東屋步行", stores:[
     {k:"服飾", n:"UNIQLO TOKYO（Marronnier Gate 銀座 2）", w:"步行 4 分", h:"11:00–21:00", q:"UNIQLO TOKYO マロニエゲート銀座2"},

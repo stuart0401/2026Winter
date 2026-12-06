@@ -1090,4 +1090,22 @@ def ginzastroll():
         + person(60, "f-red", "f-yellow") + person(96, "f-blue", "f-cloud") + person(246, "f-green", "f-red"),
         "銀座街上提著購物袋散步的行人")
 
-ALL.update({"dailygoods": dailygoods, "ginzastroll": ginzastroll})
+def shibuyastroll():
+    # 澀谷街頭：十字路口斑馬線，兩側大樓與大螢幕（不放文字），行人提購物袋
+    def person(x, y, c, bag):
+        return (f'<path class="ol" d="M{x-3} {y} V{y+14} M{x+3} {y} V{y+14}"></path><path class="{c}" d="M{x-6} {y} Q{x} {y-18} {x+6} {y}Z"></path><path class="ol xthin" d="M{x-6} {y} Q{x} {y-18} {x+6} {y}Z"></path>'
+                f'<circle class="f-skin" cx="{x}" cy="{y-20}" r="5"></circle><circle class="ol xthin" cx="{x}" cy="{y-20}" r="5"></circle>'
+                f'<rect class="{bag}" x="{x+6}" y="{y-4}" width="10" height="13" rx="2"></rect><rect class="ol xthin" x="{x+6}" y="{y-4}" width="10" height="13" rx="2"></rect><path class="ol xthin" d="M{x+8} {y-4} Q{x+11} {y-10} {x+14} {y-4}"></path>')
+    def bldg(x, w, y, c):
+        wins = ''.join(win(x + 6 + i*13, y + 10 + j*16, 8, 10, "f-sky") for i in range(int((w-8)//13)) for j in range(int((110-y)//16)))
+        return f'<rect class="{c}" x="{x}" y="{y}" width="{w}" height="{138-y}"></rect><path class="sh" d="M{x+w-8} {y} H{x+w} V138 H{x+w-8}Z"></path><rect class="ol" x="{x}" y="{y}" width="{w}" height="{138-y}"></rect>' + wins
+    stripes = ''.join(f'<rect class="f-cloud" x="{x}" y="150" width="16" height="50"></rect><rect class="ol xthin" x="{x}" y="150" width="16" height="50"></rect>' for x in range(36, 290, 34))
+    screen = '<rect class="f-blue" x="226" y="60" width="38" height="24"></rect><rect class="ol thin" x="226" y="60" width="38" height="24"></rect><path class="f-yellow" d="M232 78 L242 68 L250 74 L258 66 V80 H232Z"></path>'
+    return svg(sky() + cloud(60, 8, 0.8) + cloud(250, 14, 0.6)
+        + bldg(-6, 80, 50, "f-stone2") + bldg(84, 52, 72, "f-brick") + bldg(214, 112, 40, "f-cloud") + screen
+        + '<rect class="f-ground" x="-10" y="138" width="340" height="72"></rect><path class="ol thin" d="M-10 138 H330"></path>' + stripes
+        + '<path class="ol thin" d="M-10 150 H330 M-10 200 H330"></path>'
+        + person(58, 180, "f-red", "f-yellow") + person(120, 176, "f-blue", "f-cloud") + person(196, 182, "f-green", "f-red") + person(262, 178, "f-pink", "f-blue"),
+        "澀谷十字路口的斑馬線與提著購物袋的行人")
+
+ALL.update({"dailygoods": dailygoods, "ginzastroll": ginzastroll, "shibuyastroll": shibuyastroll})
