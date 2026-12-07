@@ -872,7 +872,8 @@ const SHOP = {
     {k:"生活雜物", n:"Standard Products 八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:00", q:"Standard Products 八重洲地下街"},
     {k:"生活雜物", n:"THREEPPY", w:"東京車站八重洲側", h:"", href:"https://maps.app.goo.gl/aQwuedVwVF28Bqr97"},
     {k:"生活雜物", n:"MUJI to GO KITTE 丸之內店", w:"丸之內南口步行 4 分", h:"11:00–20:00", q:"MUJI to GO KITTE丸の内"},
-    {k:"包包", n:"ACE Bags & Luggage Yaechika Store", w:"八重洲地下街 B1（中央區八重洲 2-1-1）", h:"10:00–20:00", href:"https://maps.app.goo.gl/byyY2BxQ28CSwpXa9"}],
+    {k:"包包", n:"ACE Bags & Luggage Yaechika Store", w:"八重洲地下街 B1（中央區八重洲 2-1-1）", h:"10:00–20:00", href:"https://maps.app.goo.gl/byyY2BxQ28CSwpXa9"},
+    {k:"包包", n:"SAC’S BAR TOKYOEKI", w:"東京駅一番街 B1（千代田區丸之內 1-9-1）", h:"10:00–20:30", href:"https://maps.app.goo.gl/cZG6JKcy1e2SbNHcA"}],
     note:""},
   toseiDrug: {title:"順路購物", sub:"飯店附近", stores:[
     {k:"藥妝", n:"マツモトキヨシ 築地聖ルカ通り店", w:"築地（中央區築地 3-6-2）", h:"9:00–22:00", href:"https://maps.app.goo.gl/gzkGNwSAxKrYNvMt8"}],
@@ -885,7 +886,8 @@ const SHOP = {
     {k:"鞋子", n:"ASICS Walking 銀座インズ店", w:"有樂町站旁（銀座インズ 2 一樓）", h:"11:00–20:00", q:"ASICS Walking 銀座インズ店"},
     {k:"生活雜物", n:"HANDS 銀座店", w:"Marronnier Gate 9 樓", h:"11:00–21:00", href:"https://maps.app.goo.gl/CxW7xMcCzjSqJW3W8"},
     {k:"3C", n:"Apple 銀座", w:"銀座（中央區銀座 3-5-12）", h:"10:00–21:00", href:"https://maps.app.goo.gl/Cnox8Go5FxhBWwCn6"},
-    {k:"包包", n:"MSPC PRODUCT SELECTED GINZA SIX", w:"GINZA SIX 5F（中央區銀座 6-10-1）", h:"10:30–20:30", href:"https://maps.app.goo.gl/NT5cZ7vFFv5Z14T76"}],
+    {k:"包包", n:"MSPC PRODUCT SELECTED GINZA SIX", w:"GINZA SIX 5F（中央區銀座 6-10-1）", h:"10:30–20:30", href:"https://maps.app.goo.gl/NT5cZ7vFFv5Z14T76"},
+    {k:"包包", n:"Sakkusuba Yurakucho Marui", w:"有樂町 Marui 6F（千代田區有樂町 2-7-1）", h:"11:00–20:00", href:"https://maps.app.goo.gl/VnBTepT8GKj4QpxX6"}],
     note:""},
   ginza: {sub:"從伊東屋步行", stores:[
     {k:"服飾", n:"UNIQLO TOKYO（Marronnier Gate 銀座 2）", w:"步行 4 分", h:"11:00–21:00", q:"UNIQLO TOKYO マロニエゲート銀座2"},
@@ -968,6 +970,7 @@ function wxCode(c){
   return ["—","cloud"];
 }
 let WX = store.get("wx", null);
+if(WX && WX.v!==2) WX = null; /* 舊版快取一律作廢，開頁時重新抓最新預報 */
 function wxInner(reg, date){
   const L = WX_LOC[reg], day = WX && WX[reg] && WX[reg][date];
   const link = `<a href="${L.tenki}" target="_blank" rel="noopener" aria-label="在 tenki.jp 看${L.n}的 10 天預報（另開新視窗）">tenki.jp${ico("ext")}</a>`;
@@ -987,8 +990,8 @@ function wxRefresh(){
   document.querySelectorAll(".wx[data-wx-reg]").forEach(el=>{ el.innerHTML = wxInner(el.dataset.wxReg, el.dataset.wxDate); });
 }
 async function wxFetch(){
-  if(WX && WX.at && Date.now()-WX.at < 60*60*1000) return;
-  const out = {at: Date.now()};
+  if(WX && WX.at && Date.now()-WX.at < 30*60*1000) return;
+  const out = {at: Date.now(), v:2};
   try{
     for(const reg of Object.keys(WX_LOC)){
       const L = WX_LOC[reg];
@@ -1678,6 +1681,7 @@ if(window.matchMedia){ const mq=window.matchMedia("(prefers-color-scheme: dark)"
 paintTheme();
 route();
 wxFetch();
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) wxFetch(); }); /* 切回頁面時，資料超過 30 分鐘就重抓 */
 loadPhotos().then(()=>{ if((location.hash||"")==="#spots") renderSpots(); });
 })();
 </script>
