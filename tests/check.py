@@ -113,21 +113,21 @@ async def main():
             problems.append("記帳新增項目後游標沒有移到金額欄")
         else:
             await pg.keyboard.type("3000")
-        await pg.click('[data-delled][data-lid="d1:京成 Access 特急 → 東銀座"]')
+        await pg.click('[data-delled][data-lid="d1:TYO NRT 機場巴士 → 銀座駅"]')
         await pg.wait_for_timeout(80)
-        if await pg.locator('[data-delled][data-lid="d1:京成 Access 特急 → 東銀座"]').count() != 1:
+        if await pg.locator('[data-delled][data-lid="d1:TYO NRT 機場巴士 → 銀座駅"]').count() != 1:
             problems.append("記帳刪除第一次就刪掉了（應先確認）")
-        await pg.click('[data-delled][data-lid="d1:京成 Access 特急 → 東銀座"]')
+        await pg.click('[data-delled][data-lid="d1:TYO NRT 機場巴士 → 銀座駅"]')
         await pg.wait_for_timeout(120)
         await pg.reload()
         await pg.wait_for_timeout(200)
-        if await pg.locator('.led-in[data-lid="d1:京成 Access 特急 → 東銀座"]').count() != 0 or await pg.locator('[data-ledrestore="1"]').count() != 1:
+        if await pg.locator('.led-in[data-lid="d1:TYO NRT 機場巴士 → 銀座駅"]').count() != 0 or await pg.locator('[data-ledrestore="1"]').count() != 1:
             problems.append("記帳刪除預設項目後重新整理又出現，或沒有還原按鈕")
         if await pg.locator("#led-twd").inner_text() != "NT$26,000" or await pg.locator("#led-jpy").inner_text() != "¥7,000":
             problems.append("記帳重新整理後合計不對：" + await pg.locator("#led-twd").inner_text() + " " + await pg.locator("#led-jpy").inner_text())
         await pg.click('[data-ledrestore="1"]')
         await pg.wait_for_timeout(100)
-        if await pg.locator('.led-in[data-lid="d1:京成 Access 特急 → 東銀座"]').count() != 1:
+        if await pg.locator('.led-in[data-lid="d1:TYO NRT 機場巴士 → 銀座駅"]').count() != 1:
             problems.append("記帳還原預設項目失敗")
         async with pg.expect_download() as dl:
             await pg.click('[data-ledexp="xlsx"]')
@@ -192,22 +192,42 @@ async def main():
         import json as _j
         wdays = [f"2026-12-{d:02d}" for d in range(1, 17)]
         def wbody(url):
-            kz = float(url.split("latitude=")[1].split("&")[0]) > 36
-            return _j.dumps({"daily": {"time": wdays, "weather_code": [71 if kz else 0]*16,
+            lats = [float(x) for x in url.split("latitude=")[1].split("&")[0].split(",")]
+            one = lambda kz: {"daily": {"time": wdays, "weather_code": [71 if kz else 0]*16,
                 "temperature_2m_max": [2]*16, "temperature_2m_min": [-6]*16,
-                "relative_humidity_2m_mean": [70]*16, "precipitation_probability_max": [30]*16}})
+                "relative_humidity_2m_mean": [70]*16, "precipitation_probability_max": [30]*16}}
+            return _j.dumps([one(la > 36) for la in lats])
         pg = await b.new_page(viewport={"width": 390, "height": 900})
         await pg.route("https://api.open-meteo.com/**", lambda r: r.fulfill(status=200, headers={"Access-Control-Allow-Origin": "*"}, content_type="application/json", body=wbody(r.request.url)))
         await pg.goto("file://" + PATH + "#trip")
         await pg.wait_for_timeout(500)
         await pg.click('.chip[data-day="d2"]')
         await pg.wait_for_timeout(200)
-        wx = [await e.inner_text() for e in await pg.locator(".wx:visible").all()]
-        if len(wx) != 2 or "晴" not in wx[0] or "雪" not in wx[1] or "濕度 70%" not in wx[1]:
-            problems.append("12/14 天氣預報（東京＋輕井澤）顯示不正確")
+        cells = [await e.inner_text() for e in await pg.locator(".wxc:visible").all()]
+        if len(cells) != 3 or "中央區" not in cells[0] or "千代田區" not in cells[1] or "輕井澤" not in cells[2] or "2°/-6°" not in cells[2]:
+            problems.append("12/14 頁首天氣條（中央區、千代田區、輕井澤）顯示不正確")
+        tws = [await e.inner_text() for e in await pg.locator(".tw:visible").all()]
+        if len(tws) != 3 or "2°/-6°" not in tws[2] or "30%" not in tws[2]:
+            problems.append("12/14 時間欄沒有顯示氣溫與降雨機率")
+        if await pg.locator(".wx:visible").count() != 0:
+            problems.append("行程卡上還留著舊的天氣卡")
+        await pg.locator(".wxc").nth(2).click()
+        await pg.wait_for_timeout(900)
+        jid = await pg.locator(".wxc").nth(2).get_attribute("data-jump")
+        top = await pg.evaluate("id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.top, innerHeight]; }", jid)
+        if not (0 <= top[0] < top[1] * 0.5) or await pg.locator(f"#{jid}.wx-hit").count() != 1:
+            problems.append("點頁首天氣條沒有跳到該區第一張卡片")
+        await pg.click('.chip[data-day="d1"]')
+        await pg.wait_for_timeout(200)
+        for g in ("A", "B"):
+            await pg.click(f'button[data-g="{g}"]')
+            await pg.wait_for_timeout(150)
+            wg = [await e.inner_text() for e in await pg.locator(".wxc:visible").all()]
+            if len(wg) != 2 or "成田機場" not in wg[0] or "中央區" not in wg[1]:
+                problems.append(f"12/13 {g} 組頁首天氣條不是「成田機場 → 中央區」")
         await pg.click('.chip[data-day="d6"]')
         await pg.wait_for_timeout(200)
-        if "預報尚未發布" not in await pg.locator(".wx:visible").first.inner_text():
+        if "預報尚未發布" not in await pg.locator(".wxs-note:visible").first.inner_text():
             problems.append("超出預報範圍的日子沒有顯示「預報尚未發布」")
         await pg.close()
         await b.close()

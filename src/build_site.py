@@ -220,6 +220,7 @@ div.mv:not(.shx){flex-direction:column;align-items:stretch}
 .nr-x{display:inline-flex;align-items:center;gap:4px;min-height:32px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:underline}
 .nr-x .ico{width:14px;height:14px}
 .nr-tx span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.nr-tx .nr-buy{margin:2px 0 0;font-size:13px;line-height:1.65;color:var(--soft);font-variant-numeric:tabular-nums}
 .nr-k{padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--pinebg);color:var(--onaccent)}
 .nr-k[data-k="超市"],.nr-k[data-k="唐吉訶德"],.nr-k[data-k="零食"],.nr-k[data-k="居酒屋"]{background:var(--accentbg)}.nr-k[data-k="生活雜物"]{background:var(--bfill)}
 .nr-map{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;min-width:64px;min-height:44px;padding:0 10px;border:2px solid currentColor;border-radius:999px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}
@@ -329,13 +330,27 @@ div.mv:not(.shx){flex-direction:column;align-items:stretch}
 .hotel-info{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0;font-size:13px;line-height:1.5}
 .hotel-info dt{color:var(--soft);font-weight:700;white-space:nowrap}.hotel-info dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .hotel-info a{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
-.wx{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:var(--paper2,rgba(127,127,127,.08));border:1.5px solid var(--line,rgba(127,127,127,.25))}
-.wx-ic{flex:none;width:34px;height:34px;display:grid;place-items:center}.wx-ic svg{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wx-tx{min-width:0;display:flex;flex-direction:column;gap:1px}
-.wx-loc{font-size:12px;font-weight:700;color:var(--soft)}
-.wx-main{display:flex;flex-wrap:wrap;column-gap:10px;font-size:14.5px;font-variant-numeric:tabular-nums}.wx-main b{font-weight:800}
-.wx-msg{font-size:13.5px}
-.wx-src{font-size:11.5px;color:var(--soft)}.wx-src a{color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:2px}.wx-src .ico{width:13px;height:13px}
+.tl .tm{display:flex;flex-direction:column;align-items:flex-end}
+.tm-t{display:block}
+.tw{display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin-top:5px;font-size:12px;line-height:1.3;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw-ic{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tw-r{display:inline-flex;align-items:center;gap:1px;font-weight:500;color:var(--soft)}
+.tw-r svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wxs{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wxs-h{font-size:12px;font-weight:700;color:var(--soft)}
+.wxs-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;scroll-snap-type:x proximity}
+.wxc{flex:1 0 96px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 10px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.wxc-n{font-size:13px;font-weight:900;line-height:1.3}
+.wxc-m{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.wxc-m .tw-ic{width:22px;height:22px}
+.wxc-r{display:inline-flex;align-items:center;gap:2px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wxc-r svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wxs-note{font-size:12px;color:var(--soft);line-height:1.5}
+.wxs-note a{color:var(--accent);font-weight:700}.wxs-note .ico{width:12px;height:12px;vertical-align:-1px}
+.tl[id]{scroll-margin-top:84px}
+.tl.wx-hit .card,.tl.wx-hit .mv{outline:3px solid var(--accent);outline-offset:3px}
+.tl[tabindex="-1"]:focus{outline:none}
+@media (hover:hover){.wxc:hover{background:var(--chip)}}
 .trains{margin-top:8px;border-top:1.5px dotted var(--soft);padding-top:6px}
 .trains-h{margin:0;font-size:12.5px;font-weight:700;color:var(--soft)}
 .trains ul{list-style:none;margin:2px 0 0;padding:0}
@@ -516,18 +531,19 @@ const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 
 const DAYS = [
   {id:"d1", date:"13", wd:"日", title:"抵達日", sub:"抵達成田 → 銀座；大邱組先辦 JTTP 二次審查", art:"d_arrive", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"12/13、12/15–12/18 住宿",
    pre:[
-    {t:"09:15", title:"JX314 台中起飛", note:"星宇冬季班表，請以電子機票為準", m:"plane"},
-    {t:"13:25", title:"抵達成田第 2 航廈", note:"入境、領行李約 1 小時", m:"plane"}
+    {t:"09:15", title:"JX314 台中起飛", note:"星宇冬季班表，請以電子機票為準", m:"plane", wx:"-"},
+    {t:"13:25", title:"抵達成田第 2 航廈", wx:"nrt", note:"入境、領行李約 1 小時", m:"plane"}
    ],
    groups:{
-    A:{name:"JTTP 二次審查 → 京成 Access", items:[
+    A:{name:"JTTP 二次審查 → TYO NRT 巴士", items:[
       {t:"14:30", title:"JTTP 二次審查", note:"入境、領行李後在成田機場辦理，暫估需時約 1 小時。", art:"immigration"},
-      {t:"15:52", title:"京成 Access 特急 → 東銀座", note:"直通淺草線免轉車。Google 地圖查 12/13（日）班次：15:52 發車、17:16 到東銀座，東銀座站步行到飯店約 10 分鐘。出發前再查一次。", m:"train"},
-      {t:"17:30", title:"TOSEI酒店 check-in", note:"可可尼築地銀座，之後 12/15–12/18 也住這裡。", art:"ginza"}
+      {t:"15:40", title:"TYO NRT 機場巴士 → 銀座駅", note:"第 2 航廈搭 AIRPORT BUS TYO-NRT 到「銀座駅」站，官網標示行車約 86 分（依路況）。班次很密，審查完走到第 2 航廈巴士站搭下一班即可；實際班次請查官網時刻表。", m:"bus", link:{href:"https://tyo-nrt.com/en/timetable/to-tokyo/terminal2-19", label:"TYO NRT 官網時刻表（第 2 航廈 → 東京）"}},
+      {t:"17:05", title:"步行 → TOSEI酒店", note:"銀座駅站在數寄屋橋交差點一帶，走到飯店約 1.4 公里、步行約 20 分（Google 地圖估算）。有行李可改搭計程車。", m:"walk"},
+      {t:"17:30", title:"TOSEI酒店 check-in", note:"可可尼築地銀座，之後 12/15–12/18 也住這裡。", art:"ginza", wx:"tk"}
     ]},
     B:{name:"機場接送 → 飯店", items:[
       {t:"14:40", title:"機場接送（專車）→ 飯店", note:"已預約。10 人座、中文司機。Google 地圖模擬 12/13（日）14:40 出發：車程約 50 分–1 小時 15 分，約 16:00 前後抵達。", m:"car", dir:"https://www.google.com/maps/dir/%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB/35.6639906,139.7716542/data=!4m6!4m5!2m3!6e0!7e2!8j1797172800!3e0", ql:"機場到飯店的車程", led:{d:"10 人座、中文司機，約 22,000 日圓／趟"}},
-      {t:"16:00", title:"TOSEI酒店 check-in", note:"可可尼築地銀座，之後 12/15–12/18 也住這裡。", art:"ginza"},
+      {t:"16:00", title:"TOSEI酒店 check-in", note:"可可尼築地銀座，之後 12/15–12/18 也住這裡。", art:"ginza", wx:"tk"},
       {t:"16:20", title:"計程車 → HANDS GINZA", note:"check-in 後搭計程車過去，車程約 10 分鐘（暫估，以 Google 地圖為準）。", m:"car"},
       {t:"16:30", title:"HANDS GINZA 購買介護用具", led:"HANDS GINZA 介護用具", note:"在銀座 2 丁目的 Marronnier Gate，大型生活雜貨店，11:00–21:00（暫供參考，以 Google 地圖為準）。", art:"dailygoods", spot:true, href:"https://maps.app.goo.gl/BuGRkMWWhfNiatdVA"}
     ]}
@@ -541,7 +557,7 @@ const DAYS = [
    tips:["星野區晚上計程車少，回程請先請店家或飯店幫忙叫車。","燭光夜在戶外，晚上可能到零度以下，請穿暖。","星野區巴士班次少，來回都建議搭計程車。"], shuttle:true,
    items:[
     {t:"09:00", title:"早餐後前往東京車站", note:"大件行李寄放 TOSEI，只帶一晚的隨身行李。從飯店過去不遠，出發前用 Google 地圖查路線。", m:"train"},
-    {t:"09:30", title:"東京車站", led:"東京車站 鐵路便當", note:"在丸之內紅磚站舍拍照，買鐵路餐食（鐵路便當），午餐帶上新幹線吃。", art:"tokyostation", spot:true},
+    {t:"09:30", title:"東京車站", wx:"chiyoda", led:"東京車站 鐵路便當", note:"在丸之內紅磚站舍拍照，買鐵路餐食（鐵路便當），午餐帶上新幹線吃。", art:"tokyostation", spot:true},
     {t:"10:00", title:"北陸新幹線 → 輕井澤", note:"約 1 小時 10 分。建議先劃位，出發前查班次。午餐在車上吃鐵路便當。", m:"train", wx:"kz", trains:{from:"東京", to:"輕井澤", list:[["はくたか559號","10:33","11:36"],["あさま609號","11:04","12:15"],["あさま611號","12:04","13:20"]]}},
     {t:"13:00", title:"抵達輕井澤站、行李寄放車站", led:{n:"車站置物櫃", d:"寄放行李"}, note:"行李放車站置物櫃，只帶隨身小包去散步（出發前先確認置物櫃大小和空位）。", m:"bag"},
     {t:"13:10", title:"計程車 → 舊輕井澤銀座通", note:"在輕井澤站的計程車站搭乘，車程約 5–10 分鐘（暫供參考，出發前用 Google 地圖查）。", m:"taxi"},
@@ -566,31 +582,31 @@ const DAYS = [
     {t:"早餐後", title:"飯店大浴場泡湯", led:false, note:"英迪格的大浴場，泡完湯、整理好行李，10:50 前 check-out。", art:"onsen"},
     {t:"10:50", title:"英迪格 check-out", note:"退房，行李帶到大廳等接駁車。", m:"bag"},
     {t:"11:00", sh:"from", title:"英迪格酒店接駁車 → 輕井澤站", note:"約 5 分鐘到南口。這趟搭 11:00 班，前後還有 10:00、12:00 班。", m:"bus"},
-    {t:"11:15", title:"北陸新幹線回東京", note:"約 1 小時 10 分。11:05 左右到站，下面三班任選；建議先劃位，出發前查班次。可以先在車站買點心、食物，帶上新幹線吃。", m:"train", wx:"tk", trains:{from:"輕井澤", to:"東京", list:[["はくたか558號","11:17","12:20"],["あさま614號","12:00","13:12"],["あさま616號","13:00","14:12"]]}},
+    {t:"11:15", title:"北陸新幹線回東京", note:"約 1 小時 10 分。11:05 左右到站，下面三班任選；建議先劃位，出發前查班次。可以先在車站買點心、食物，帶上新幹線吃。", m:"train", wx:"chiyoda", trains:{from:"輕井澤", to:"東京", list:[["はくたか558號","11:17","12:20"],["あさま614號","12:00","13:12"],["あさま616號","13:00","14:12"]]}},
     {t:"下午", title:"東京車站", led:"東京車站 伴手禮、晚餐", note:"站內商店街購物、買伴手禮，晚餐也在這裡解決。", art:"tokyostation", spot:true, shop:["tokyoSweets","tokyo"], eat:"tokyo15"},
     {t:"接著", title:"KITTE 丸之內", opt:"選配", led:"KITTE 丸之內 購物", note:"東京車站丸之內南口對面，步行約 1 分鐘（暫供參考，以 Google 地圖為準）。商場 11:00–20:00、餐廳咖啡廳 11:00–22:00（部分店家不同）。屋頂庭園可以眺望東京車站丸之內站舍。", art:"kitte", href:"https://maps.app.goo.gl/J2B8EBisZQcD2SfHA", link:{href:"https://marunouchi.jp-kitte.jp/", label:"KITTE 官網"}},
     {t:"晚上", title:"丸之內點燈", opt:"選配", led:"丸之內點燈（散步）", note:"丸之內仲通り約 1.2 公里的街路樹被點成香檳金色，從 KITTE 走過去散步看夜景。丸之內イルミネーション 2026 期間 2026/11/12–2027/2/14，仲通り 16:00–23:00，12 月延長到 24:00（暫供參考，以官網為準）。免費參觀。", art:"marunouchilight", link:{href:"https://www.marunouchi.com/lp/brightholiday2026/", label:"丸之內點燈 官網"}},
-    {t:"晚上", title:"回 TOSEI", note:"取回寄放行李、重新 check-in", m:"bed"}
+    {t:"晚上", title:"回 TOSEI", wx:"tk", note:"取回寄放行李、重新 check-in", m:"bed"}
    ]},
   {id:"d4", date:"16", wd:"三", title:"明治神宮 → 代官山 → 中目黑", sub:"大邱組 東京車站・澀谷／三口組 明治神宮・代官山；晚上中目黑會合", art:"d_split", seal:"b", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"18:00 兩組在中目黑「熊の焼鳥」會合吃晚餐（已訂位）",
    groups:{
     A:{name:"東京車站 → 澀谷", items:[
       {t:"上午", title:"上午自由活動", note:"行程待定。", m:"walk"},
       {t:"11:30", title:"前往東京車站", note:"從飯店過去不遠，出發前用 Google 地圖查路線。", m:"train"},
-      {t:"12:00", title:"與日文老師午餐有約", led:false, note:"在東京車站一帶，下面是推薦的午餐地點。", art:"tokyostation", eat:"lunch16"},
+      {t:"12:00", title:"與日文老師午餐有約", wx:"chiyoda", led:false, note:"在東京車站一帶，下面是推薦的午餐地點。", art:"tokyostation", eat:"lunch16"},
       {t:"13:30", title:"JR 山手線到澀谷", note:"東京車站到澀谷約 25 分鐘", m:"train"},
-      {t:"14:00", title:"Coffee & Cake SHU Premium Shibuya-Ekimae", note:"下午茶休息一下。", art:"cake", spot:true},
+      {t:"14:00", title:"Coffee & Cake SHU Premium Shibuya-Ekimae", wx:"shibuya", note:"下午茶休息一下。", art:"cake", spot:true},
       {t:"接著", title:"Tower Records 澀谷店", note:"澀谷站八公口步行約 5 分鐘。營業約 11:00–22:00。", art:"records", spot:true},
       {t:"接著", title:"澀谷街頭逛街", led:"澀谷街頭逛街", note:"在澀谷站周邊邊走邊逛，順路逛包包店（營業時間暫供參考，以 Google 地圖為準）。", art:"shibuyastroll", shop:"shibuyaShop"},
-      {t:"17:30", title:"東急東橫線 澀谷 → 中目黑", note:"一站就到（班次暫供參考，出發前用 Google 地圖查）。", m:"train"}
+      {t:"17:30", title:"東急東橫線 澀谷 → 中目黑", wx:"meguro", note:"一站就到（班次暫供參考，出發前用 Google 地圖查）。", m:"train"}
     ]},
     B:{name:"明治神宮 → 代官山", items:[
       {t:"08:30", title:"出發 → 原宿", note:"", m:"train"},
-      {t:"09:15", title:"明治神宮", note:"12 月開門 6:40、16:00 關門；御朱印、御守 9:00 起。", art:"torii", spot:true},
+      {t:"09:15", title:"明治神宮", wx:"shibuya", note:"12 月開門 6:40、16:00 關門；御朱印、御守 9:00 起。", art:"torii", spot:true},
       {t:"11:00", title:"前往代官山", note:"原宿站搭 JR 山手線到澀谷，轉東急東橫線到代官山（出發前用 Google 地圖查班次）。", m:"train"},
       {t:"11:30", title:"代官山午餐", note:"直接在代官山吃午餐。", m:"bowl", eat:"daikanyama16"},
       {t:"13:00", title:"代官山逛街、下午茶", note:"午後在代官山一帶逛街，走累了找間咖啡店喝下午茶。", m:"walk"},
-      {t:"16:30", title:"星巴克臻選® 東京烘焙工坊", note:"在中目黑，營業 7:00–22:00；中目黑站步行約 14 分鐘。逛完代官山過來，喝杯咖啡再去吃晚餐。", art:"roastery", spot:true, link:{href:"https://www.starbucks.co.jp/reserve/roastery/", label:"星巴克臻選® 東京烘焙工坊 官網"}}
+      {t:"16:30", title:"星巴克臻選® 東京烘焙工坊", wx:"meguro", note:"在中目黑，營業 7:00–22:00；中目黑站步行約 14 分鐘。逛完代官山過來，喝杯咖啡再去吃晚餐。", art:"roastery", spot:true, link:{href:"https://www.starbucks.co.jp/reserve/roastery/", label:"星巴克臻選® 東京烘焙工坊 官網"}}
     ]}
    },
    post:[
@@ -600,7 +616,7 @@ const DAYS = [
    gnames:{A:"邱博組", B:"悠閒組"}, gicons:{A:"cap", B:"cup"},
    groups:{
     A:{name:"東京大學 → 麻布台", items:[
-      {t:"09:30", title:"東京大學本鄉校區", led:false, note:"搭地鐵到本鄉三丁目或東大前。看赤門、安田講堂、三四郎池。", art:"todai", spot:true},
+      {t:"09:30", title:"東京大學本鄉校區", wx:"bunkyo", led:false, note:"搭地鐵到本鄉三丁目或東大前。看赤門、安田講堂、三四郎池。", art:"todai", spot:true},
       {t:"12:00", title:"午餐（自行解決）", note:"本鄉一帶。", m:"bowl"},
       {t:"14:30", title:"南北線 東大前 → 六本木一丁目", note:"直達不用換車；六本木一丁目站步行約 4 分鐘到麻布台Hills（班次暫供參考，出發前用 Google 地圖查）。", m:"train"}
     ]},
@@ -611,7 +627,7 @@ const DAYS = [
     ]}
    },
    post:[
-    {t:"15:00", title:"teamLab Borderless", led:{n:"teamLab Borderless 門票", d:"成人 3,800 日圓起，指定時段票"}, note:"兩組在這裡會合。麻布台Hills，10:00–21:00，最後入場 20:00；門票已買好（15:00 入場）。", art:"teamlab", spot:true, link:{href:"https://www.teamlab.art/e/borderless-azabudai/", label:"teamLab Borderless 官網"}},
+    {t:"15:00", title:"teamLab Borderless", wx:"minato", led:{n:"teamLab Borderless 門票", d:"成人 3,800 日圓起，指定時段票"}, note:"兩組在這裡會合。麻布台Hills，10:00–21:00，最後入場 20:00；門票已買好（15:00 入場）。", art:"teamlab", spot:true, link:{href:"https://www.teamlab.art/e/borderless-azabudai/", label:"teamLab Borderless 官網"}},
     {t:"傍晚", title:"東京鐵塔", led:{n:"東京鐵塔 展望台"}, note:"從麻布台Hills 步行約 15 分鐘（暫供參考，以 Google 地圖為準）。營業 9:00–23:00（暫供參考），傍晚上展望台看夕陽和夜景。", art:"tokyotower", spot:true},
     {t:"晚上", title:"東京聖誕市集 in 芝公園", led:{n:"芝公園聖誕市集 入場＋晚餐", d:"12/17 平日大人 1,000 日圓、小學生 500 日圓"}, note:"晚餐就在聖誕市集吃：熱紅酒、德國香腸、大顆椒鹽卷餅。以東京鐵塔為背景，中間是約 14 公尺高的聖誕金字塔。2026 年 12/4–12/25，11:00–22:00（最後入場 21:00、最後點餐 21:30）；12/17 是平日，大人入場 1,000 日圓、小學生 500 日圓，未上學的小孩免費。會場在都立芝公園 4 號地（御成門站前廣場），從東京鐵塔步行約 10 分鐘（步行時間暫供參考）。", art:"xmasmarket", spot:true, link:{href:"https://tokyochristmas.net/", label:"聖誕市集官網"}}
    ]},
@@ -627,7 +643,7 @@ const DAYS = [
    items:[
     {t:"09:30", title:"飯店 check-out", note:"", m:"bag"},
     {t:"09:30", title:"機場接送（專車）→ 成田第 2 航廈", note:"已預約。10 人座、中文司機。Google 地圖模擬 12/19（六）09:30 出發：車程約 50 分–1 小時 15 分，約 10:45 前後抵達。", m:"car", dir:"https://www.google.com/maps/dir/35.6639906,139.7716542/%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB/data=!4m6!4m5!2m3!6e0!7e2!8j1797672600!3e0", ql:"飯店到機場的車程", led:{d:"10 人座、中文司機，約 22,000 日圓／趟"}},
-    {t:"10:45", title:"抵達成田第 2 航廈、報到", note:"車程順利的話 10:45 前後抵達；建議起飛前 2 小時到。", m:"plane"},
+    {t:"10:45", title:"抵達成田第 2 航廈、報到", wx:"nrt", note:"車程順利的話 10:45 前後抵達；建議起飛前 2 小時到。", m:"plane"},
     {t:"14:25", title:"JX315 成田第 2 航廈起飛", note:"", m:"plane"},
     {t:"17:55", title:"抵達台中", note:"辛苦了！", m:"home"}
    ]}
@@ -811,7 +827,7 @@ function chipsFor(dir, ref){
 let CUR_DAY_OBJ = null;
 /* ---- Google Maps: every place in the trip opens a Maps search ---- */
 const MAPQ = {
-  "抵達成田第 2 航廈":"成田国際空港 第2ターミナル", "京成 Access 特急 → 東銀座":"東銀座駅", "TOSEI酒店 check-in":"TOSEIホテル ココネ築地銀座", "散步、晚餐":"銀座", "銀座 伊東屋 本店":"銀座 伊東屋 本店",
+  "抵達成田第 2 航廈":"成田国際空港 第2ターミナル", "TYO NRT 機場巴士 → 銀座駅":"銀座駅", "步行 → TOSEI酒店":"TOSEIホテル ココネ築地銀座", "TOSEI酒店 check-in":"TOSEIホテル ココネ築地銀座", "散步、晚餐":"銀座", "銀座 伊東屋 本店":"銀座 伊東屋 本店",
   "東京車站":"東京駅 丸の内駅舎", "北陸新幹線 → 輕井澤":"軽井沢駅", "巴士到「舊輕井澤」":"旧軽井沢 バス停", "APPLE PIE lab 軽井沢":"APPLE PIE lab 軽井沢",
   "舊輕井澤銀座通散步":"旧軽井沢銀座通り", "BOULANGERIE ASANOYA":"ブランジェ浅野屋 軽井沢旧道本店", "前往星野區":"軽井沢星野エリア", "石之教會 內村鑑三記念堂":"石の教会 内村鑑三記念堂",
   "輕井澤高原教會":"軽井沢高原教会", "榆樹街小鎮（Harunire Terrace）":"ハルニレテラス", "留下來看高原教會聖誕燭光夜":"軽井沢高原教会", "回輕井澤站":"軽井沢駅", "計程車 → 舊輕井澤銀座通":"旧軽井沢銀座通り", "計程車回輕井澤站、取行李":"軽井沢駅", "計程車 → 榆樹街小鎮":"ハルニレテラス", "榆樹街小鎮晚餐":"ハルニレテラス", "計程車回英迪格酒店":"ホテルインディゴ軽井沢", "英迪格早餐":"ホテルインディゴ軽井沢", "寄放行李、租自行車":"白ネコサイクル 軽井沢", "還自行車、取行李":"白ネコサイクル 軽井沢", "車站一帶逛街":"軽井沢・プリンスショッピングプラザ", "回品川站 → JR 到東京車站":"東京駅", "與日文老師午餐有約":"東京駅", "丸之內點燈":"丸の内仲通り", "HANDS GINZA 購買介護用具":"HANDS 銀座店", "計程車 → HANDS GINZA":"HANDS 銀座店", "逛街散步購物":"銀座", "noix de beurre 銀座三越店":"ノワ・ドゥ・ブール 銀座三越店", "ASICS Walking 銀座インズ店":"アシックスウォーキング 銀座インズ", "森之教堂（森のチャペル 軽井沢礼拝堂）":"森のチャペル 軽井沢礼拝堂", "回輕井澤站 → 星野區":"軽井沢星野エリア", "行李寄放車站，走到美術館":"軽井沢駅", "輕井澤新藝術博物館":"Karuizawa New Art Museum", "車站一帶午餐、逛街":"軽井沢・プリンスショッピングプラザ",
@@ -868,11 +884,11 @@ const SHOP = {
     {k:"蛋塔", n:"喫茶店に恋して。東京駅グランスタ店", w:"東京車站 Gransta", h:"", href:"https://maps.app.goo.gl/wBWyWRJhEDMMoqRc7"}],
     note:""},
   tokyo: {sub:"東京車站・八重洲地下街", stores:[
-    {k:"生活雜物", n:"3COINS 八重洲地下街店", w:"東京車站步行 1 分", h:"10:00–21:00", q:"3COINS 八重洲地下街", x:{href:"https://www.palcloset.jp/display/item/2221-PAL01-1-00/?cl=19&b=3coins&ss=", label:"必買！輕薄保溫便當袋"}},
+    {k:"生活雜物", n:"3COINS 八重洲地下街店", w:"東京車站步行 1 分", h:"10:00–21:00", q:"3COINS 八重洲地下街", buy:"輕薄保溫便當袋、行李固定帶、夾式電風扇、手機保護貼、充電線捲線盒、線材收納包"},
     {k:"服飾", n:"UNIQLO 東京站八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:30", q:"ユニクロ 東京駅八重洲地下街店"},
-    {k:"生活雜物", n:"Standard Products 八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:00", q:"Standard Products 八重洲地下街"},
+    {k:"生活雜物", n:"Standard Products 八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:00", q:"Standard Products 八重洲地下街", buy:"軟尼龍衣物袋"},
     {k:"生活雜物", n:"THREEPPY", w:"東京車站八重洲側", h:"", href:"https://maps.app.goo.gl/aQwuedVwVF28Bqr97"},
-    {k:"生活雜物", n:"MUJI to GO KITTE 丸之內店", w:"丸之內南口步行 4 分", h:"11:00–20:00", q:"MUJI to GO KITTE丸の内"},
+    {k:"生活雜物", n:"MUJI to GO KITTE 丸之內店", w:"丸之內南口步行 4 分", h:"11:00–20:00", q:"MUJI to GO KITTE丸の内", buy:"插座感應燈（LEDセンサーライト #61734606）、化妝包（撥水再生ナイロンコンパクトポーチ #23247276）"},
     {k:"包包", n:"ACE Bags & Luggage Marunouchi Oazo Store", w:"丸之內 OAZO 1F（千代田區丸之內 1-6-4）", h:"10:00–21:00", href:"https://maps.app.goo.gl/71DsL33wwjyLUYAFA"},
     {k:"包包", n:"SAC’S BAR TOKYOEKI", w:"東京駅一番街 B1（千代田區丸之內 1-9-1）", h:"10:00–20:30", href:"https://maps.app.goo.gl/cZG6JKcy1e2SbNHcA"}],
     note:""},
@@ -928,7 +944,7 @@ function eatHTML(key){
 let NEAR_UID = 0;
 function listHTML(title, sub, rows, note, iconName){
   const id = "near-" + (++NEAR_UID);
-  const li = rows.map(s=>`<li><div class="nr-tx"><strong>${esc(s.n)}</strong>${s.x?`<a class="nr-x" href="${s.x.href}" target="_blank" rel="noopener" aria-label="${esc(s.x.label)}（另開新視窗）">${ico("ext")}${esc(s.x.label)}</a>`:""}<span>${[].concat(s.k).map(k=>`<b class="nr-k" data-k="${esc(k)}">${esc(k)}</b>`).join("")}${esc(s.w)}${s.h?"・"+esc(s.h):""}</span></div>
+  const li = rows.map(s=>`<li><div class="nr-tx"><strong>${esc(s.n)}</strong>${s.x?`<a class="nr-x" href="${s.x.href}" target="_blank" rel="noopener" aria-label="${esc(s.x.label)}（另開新視窗）">${ico("ext")}${esc(s.x.label)}</a>`:""}<span>${[].concat(s.k).map(k=>`<b class="nr-k" data-k="${esc(k)}">${esc(k)}</b>`).join("")}${esc(s.w)}${s.h?"・"+esc(s.h):""}</span>${s.buy?`<p class="nr-buy">待買：${esc(s.buy)}</p>`:""}</div>
     <a class="nr-map" href="${s.href || mapUrl(s.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(s.n)}（另開新視窗）">${ico("map")}<span>地圖</span></a></li>`).join("");
   return `<div class="near" data-open="false"><button type="button" class="near-hd" aria-expanded="false" aria-controls="${id}">${ico(iconName)}<span>${title}<small>${esc(sub)}</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="near-body" id="${id}"><div><ul>${li}</ul>${note?`<p class="foot">${esc(note)}</p>`:""}</div></div></div>`;
@@ -944,8 +960,14 @@ function shopHTML(key){
 
 /* ---------- weather (Open-Meteo, browser fetch; link to tenki.jp) ---------- */
 const WX_LOC = {
-  tk:{n:"東京（中央區）", lat:35.666, lon:139.771, tenki:"https://tenki.jp/forecast/3/16/4410/13102/10days.html"},
-  kz:{n:"輕井澤", lat:36.343, lon:138.635, tenki:"https://tenki.jp/forecast/3/23/4820/20321/10days.html"}
+  nrt:{n:"成田機場（千葉縣）", s:"成田機場", lat:35.772, lon:140.386, tenki:"https://tenki.jp/forecast/3/15/4510/12211/10days.html"},
+  tk:{n:"東京都中央區", s:"中央區", lat:35.666, lon:139.771, tenki:"https://tenki.jp/forecast/3/16/4410/13102/10days.html"},
+  chiyoda:{n:"東京都千代田區", s:"千代田區", lat:35.681, lon:139.767, tenki:"https://tenki.jp/forecast/3/16/4410/13101/10days.html"},
+  minato:{n:"東京都港區", s:"港區", lat:35.659, lon:139.745, tenki:"https://tenki.jp/forecast/3/16/4410/13103/10days.html"},
+  bunkyo:{n:"東京都文京區", s:"文京區", lat:35.708, lon:139.752, tenki:"https://tenki.jp/forecast/3/16/4410/13105/10days.html"},
+  meguro:{n:"東京都目黑區", s:"目黑區", lat:35.633, lon:139.716, tenki:"https://tenki.jp/forecast/3/16/4410/13110/10days.html"},
+  shibuya:{n:"東京都澀谷區", s:"澀谷區", lat:35.659, lon:139.703, tenki:"https://tenki.jp/forecast/3/16/4410/13113/10days.html"},
+  kz:{n:"輕井澤", s:"輕井澤", lat:36.343, lon:138.635, tenki:"https://tenki.jp/forecast/3/23/4820/20321/10days.html"}
 };
 const WX_SVG = {
   sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
@@ -954,6 +976,7 @@ const WX_SVG = {
   fog:'<path d="M6.5 13.5a5.3 5.3 0 0 1 10.3-1.2 3.4 3.4 0 0 1 1.6 1.2"/><path d="M4 16.5h16M6 19.5h12"/>',
   rain:'<path d="M7 14.5h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 7 14.5z"/><path d="M8.5 17.5l-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/>',
   snow:'<path d="M7 14h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 7 14z"/><path d="M8 17.5h.01M12 19.5h.01M16 17.5h.01M10 21h.01M14 21.5h.01" stroke-width="2.8"/>',
+  drop:'<path d="M12 3.5c3 3.8 5 6.4 5 9a5 5 0 0 1-10 0c0-2.6 2-5.2 5-9z"/>',
   storm:'<path d="M7 14h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 7 14z"/><path d="M12.5 15.5l-2 3.2h3l-2 3.3"/>'
 };
 function wxCode(c){
@@ -971,43 +994,81 @@ function wxCode(c){
   return ["—","cloud"];
 }
 let WX = store.get("wx", null);
-if(WX && WX.v!==2) WX = null; /* 舊版快取一律作廢，開頁時重新抓最新預報 */
-function wxInner(reg, date){
-  const L = WX_LOC[reg], day = WX && WX[reg] && WX[reg][date];
-  const link = `<a href="${L.tenki}" target="_blank" rel="noopener" aria-label="在 tenki.jp 看${L.n}的 10 天預報（另開新視窗）">tenki.jp${ico("ext")}</a>`;
-  if(!day){
-    const msg = !WX ? "天氣讀取中…" : (WX.err && !WX[reg]) ? "目前讀不到天氣資料，連上網路後重新整理" : "預報尚未發布（約前 16 天開始有資料）";
-    return `<span class="wx-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${WX_SVG.cloud}</svg></span><div class="wx-tx"><span class="wx-loc">${esc(L.n)}天氣</span><span class="wx-msg">${msg}</span><span class="wx-src">${link}</span></div>`;
-  }
-  const [txt, ic] = wxCode(day.c);
-  const t = (day.hi!=null) ? `${Math.round(day.hi)}℃／${Math.round(day.lo)}℃` : "—";
-  const h = (day.h!=null) ? `${Math.round(day.h)}%` : "—";
-  const upd = WX.at ? new Date(WX.at) : null;
-  const ut = upd ? `${upd.getMonth()+1}/${upd.getDate()} ${String(upd.getHours()).padStart(2,"0")}:${String(upd.getMinutes()).padStart(2,"0")} 更新` : "";
-  return `<span class="wx-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${WX_SVG[ic]}</svg></span><div class="wx-tx"><span class="wx-loc">${esc(L.n)}天氣</span><span class="wx-main"><b>${txt}</b><span>${t}</span><span>濕度 ${h}</span>${day.p!=null?`<span>降雨 ${Math.round(day.p)}%</span>`:""}</span><span class="wx-src">${ut?ut+"・":""}資料 Open-Meteo・詳細看 ${link}</span></div>`;
+if(WX && WX.v!==3) WX = null; /* 舊版快取一律作廢，開頁時重新抓最新預報 */
+const wxDay = (reg, date) => WX && WX[reg] && WX[reg][date];
+const wxTemp = day => (day && day.hi!=null) ? `${Math.round(day.hi)}°/${Math.round(day.lo)}°` : "—";
+const wxRain = day => (day && day.p!=null) ? `${Math.round(day.p)}%` : "—";
+function wxMsg(reg){
+  return !WX ? "天氣讀取中" : (WX.err && !WX[reg]) ? "目前讀不到天氣資料" : "預報尚未發布";
 }
-const wxHTML = (reg, d) => reg ? `<div class="wx" data-wx-reg="${reg}" data-wx-date="2026-12-${d.date}" role="group" aria-label="${WX_LOC[reg].n} 12/${d.date} 天氣預報">${wxInner(reg, "2026-12-"+d.date)}</div>` : "";
+function wxLabel(reg, date){
+  const L = WX_LOC[reg], day = wxDay(reg, date), md = "12/" + date.slice(-2).replace(/^0/,"");
+  if(!day) return `${L.n} ${md} 天氣：${wxMsg(reg)}`;
+  return `${L.n} ${md} 天氣：${wxCode(day.c)[0]}，最高 ${Math.round(day.hi)} 度、最低 ${Math.round(day.lo)} 度${day.p!=null?"，降雨機率 "+Math.round(day.p)+"%":""}`;
+}
+const wxIc = (reg, date) => { const day = wxDay(reg, date); return `<svg class="tw-ic" viewBox="0 0 24 24" aria-hidden="true">${WX_SVG[day ? wxCode(day.c)[1] : "cloud"]}</svg>`; };
+const wxDrop = `<svg viewBox="0 0 24 24" aria-hidden="true">${WX_SVG.drop}</svg>`;
+function wxTw(reg, date){
+  const day = wxDay(reg, date);
+  return `${wxIc(reg, date)}<span>${wxTemp(day)}</span><span class="tw-r">${wxDrop}${wxRain(day)}</span>`;
+}
+function wxCell(reg, date, t){
+  const day = wxDay(reg, date);
+  return `<span class="wxc-n">${esc(WX_LOC[reg].s)}</span><span class="wxc-m">${wxIc(reg, date)}${wxTemp(day)}</span><span class="wxc-r">${wxDrop}${wxRain(day)}・${esc(t)}</span>`;
+}
+function wxNote(regs, date){
+  if(!WX) return "天氣讀取中…";
+  if(WX.err && regs.every(r=>!WX[r])) return "目前讀不到天氣資料，連上網路後重新整理。";
+  const miss = regs.some(r=>!wxDay(r, date)), upd = WX.at ? new Date(WX.at) : null;
+  const ut = upd ? `${upd.getMonth()+1}/${upd.getDate()} ${String(upd.getHours()).padStart(2,"0")}:${String(upd.getMinutes()).padStart(2,"0")} 更新` : "";
+  const links = regs.map(r=>`<a href="${WX_LOC[r].tenki}" target="_blank" rel="noopener" aria-label="在 tenki.jp 看${WX_LOC[r].n}的 10 天預報（另開新視窗）">${WX_LOC[r].s}</a>`).join("、");
+  return (miss ? "預報尚未發布（約前 16 天開始有資料）。" : `資料 Open-Meteo${ut?"・"+ut:""}。`) + ` tenki.jp 詳細預報：${links}${ico("ext")}`;
+}
+function wxStrip(list, d){
+  if(!list.length) return "";
+  const date = "2026-12-" + d.date, regs = [...new Set(list.map(o=>o.reg))];
+  const cells = list.map(o=>`<button type="button" class="wxc" data-jump="${o.id}" data-wx-reg="${o.reg}" data-wx-date="${date}" data-wx-t="${esc(o.t)}" aria-label="跳到 ${esc(o.t)} ${WX_LOC[o.reg].n} 的行程。${wxLabel(o.reg, date)}">${wxCell(o.reg, date, o.t)}</button>`).join("");
+  return `<div class="wxs" role="group" aria-label="當天經過的區與天氣"><p class="wxs-h">天氣・點區域跳到該段行程</p><div class="wxs-row">${cells}</div><p class="wxs-note" data-wx-note="${regs.join(",")}" data-wx-date="${date}">${wxNote(regs, date)}</p></div>`;
+}
 function wxRefresh(){
-  document.querySelectorAll(".wx[data-wx-reg]").forEach(el=>{ el.innerHTML = wxInner(el.dataset.wxReg, el.dataset.wxDate); });
+  document.querySelectorAll(".tw[data-wx-reg]").forEach(el=>{ el.innerHTML = wxTw(el.dataset.wxReg, el.dataset.wxDate); el.setAttribute("aria-label", wxLabel(el.dataset.wxReg, el.dataset.wxDate)); });
+  document.querySelectorAll(".wxc[data-wx-reg]").forEach(el=>{ el.innerHTML = wxCell(el.dataset.wxReg, el.dataset.wxDate, el.dataset.wxT); });
+  document.querySelectorAll(".wxs-note[data-wx-note]").forEach(el=>{ el.innerHTML = wxNote(el.dataset.wxNote.split(","), el.dataset.wxDate); });
+}
+function wxJump(id){
+  const el = document.getElementById(id); if(!el) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
+  el.focus({preventScroll:true});
+  el.classList.add("wx-hit"); setTimeout(()=>el.classList.remove("wx-hit"), 1600);
 }
 async function wxFetch(){
   if(WX && WX.at && Date.now()-WX.at < 30*60*1000) return;
-  const out = {at: Date.now(), v:2};
+  const out = {at: Date.now(), v:3};
   try{
-    for(const reg of Object.keys(WX_LOC)){
-      const L = WX_LOC[reg];
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
-      const r = await fetch(url); if(!r.ok) throw new Error(r.status);
-      const j = await r.json(), D = j.daily || {}, m = {};
+    const regs = Object.keys(WX_LOC);
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${regs.map(k=>WX_LOC[k].lat).join(",")}&longitude=${regs.map(k=>WX_LOC[k].lon).join(",")}&daily=weather_code,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
+    const r = await fetch(url); if(!r.ok) throw new Error(r.status);
+    const j = await r.json(), arr = Array.isArray(j) ? j : [j];
+    regs.forEach((reg, n)=>{
+      const D = (arr[n] && arr[n].daily) || {}, m = {};
       (D.time||[]).forEach((t,i)=>{ m[t] = {c:D.weather_code?.[i], hi:D.temperature_2m_max?.[i], lo:D.temperature_2m_min?.[i], h:D.relative_humidity_2m_mean?.[i], p:D.precipitation_probability_max?.[i]}; });
       out[reg] = m;
-    }
+    });
     WX = out; store.set("wx", out);
   }catch(e){ if(!WX || !WX.at) WX = {at:0, err:1}; }
   wxRefresh();
 }
+let WX_SEQ = 0, WX_CTX = [];
+const withCtx = (arr, fn) => { WX_CTX = arr; try { return fn(); } finally { WX_CTX = []; } };
 function itemHTML(it, grp, wxReg){
-  const wxB = wxHTML(it.wx || wxReg, CUR_DAY_OBJ);
+  const wr = it.wx || wxReg;
+  let tmH = esc(it.t), idAttr = "";
+  if(wr && WX_LOC[wr] && !it.sh && !it.alt){
+    const id = "wx-" + (++WX_SEQ), date = "2026-12-" + CUR_DAY_OBJ.date;
+    WX_CTX.push({id, reg:wr, t:it.t}); idAttr = ` id="${id}" tabindex="-1"`;
+    tmH = `<span class="tm-t">${esc(it.t)}</span><div class="tw" data-wx-reg="${wr}" data-wx-date="${date}" role="group" aria-label="${wxLabel(wr, date)}">${wxTw(wr, date)}</div>`;
+  }
   if(it.sh){
     const ref = refMin(CUR_DAY_OBJ, it), up = SHUTTLE[it.sh].filter(t=>ref==null||toMin(t)>=ref);
     const sum = up.length ? `下一班 ${up[0]}${up[1]?"・之後 "+up.slice(1,3).join("、"):""}` : "今天已無班次";
@@ -1032,12 +1093,12 @@ function itemHTML(it, grp, wxReg){
   if(it.m){
     const lk = it.href ? `<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>` : it.dir ? `<a class="go-map" href="${it.dir}" target="_blank" rel="noopener" aria-label="Google 地圖車程：${esc(it.ql||it.title)}（另開新視窗）">${ico("map")}Google 地圖車程${ico("ext")}</a>` : (q?mapLink(q,it.title):"");
     const tr = it.trains ? `<div class="trains"><p class="trains-h">12/${CUR_DAY_OBJ.date} 參考班次・${esc(it.trains.from)} → ${esc(it.trains.to)}</p><ul>${it.trains.list.map(([n,a,b])=>`<li><span lang="ja">${esc(n)}</span><b>${a} → ${b}</b></li>`).join("")}</ul><p class="trains-f">JR 東日本時刻表，暫供參考</p></div>` : "";
-    inner = `<div class="mv">${wxB}<div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${tr}${lk}</div></div>${it.shop?[].concat(it.shop).map(shopHTML).join(""):""}${it.eat?eatHTML(it.eat):""}</div>`;
+    inner = `<div class="mv"><div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${tr}${lk}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div></div>${it.shop?[].concat(it.shop).map(shopHTML).join(""):""}${it.eat?eatHTML(it.eat):""}</div>`;
   } else {
     const tags = (it.tags||[]).map(([t,k])=>tagH(t,k)).join("") + (it.opt?tagH(it.opt,"opt"):"") + (it.group?tagH(GNAME[it.group], it.group.toLowerCase()):"");
-    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx">${wxB}<h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?[].concat(it.shop).map(shopHTML).join(""):""}${it.eat?eatHTML(it.eat):""}${it.near?nearHTML(it.near):""}</article>`;
+    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx"><h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?[].concat(it.shop).map(shopHTML).join(""):""}${it.eat?eatHTML(it.eat):""}${it.near?nearHTML(it.near):""}</article>`;
   }
-  return `<div class="tl ${cls}"><div class="tm">${esc(it.t)}</div><div class="rail"></div><div>${inner}</div></div>`;
+  return `<div class="tl ${cls}"${idAttr}><div class="tm">${tmH}</div><div class="rail"></div><div>${inner}</div></div>`;
 }
 function extraHTML(x){
   return `<div class="extra"><div class="extra-hd">${tagH(x.tag,"opt")}<strong>${esc(x.title)}</strong></div><p>${esc(x.note)}</p>${x.link?`<a class="go-map" href="${x.link.href}" target="_blank" rel="noopener" aria-label="${esc(x.link.label)}（另開新視窗）">${ico("ext")}${esc(x.link.label)}</a>`:""}</div>`;
@@ -1106,7 +1167,7 @@ function renderHome(){
 }
 
 function renderTrip(){
-  const d = DAYS.find(x=>x.id===curDay), idx = DAYS.indexOf(d); CUR_DAY_OBJ = d;
+  const d = DAYS.find(x=>x.id===curDay), idx = DAYS.indexOf(d); CUR_DAY_OBJ = d; WX_SEQ = 0;
   const dReg = d.wx || "tk";
   const chips = `<button type="button" class="chip today" data-today="1">${ico("cal")}今天</button>` +
     DAYS.map(x=>`<button type="button" class="chip" data-day="${x.id}" aria-pressed="${x.id===curDay}">12/${x.date}<small>${x.wd}</small></button>`).join("");
@@ -1119,13 +1180,17 @@ function renderTrip(){
       ${d.tips?`<div class="card"><h2>${ico("note")}小提醒</h2>${d.tips.map(t=>`<p style="font-size:14.5px">・${esc(t)}</p>`).join("")}</div>`:""}
       ${d.stay?stayCard(d):""}
     </aside>`;
+  let strip = "";
   if(d.groups){
-    const col = g => `<div class="gcol" data-g="${g}"><h2>${gBadge(g, d)}<span><span class="gname">${gName(d, g)}</span>${esc(d.groups[g].name)}</span></h2>
-      ${d.groups[g].note?`<p class="gnote">${esc(d.groups[g].note)}</p>`:""}${d.groups[g].items.map((it,i)=>itemHTML(it,g,(i===0&&!(d.pre&&d.pre.length))?dReg:null)).join("")}</div>`;
+    const preCtx = [], preHTML = (d.pre||[]).map((it,i)=>withCtx(preCtx, ()=>itemHTML(it,null,i===0?dReg:null))).join("");
+    const col = g => { const ctx = [];
+      const items = d.groups[g].items.map((it,i)=>withCtx(ctx, ()=>itemHTML(it,g,(i===0&&!(d.pre&&d.pre.length))?dReg:null))).join("");
+      return `<div class="gcol" data-g="${g}"><h2>${gBadge(g, d)}<span><span class="gname">${gName(d, g)}</span>${esc(d.groups[g].name)}</span></h2>
+      ${d.groups[g].note?`<p class="gnote">${esc(d.groups[g].note)}</p>`:""}${wxStrip(preCtx.concat(ctx), d)}${items}</div>`; };
     const seg = `<div class="seg" role="group" aria-label="切換組別">${["A","B"].map(g=>`<button type="button" data-g="${g}" aria-pressed="${curGroup===g}">${gIcon(d, g)}<span class="sg-t">${gName(d, g)}<small>${esc(d.groups[g].name)}</small></span></button>`).join("")}</div>`;
     const groups = `<div class="groups" data-show="${curGroup}">${col("A")}${col("B")}</div>`;
     if(d.pre || d.post){
-      main = `<div class="daymain"><div class="timeline flow">${(d.pre||[]).map((it,i)=>itemHTML(it,null,i===0?dReg:null)).join("")}
+      main = `<div class="daymain"><div class="timeline flow">${preHTML}
         <section class="split" aria-labelledby="split-h"><h2 class="flow-hd" id="split-h">${ico("shuffle")}兩組分開行動</h2>${seg}${groups}</section>
         ${d.post?`<h2 class="flow-hd">${ico("shuffle")}兩組會合</h2>${d.post.map(it=>itemHTML(it)).join("")}`:""}</div>${fullSide}</div>`;
     } else {
@@ -1133,7 +1198,9 @@ function renderTrip(){
       <div class="daymain">${groups}${d.stay?`<aside class="side">${stayCard(d)}</aside>`:""}</div>`;
     }
   } else {
-    main = `<div class="daymain"><div class="timeline">${d.items.map((it,i)=>itemHTML(it,null,i===0?dReg:null)).join("")}</div>${fullSide}</div>`;
+    const ctx = [], items = d.items.map((it,i)=>withCtx(ctx, ()=>itemHTML(it,null,i===0?dReg:null))).join("");
+    strip = wxStrip(ctx, d);
+    main = `${strip}<div class="daymain"><div class="timeline">${items}</div>${fullSide}</div>`;
   }
   document.getElementById("view-trip").innerHTML = `
     <div class="chips" role="group" aria-label="選擇日期">${chips}</div>
@@ -1545,6 +1612,8 @@ function route(){
 window.addEventListener("hashchange", route);
 
 document.addEventListener("click", e=>{
+  const wj=e.target.closest("[data-jump]");
+  if(wj){ wxJump(wj.dataset.jump); return; }
   const go=e.target.closest("[data-goday]");
   if(go){ curDay=go.dataset.goday; store.set("day",curDay); if(location.hash==="#trip") route(); else location.hash="trip"; return; }
   const td=e.target.closest("[data-today]");
