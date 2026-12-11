@@ -65,6 +65,7 @@ ICON = {
  "cal": '<rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path>',
  "pin": '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"></path><path d="m9.5 10 2 2 3.5-3.5"></path>',
  "clip": '<rect x="6" y="7" width="12" height="14" rx="2.5"></rect><path d="M9.5 7V4.5h5V7M9.5 12h5M9.5 16h3"></path>',
+ "handbag": '<path d="M5.6 9h12.8l1.5 10.4A1.6 1.6 0 0 1 18.3 21H5.7a1.6 1.6 0 0 1-1.6-1.6z"></path><path d="M8.5 9V7.2a3.5 3.5 0 0 1 7 0V9"></path><path d="M9.5 13.2c.5 1.1 1.4 1.7 2.5 1.7s2-.6 2.5-1.7"></path>',
  "bag": '<rect x="4" y="8" width="16" height="12" rx="3"></rect><path d="M9 8V5.5h6V8M4 13h16M10 13v2h4v-2"></path>',
  "train": '<rect x="6" y="3.5" width="12" height="14" rx="3"></rect><path d="M6 11h12M9 21l1.5-3.5M15 21l-1.5-3.5"></path><circle cx="9" cy="14.3" r=".6"></circle><circle cx="15" cy="14.3" r=".6"></circle>',
  "bus": '<rect x="4.5" y="4" width="15" height="13" rx="2.5"></rect><path d="M4.5 10h15M7.5 20v-3M16.5 20v-3"></path><circle cx="8" cy="13.6" r=".6"></circle><circle cx="16" cy="13.6" r=".6"></circle>',

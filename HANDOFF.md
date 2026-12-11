@@ -50,7 +50,7 @@ python3 tests/check.py [檔案]          # 預設檢查 ./index.html，印出「
 
 ## build_site.py 裡的資料（都是 JS 常數，寫在 Python 樣板字串裡）
 
-- **DAYS**：每天一筆 `{id:"d1"…"d7", date, wd, title, sub, art, seal, stay, stayArt, stayNote, memo?, tips?, shuttle?}`，`wx?:"tk"|"kz"` 是當天第一張卡的天氣地區（預設 tk 東京），行程三種寫法：
+- **DAYS**：每天一筆 `{id:"d1"…"d7", date, wd, title, sub, art, seal, stay, stayArt, stayNote, memo?, tips?, shuttle?}`，`wx?:"區域代碼"` 是當天第一項的天氣地區（預設 tk 東京），行程三種寫法：
   - 一般日：`items:[…]`
   - 全天分組（12/16）：`groups:{A:{name, note?, items}, B:{…}}`
   - 部分分組（12/13）：`pre:[…]`（兩組一起）＋ `groups` ＋ `post:[…]`（會合後）
@@ -58,7 +58,7 @@ python3 tests/check.py [檔案]          # 預設檢查 ./index.html，印出「
 - **行程項目的種類**：
   - 卡片：`{t, title, note, art, spot?, opt?:"選配", link?, extra?, shop?, eat?, href?, tags?}`（`tags:[["18:00 已訂位","booked"],["居酒屋",""]]` 是自訂標籤，第二個值是樣式類別）（`href` 是使用者給的 Google 地圖連結，有的話地圖按鈕直接開它）
   - 移動列：`{t, title, note, m:"train|bus|car|taxi|walk|plane|bowl|bag…", shop?, dir?, ql?}`；有 `dir`（Google 地圖路線網址）時地圖按鈕改成「Google 地圖車程」；有 `href`（使用者給的 Google 地圖連結）時地圖按鈕直接開那個連結
-  - 移動列可加 `trains:{from, to, list:[["車次","發","到"],…]}` 顯示參考班次（目前 12/14 去程、12/15 回程，查自 JR 東日本時刻表）；任何項目可加 `wx:"tk"|"kz"` 在這張卡顯示該地區天氣（用在切換區域的新幹線那一列）
+  - 移動列可加 `trains:{from, to, list:[["車次","發","到"],…]}` 顯示參考班次（目前 12/14 去程、12/15 回程，查自 JR 東日本時刻表）；任何項目可加 `wx:"區域代碼"` 在時間欄顯示該地區天氣（用在切換區域的列）
   - 交通二選一：`{t, alt:true, title, opts:[{tag, m, title, note, q 或 dir, ql}]}`
   - 英迪格接駁車：`{t, sh:"to"|"from", title, note}`
 - **MAPQ**：行程標題 → Google 地圖搜尋字串。地圖按鈕靠標題對應，改標題時記得同步改這裡。
@@ -68,7 +68,8 @@ python3 tests/check.py [檔案]          # 預設檢查 ./index.html，印出「
 - **NEAR**：住宿附近超商・超市；**SHOP**：順路購物清單（`{k, n, w, h, q}`）；**EAT**：推薦餐廳（清單可設 `title`，預設「推薦晚餐」；店家 `{k, n, w 或 wt, h, href}`，`wt` 是自訂的距離文字、`h` 可留空，`href` 用使用者給的 Google 地圖連結），在行程項目上加 `eat:"鍵"` 就會顯示「推薦晚餐」清單。三者都用 `listHTML()` 畫成可收合清單。
 - **SHUTTLE**：英迪格接駁車時刻。
 - **HOTELS**：兩間飯店的日文名稱、地址、電話，首頁住宿卡和每天的「今晚住宿」都會顯示（`hotelInfo(key)`）。
-- **天氣**（`WX_LOC`、`wxFetch()`）：每天第一張卡（分組日沒有 pre 時是兩組各自的第一張）和有 `wx` 的卡會顯示天氣、最高／最低溫、平均濕度、降雨機率。資料由使用者的瀏覽器開頁時直接向 Open-Meteo 取（免金鑰、可跨網域），一小時內不重抓，存在 localStorage `wx`，離線時顯示上次的資料；預報只到 16 天後，超出顯示「預報尚未發布」。卡上附 tenki.jp 的 10 天預報連結。**不要改成抓 tenki.jp**：它的利用規約第 8 條禁止用瀏覽器、RSS 以外的方式取得資料，也禁止超出私人用途轉載（2026-12-01 使用者已決定用 Open-Meteo＋tenki.jp 連結）。
+- **天氣**（`WX_LOC`、`wxFetch()`）：兩個地方顯示。(1) **時間欄**：每個「換區」的行程列，時間下方疊天氣圖示、最高／最低溫、降雨機率；哪些列顯示由行程項目的 `wx:"區域代碼"` 決定，每天（分組日每組）第一項預設用 `DAYS[].wx || "tk"`，`wx:"-"` 表示該項不顯示。(2) **頁首天氣條**：每天標題下方一排小格，列出當天經過的區，點格子捲到該區第一張卡片；分組日每組各有一條；條下有資料來源、更新時間與各區 tenki.jp 連結。區域代碼：nrt、tk、chiyoda、minato、bunkyo、meguro、shibuya、kz。資料由使用者的瀏覽器開頁時向 Open-Meteo 一次取全部區域（`forecast_days=16`），存 localStorage `wx`（版本 `v:3`，30 分鐘內不重抓，切回頁面超過 30 分鐘重抓），離線顯示上次資料；預報只到 16 天後，超出顯示「預報尚未發布」。開發用的雲端環境連不到 Open-Meteo（403），測試用模擬資料。**不要改成抓 tenki.jp**：它的利用規約第 8 條禁止用瀏覽器、RSS 以外的方式取得資料，也禁止超出私人用途轉載（2026-12-01 使用者已決定用 Open-Meteo＋tenki.jp 連結）。
+- **包包按鈕（第 36 版）**：SHOP 項目設 `bagFab:true` 時，該清單裡 `k:"包包"` 的店家不再顯示在清單中，改由卡片標題列右側的圓形手提包按鈕（icon `handbag`，在 `gen.py`）開啟彈窗（`bagHTML()`、`bagModal()`，彈窗用 `openModal()`），彈窗列店名、地址概要、營業時間和圓形地圖按鈕；清單剩下 0 家時整個清單不顯示。目前啟用：`tokyo`（12/15）、`shibuyaShop`（12/16）、`ginzaShop`（12/18）。卡片有多個 shop 清單時，按鈕會合併所有啟用 `bagFab` 的清單裡的包包店。按鈕只出現在一般卡片（`article.card.stop`），移動列（`m:`）的 shop 不支援。
 - **記帳（LEDGER）由行程自動產生**，改行程時記帳頁會跟著變，通常不用另外改：
   - 機票：DAYS 裡 `m:"plane"`、標題以航班號開頭的項目（id `fly:JX314`）；住宿：DAYS 的 `stay`，連續同一家合併（id `stay:飯店名:第一晚日期`）。
   - 每天：DAYS 的行程項目（id `日id:標題`）。預設會記帳：交通（train/bus/taxi/bike/car，接駁車 `sh` 除外）、吃飯（bowl）、交通二選一、`spot`、`opt`、有 `shop` 的項目。

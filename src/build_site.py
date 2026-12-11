@@ -227,6 +227,16 @@ div.mv:not(.shx){flex-direction:column;align-items:stretch}
 .nr-map .ico{width:16px;height:16px}
 @media (hover:hover){.nr-map:hover{background:var(--accent);color:var(--card)}}
 .near .foot{margin:6px 0 2px;font-size:12.5px}
+.tt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tt h3{margin:0;min-width:0}
+.bagx-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:2.5px solid var(--accent);border-radius:50%;background:transparent;color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background 160ms,color 160ms,transform 160ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.bagx-btn:hover{background:var(--accent);color:var(--card)}}
+.bagx-btn .ico{width:24px;height:24px}
+.bagx-btn:active{transform:scale(.94);background:var(--accent);color:var(--card)}
+.near.bagm{border-top:0;margin-top:10px}
+.modal-hd h2 .ico{width:22px;height:22px;vertical-align:-4px;margin-right:6px;color:var(--accent)}
+.nr-map.rd{min-width:44px;width:44px;padding:0}
+.nr-map.rd .ico{width:20px;height:20px}
 .sp-top{display:flex;align-items:center;gap:8px}.sp-top .ck{flex:1;min-width:0}
 .map-btn{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:52px;min-height:48px;border:2px solid var(--ink);border-radius:12px;color:var(--ink);text-decoration:none;font-size:11.5px;font-weight:700;background:var(--paper)}
 .map-btn .ico{width:20px;height:20px}
@@ -634,7 +644,7 @@ const DAYS = [
   {id:"d6", date:"18", wd:"五", title:"彈性及購物日", sub:"行程待定", art:"d_shopping", seal:"", stay:"TOSEI酒店 可可尼築地銀座", stayArt:"ginza", stayNote:"最後一晚，可先整理行李",
    items:[
     {t:"早上", title:"築地場外市場早餐", led:"築地場外市場 早餐", note:"離飯店不遠，逛逛市場，早餐吃玉子燒、海鮮丼或壽司（請在店內或店門前吃，市場不鼓勵邊走邊吃）。店家多在 9:00–13:00 最熱鬧；12/18 是週五，不是休市日（週三、週日和國定假日多數店休息）。很多店只收現金。", art:"tsukijimarket", spot:true, link:{href:"https://www.tsukiji.or.jp/", label:"築地場外市場官網"}},
-    {t:"下午", title:"逛街散步購物", led:"逛街散步購物", note:"在銀座邊散步邊逛，先買點心伴手禮，再順路逛店（營業時間暫供參考，以 Google 地圖為準）。", art:"ginzastroll", shop:["ginzaSweets","ginzaShop"]},
+    {t:"下午", title:"銀座散步購物", led:"銀座散步購物", note:"在銀座邊散步邊逛，先買點心伴手禮，再順路逛店（營業時間暫供參考，以 Google 地圖為準）。", art:"ginzastroll", shop:["ginzaSweets","ginzaShop"]},
     {t:"下午", title:"銀座三越 銀座露臺", led:false, note:"銀座三越 9 樓的屋頂花園，逛街逛累了來這裡坐一下。有桌椅可以休息，可以吃在樓下買的點心。草坪區 12 月是否開放，以三越官網為準。", art:"ginzaterrace", spot:true, href:"https://maps.app.goo.gl/4qrbUwHSrJz6yEfT9", link:{href:"https://www.mistore.jp/store/ginza/shops/other/terrace.html", label:"銀座露臺官網"}},
     {t:"下午", title:"Ginza Sony Park", led:false, note:"銀座 5 丁目的「公園」，免費入場，開園 11:00–19:00（暫供參考，以官網為準）。有展覽、活動和快閃店，隨時逛逛。", art:"sonypark", spot:true, href:"https://maps.app.goo.gl/iEvfjXMmKAyCuUf19", link:{href:"https://www.ginzasonypark.com/", label:"Ginza Sony Park 官網"}, extra:{tag:"當期活動", title:"12/18 期間的活動", note:"「80. EPISODE 1 Open the Moments」ソニー創業 80 周年展，B1，11/28–12/20，免費、不用預約，最後入場 18:30。「Christmas Tree Art Project 2026」光之聖誕樹，1F，11/25–12/25。活動以官網公告為準。", link:{href:"https://www.ginzasonypark.com/activity/030/", label:"80. EPISODE 1 官網"}}},
     {t:"之後", title:"銀座晚餐", note:"", m:"bowl"}
@@ -873,7 +883,7 @@ const SHOP = {
     {k:"唐吉訶德", n:"唐吉訶德 中目黑本店", w:"星巴克烘焙工坊步行 1 分", h:"24 小時", q:"ドン・キホーテ 中目黒本店"},
     {k:"生活雜物", n:"無印良品 代官山", w:"中目黑站步行 11 分", h:"11:00–19:00", q:"無印良品 代官山"}],
     note:"唐吉訶德就在烘焙工坊旁邊，喝完咖啡就能逛。無印良品代官山 19:00 打烊，要去的話先去。"},
-  shibuyaShop: {title:"順路購物", sub:"澀谷", stores:[
+  shibuyaShop: { bagFab:true,title:"順路購物", sub:"澀谷", stores:[
     {k:"包包", n:"KURA CHIKA by PORTER 澀谷店", w:"澀谷 SCRAMBLE SQUARE 8F（澀谷區澀谷 2-24-12）", h:"10:00–21:00", href:"https://maps.app.goo.gl/TkWMJ28tygtPXctf7"},
     {k:"包包", n:"Mother House Shibuya Hikarie ShinQs", w:"澀谷 Hikarie ShinQs 4F（澀谷區澀谷 2-21-1）", h:"11:00–21:00（日 20:00）", href:"https://maps.app.goo.gl/BqHLT7DpQjvdjuBDA"},
     {k:"包包", n:"+Q Goods by Tokyu Department Store", w:"澀谷 SCRAMBLE SQUARE 5F（澀谷區澀谷 2-24-12）", h:"10:00–21:00", href:"https://maps.app.goo.gl/5wRS5NAkvg6x3Lr5A"}],
@@ -883,14 +893,15 @@ const SHOP = {
     {k:"零食", n:"お菓子ドンキ・お酒ドンキ（唐吉軻德零食、酒類專門）", w:"東京車站步行 2 分", h:"9:00–21:30", q:"お菓子ドンキ お酒ドンキ 八重洲地下街"},
     {k:"蛋塔", n:"喫茶店に恋して。東京駅グランスタ店", w:"東京車站 Gransta", h:"", href:"https://maps.app.goo.gl/wBWyWRJhEDMMoqRc7"}],
     note:""},
-  tokyo: {sub:"東京車站・八重洲地下街", stores:[
+  tokyo: {sub:"東京車站・八重洲地下街", bagFab:true, stores:[
     {k:"生活雜物", n:"3COINS 八重洲地下街店", w:"東京車站步行 1 分", h:"10:00–21:00", q:"3COINS 八重洲地下街", buy:"輕薄保溫便當袋、行李固定帶、夾式電風扇、手機保護貼、充電線捲線盒、線材收納包"},
     {k:"服飾", n:"UNIQLO 東京站八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:30", q:"ユニクロ 東京駅八重洲地下街店"},
     {k:"生活雜物", n:"Standard Products 八重洲地下街店", w:"東京車站步行 3 分", h:"10:00–20:00", q:"Standard Products 八重洲地下街", buy:"軟尼龍衣物袋"},
     {k:"生活雜物", n:"THREEPPY", w:"東京車站八重洲側", h:"", href:"https://maps.app.goo.gl/aQwuedVwVF28Bqr97"},
     {k:"生活雜物", n:"MUJI to GO KITTE 丸之內店", w:"丸之內南口步行 4 分", h:"11:00–20:00", q:"MUJI to GO KITTE丸の内", buy:"插座感應燈（LEDセンサーライト #61734606）、化妝包（撥水再生ナイロンコンパクトポーチ #23247276）"},
     {k:"包包", n:"ACE Bags & Luggage Marunouchi Oazo Store", w:"丸之內 OAZO 1F（千代田區丸之內 1-6-4）", h:"10:00–21:00", href:"https://maps.app.goo.gl/71DsL33wwjyLUYAFA"},
-    {k:"包包", n:"SAC’S BAR TOKYOEKI", w:"東京駅一番街 B1（千代田區丸之內 1-9-1）", h:"10:00–20:30", href:"https://maps.app.goo.gl/cZG6JKcy1e2SbNHcA"}],
+    {k:"包包", n:"SAC’S BAR TOKYOEKI", w:"東京駅一番街 B1（千代田區丸之內 1-9-1）", h:"10:00–20:30", href:"https://maps.app.goo.gl/cZG6JKcy1e2SbNHcA"},
+    {k:"包包", n:"日乃本帆布 東京站GRANSTA丸之内店", w:"東京車站 GRANSTA B1 改札外（千代田區丸之內 1-9-1）", h:"10:00–21:00", href:"https://maps.app.goo.gl/kpro8qkD8UYwzP8x8"}],
     note:""},
   toseiDrug: {title:"順路購物", sub:"飯店附近", stores:[
     {k:"藥妝", n:"マツモトキヨシ 築地聖ルカ通り店", w:"築地（中央區築地 3-6-2）", h:"9:00–22:00", href:"https://maps.app.goo.gl/gzkGNwSAxKrYNvMt8"}],
@@ -899,7 +910,7 @@ const SHOP = {
     {k:"費南雪", n:"noix de beurre 銀座三越店", w:"銀座站直通（三越 B2F）", h:"10:00–20:00", q:"ノワ・ドゥ・ブール 銀座三越"},
     {k:"仙貝", n:"銀座Akebono 銀座本店", w:"銀座（中央區銀座 5-7-19）", h:"10:00–21:00（日 20:00）", href:"https://maps.app.goo.gl/5J61NYq5sy8SxcFVA"}],
     note:""},
-  ginzaShop: {title:"順路購物", sub:"銀座", stores:[
+  ginzaShop: { bagFab:true,title:"順路購物", sub:"銀座", stores:[
     {k:"鞋子", n:"ASICS Walking 銀座インズ店", w:"有樂町站旁（銀座インズ 2 一樓）", h:"11:00–20:00", q:"ASICS Walking 銀座インズ店"},
     {k:"生活雜物", n:"HANDS 銀座店", w:"Marronnier Gate 9 樓", h:"11:00–21:00", href:"https://maps.app.goo.gl/CxW7xMcCzjSqJW3W8"},
     {k:"3C", n:"Apple 銀座", w:"銀座（中央區銀座 3-5-12）", h:"10:00–21:00", href:"https://maps.app.goo.gl/Cnox8Go5FxhBWwCn6"},
@@ -955,7 +966,23 @@ function nearHTML(key){
 }
 function shopHTML(key){
   const S = SHOP[key];
-  return listHTML(S.title || "順路購物", S.sub + "・" + S.stores.length + " 家", S.stores, S.note ? S.note + "營業時間以 Google 地圖為準。" : "", "tag");
+  const rows = S.bagFab ? S.stores.filter(s=>s.k!=="包包") : S.stores;
+  if(!rows.length) return "";
+  return listHTML(S.title || "順路購物", S.sub + "・" + rows.length + " 家", rows, S.note ? S.note + "營業時間以 Google 地圖為準。" : "", "tag");
+}
+/* 包包店：卡片右上角的圓形手提包按鈕，點開用彈窗顯示清單（SHOP 項目設 bagFab:true 才啟用） */
+function bagRows(keys){ return [].concat(keys||[]).filter(k=>SHOP[k].bagFab).flatMap(k=>SHOP[k].stores.filter(s=>s.k==="包包")); }
+function bagHTML(keys){
+  const rows = bagRows(keys);
+  if(!rows.length) return "";
+  return `<button type="button" class="bagx-btn" data-bag="${[].concat(keys).join(",")}" aria-haspopup="dialog" aria-label="包包店（${rows.length} 家），開啟清單">${ico("handbag")}</button>`;
+}
+function bagModal(keys){
+  const rows = bagRows(keys.split(","));
+  const li = rows.map(s=>`<li><div class="nr-tx"><strong>${esc(s.n)}</strong><span>${esc(s.w)}${s.h?"・"+esc(s.h):""}</span></div>
+    <a class="nr-map rd" href="${s.href || mapUrl(s.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(s.n)}（另開新視窗）">${ico("map")}</a></li>`).join("");
+  openModal(`<div class="modal-hd"><h2 id="modal-title">${ico("handbag")}包包店・${rows.length} 家</h2><button type="button" class="btn" data-close="1" aria-label="關閉">${ico("x")}</button></div>
+    <div class="near bagm"><ul>${li}</ul><p class="foot">營業時間以 Google 地圖為準。</p></div>`);
 }
 
 /* ---------- weather (Open-Meteo, browser fetch; link to tenki.jp) ---------- */
@@ -1096,7 +1123,7 @@ function itemHTML(it, grp, wxReg){
     inner = `<div class="mv"><div class="mv-row"><span class="ib">${ico(it.m)}</span><div><strong>${esc(it.title)}</strong>${it.note?`<small>${esc(it.note)}</small>`:""}${tr}${lk}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div></div>${it.shop?[].concat(it.shop).map(shopHTML).join(""):""}${it.eat?eatHTML(it.eat):""}</div>`;
   } else {
     const tags = (it.tags||[]).map(([t,k])=>tagH(t,k)).join("") + (it.opt?tagH(it.opt,"opt"):"") + (it.group?tagH(GNAME[it.group], it.group.toLowerCase()):"");
-    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx"><h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?[].concat(it.shop).map(shopHTML).join(""):""}${it.eat?eatHTML(it.eat):""}${it.near?nearHTML(it.near):""}</article>`;
+    inner = `<article class="card stop${it.opt?" dashed":""}">${pic(it.art)}<div class="tx">${(it.shop&&bagHTML(it.shop))?`<div class="tt"><h3>${esc(it.title)}</h3>${bagHTML(it.shop)}</div>`:`<h3>${esc(it.title)}</h3>`}${it.note?`<p>${esc(it.note)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}<div class="lk-row">${it.href?`<a class="go-map" href="${it.href}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：${esc(it.title)}（另開新視窗）">${ico("map")}在 Google 地圖開啟${ico("ext")}</a>`:(q?mapLink(q,it.title):"")}${it.link?`<a class="go-map" href="${it.link.href}" target="_blank" rel="noopener" aria-label="${esc(it.link.label)}（另開新視窗）">${ico("ext")}${esc(it.link.label)}</a>`:""}</div>${it.extra?extraHTML(it.extra):""}</div>${it.shop?[].concat(it.shop).map(shopHTML).join(""):""}${it.eat?eatHTML(it.eat):""}${it.near?nearHTML(it.near):""}</article>`;
   }
   return `<div class="tl ${cls}"${idAttr}><div class="tm">${tmH}</div><div class="rail"></div><div>${inner}</div></div>`;
 }
@@ -1620,6 +1647,8 @@ document.addEventListener("click", e=>{
   if(td){ curDay=todayDayId(); store.set("day",curDay); renderTrip(); toFirstItem(); return; }
   const ch=e.target.closest("[data-day]");
   if(ch){ curDay=ch.dataset.day; store.set("day",curDay); renderTrip(); toFirstItem(); return; }
+  const bx=e.target.closest(".bagx-btn");
+  if(bx){ bagModal(bx.dataset.bag); return; }
   const nh=e.target.closest(".near-hd");
   if(nh){ const w=nh.parentElement, open=w.dataset.open!=="true"; w.dataset.open=open; nh.setAttribute("aria-expanded",open); return; }
   const sx=e.target.closest(".shx-head");
